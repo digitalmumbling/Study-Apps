@@ -1,0 +1,16 @@
+{
+ "name": "Texas Fire Alarm Rules study",
+ "short_name": "TX FA Rules",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b3121b",
+ "icons": [
+  {
+   "src": "../icons/rules.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
