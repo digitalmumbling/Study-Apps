@@ -1,0 +1,16 @@
+{
+ "name": "NICET WBSL Level III study",
+ "short_name": "WBSL III",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#00477c",
+ "icons": [
+  {
+   "src": "../icons/wbsl3.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

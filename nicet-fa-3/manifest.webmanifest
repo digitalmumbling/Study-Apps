@@ -1,0 +1,16 @@
+{
+ "name": "NICET Fire Alarm Level III study",
+ "short_name": "FA III",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#00477c",
+ "icons": [
+  {
+   "src": "../icons/fa3.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
