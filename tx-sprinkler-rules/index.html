@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-sprinkler-rules-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX Spr Rules">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas Sprinkler Rules study</title>
+<meta name="claude:search" content="Study app for the Texas fire sprinkler statutes and rules test (TFM08). Lessons on Insurance Code Chapter 6003 and the sprinkler rules: certificates, insurance, RME licenses, exemptions, fees, test certificates, as-built plans, tags and penalties, with rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated fire protection office, service van and equipment room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas Sprinkler Rules study</h1>
+      <p>TFM08 sprinkler statutes and rules test: 50 questions, closed book, 70% to pass. Written to Insurance Code Chapter 6003 and 28 TAC §34.701 to §34.726.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow Insurance Code Chapter 6003 and 28 TAC Chapter 34, Subchapter G, as compared with the official text in November 2026. Check anything you doubt in the law and rules themselves before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txRulesSpk.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'start', std:'Ch. 6003', short:'The test and the law', name:'What TFM08 covers and how state and local law fit together', ed:'Ins. Code §6003.003 to .056 · 28 TAC §34.701 to .705', lesson:`
+<p>TFM08 is the statutes and rules test that <b>every Texas sprinkler license</b> needs: RME-General, Dwelling, Underground and General Inspector. All questions come from two sources.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Insurance Code Chapter 6003</td><td>The <b>law</b>, passed by the Legislature</td></tr>
+<tr><td>28 TAC §34.701 to .726</td><td>The <b>sprinkler rules</b>, adopted by the commissioner of insurance</td></tr></tbody></table></div>
+<ul><li>50 questions, true/false or multiple choice, closed book, 70% to pass (35 correct).</li></ul>
+<h3>Who does what</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Job</th></tr></thead><tbody>
+<tr><td>Texas Department of Insurance</td><td>Administers the chapter</td></tr>
+<tr><td>Commissioner of insurance</td><td>Adopts rules, sets fees, sets up a complaint process, may delegate to the state fire marshal</td></tr>
+<tr><td>State fire marshal</td><td>Carries out the rules, examines applicants, issues certificates and licenses, enforces</td></tr></tbody></table></div>
+<h3>State law against local law</h3>
+<p>The chapter applies the same way statewide.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>A city or county may</th><th>A city or county may not</th></tr></thead><tbody>
+<tr><td>Require a permit and permit fee for an installation</td><td>Require its own registration certificate</td></tr>
+<tr><td>Require the system to meet its building code</td><td>Ask for qualifications or financial proof beyond the state certificate</td></tr></tbody></table></div>
+<p>A local rule already in effect on <b>September 1, 1983</b> isn't cancelled by the chapter.</p>
+<h3>Limits on the rules</h3>
+<p>The commissioner can't restrict advertising or competitive bidding, except to stop false, misleading or deceptive practices.</p>
+<div class="tip">The rules apply to firms and people <b>in the business</b>, not to the general public.</div>`,
+nums:[['The law','Insurance Code Chapter 6003'],['The rules','28 TAC §34.701 to .726'],['City may require for an installation','A permit and permit fee'],['Local rules kept if in effect on','September 1, 1983'],['Who sets up the complaint process','Commissioner of insurance'],['Where fees are deposited','TDI operating account in the state treasury']]},
+
+{id:'defs', std:'§34.706', short:'Definitions', name:'Definitions', ed:'Ins. Code §6003.001 · 28 TAC §34.706', lesson:`
+<h3>The system</h3>
+<p>An assembly of <b>underground or overhead</b> piping that carries water, with or without other agents, to openings or devices. It extinguishes, controls or contains fire and protects from exposure to fire or its products.</p>
+<p>Under the rules it also includes a <b>water supply</b>, a <b>controlling valve</b> and a device that <b>actuates an alarm</b> when the system operates.</p>
+<h3>People and firms</h3>
+<ul><li><b>Contractor:</b> anyone who offers to do, claims to be able to do, or does the planning, sale, installation, maintenance or servicing of a system <b>or any part of one</b>.</li>
+<li><b>Responsible managing employee (RME):</b> the person a company names to make sure each system meets the standards set by law.</li>
+<li><b>Employee:</b> does tasks the employer assigns, with <b>social security and income tax withheld</b>. May be full time, part time or seasonal. Workers paid through a staff leasing company count.</li>
+<li><b>Registration certificate:</b> goes to the contractor. <b>License:</b> goes to the RME.</li></ul>
+<h3>The work</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Installation</td><td>First placement, <b>or</b> extending, modifying or altering afterward</td></tr>
+<tr><td>Service</td><td>Maintenance, repair or testing</td></tr>
+<tr><td>Inspection</td><td>A <b>visual</b> check that the system looks to be in working condition and free of damage</td></tr>
+<tr><td>Testing</td><td>Periodic <b>physical</b> checks: water flow, fire pump, alarm and trip tests</td></tr>
+<tr><td>Repair</td><td>Any work after the first installation, not counting inspecting or testing</td></tr>
+<tr><td>Certify</td><td>Attest to proper work with a contractor's material and test certificate, another required form, or a completed service tag</td></tr>
+<tr><td>Plan</td><td>To lay out, detail, draw, calculate, devise or arrange the piping</td></tr></tbody></table></div>
+<div class="tip"><b>Emergency impairment:</b> all or part of a system is out of order because of something <b>unexpected</b>, such as a ruptured pipe, an operated sprinkler or a lost water supply.</div>`,
+nums:[['RME','Responsible managing employee'],['Service includes','Maintenance, repair, testing'],['Inspection is','A visual check'],['Document for the contractor','Registration certificate'],['Document for the RME','License'],['Emergency impairment example','Ruptured pipe']]},
+
+{id:'stds', std:'§34.707', short:'Adopted standards', name:'Adopted standards and testing laboratories', ed:'28 TAC §34.707 to .709', lesson:`
+<p>The commissioner adopts these NFPA standards by reference. The test can ask which edition applies.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Standard</th><th>Subject</th></tr></thead><tbody>
+<tr><td>NFPA 13-2019</td><td>Installing sprinkler systems</td></tr>
+<tr><td>NFPA 13D-2019</td><td>One- and two-family dwellings and manufactured homes</td></tr>
+<tr><td>NFPA 13R-2019</td><td>Low-rise residential</td></tr>
+<tr><td>NFPA 14-2019</td><td>Standpipe and hose systems</td></tr>
+<tr><td>NFPA 15-2017</td><td>Water spray</td></tr>
+<tr><td>NFPA 16-2019</td><td>Foam-water sprinkler and spray</td></tr>
+<tr><td>NFPA 20-2019</td><td>Fire pumps</td></tr>
+<tr><td>NFPA 22-2018</td><td>Water tanks</td></tr>
+<tr><td>NFPA 24-2019</td><td>Private fire service mains</td></tr>
+<tr><td>NFPA 25-2020</td><td>Inspection, testing and maintenance</td></tr>
+<tr><td>NFPA 30-2021</td><td>Flammable and combustible liquids</td></tr>
+<tr><td>NFPA 30B-2019</td><td>Aerosol products</td></tr>
+<tr><td>NFPA 214-2021</td><td>Water-cooling towers</td></tr>
+<tr><td>NFPA 307-2021</td><td>Marine terminals, piers and wharves</td></tr>
+<tr><td>NFPA 409-2016</td><td>Aircraft hangars</td></tr>
+<tr><td>NFPA 750-2019</td><td>Water mist</td></tr></tbody></table></div>
+<h3>Local standards</h3>
+<p>Planning, installation and service must meet these standards at a minimum, unless the work complies with a standard adopted by the <b>political subdivision</b> (such as a city) where the system is installed.</p>
+<h3>Labs and certification</h3>
+<ul><li>A <b>testing laboratory</b> is approved if it meets the Testing Laboratory Rules (28 TAC Chapter 34, Subchapter D). It lists equipment.</li>
+<li><b>NICET</b> is the approved organization for testing license applicants.</li></ul>
+<div class="tip">NFPA 72 and NFPA 10 are <b>not</b> on the sprinkler list. They belong to the alarm and extinguisher rules.</div>`,
+nums:[['Sprinkler installation','NFPA 13-2019'],['Inspection, testing and maintenance','NFPA 25-2020'],['One- and two-family dwellings','NFPA 13D-2019'],['Low-rise residential','NFPA 13R-2019'],['Standpipes','NFPA 14-2019'],['Fire pumps','NFPA 20-2019'],['Private fire service mains','NFPA 24-2019'],['Water tanks','NFPA 22-2018']]},
+
+{id:'firm', std:'§34.710', short:'Certificates and firms', name:'Certificates of registration and firm duties', ed:'Ins. Code §6003.151 to .155 · 28 TAC §34.710', lesson:`
+<div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>What it allows</th></tr></thead><tbody>
+<tr><td>General (SCR)</td><td>Planning, sales, installation, maintenance and service of <b>any</b> sprinkler system</td></tr>
+<tr><td>Dwelling (SCR-D)</td><td>The same work, for <b>one- or two-family dwellings</b> only</td></tr>
+<tr><td>Underground fire main (SCR-U)</td><td>Sales, installation, maintenance and service of underground piping. <b>No planning.</b></td></tr></tbody></table></div>
+<h3>Firm duties</h3>
+<ul><li>Hold the certificate <b>before</b> doing any work in Texas.</li>
+<li>Employ at least one licensed <b>full-time RME</b>.</li>
+<li>Don't subcontract sprinkler work to an <b>unregistered</b> firm.</li>
+<li>Keep a specific <b>physical address</b>. No mailing address or P.O. box.</li>
+<li><b>Post</b> certificates and licenses where people can see them at the place of business.</li>
+<li>Show the certificate number on every <b>bid, proposal, offer and installation drawing</b>.</li></ul>
+<div class="tip"><b>If the only RME dies or leaves,</b> a firm with a current certificate may keep working for <b>30 days</b>, or longer if the commissioner approves.</div>
+<h3>Changes to report</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Change</th><th>What to do</th></tr></thead><tbody>
+<tr><td>All of the ownership</td><td>Certificate is no longer valid. Apply for a new one <b>14 days before</b>.</td></tr>
+<tr><td>Part of the ownership</td><td>Revised certificate only if the name, location or mailing address changes</td></tr>
+<tr><td>Corporate officers</td><td>Report in writing within <b>14 days</b>; no revised certificate</td></tr>
+<tr><td>Name, location or mailing address</td><td>Revised certificate; written notice and fee within <b>14 days after</b></td></tr>
+<tr><td>Lost or destroyed certificate</td><td>Get a duplicate; written notice without delay, with the fee</td></tr></tbody></table></div>
+<h3>Vehicles</h3>
+<p>Service, maintenance, testing and certification vehicles show the company name, phone and certificate number on <b>each side</b>, at least <b>1 inch</b> high, in a contrasting color. Format: <b>TX: SCR-number</b>.</p>
+<p>A partnership or joint venture doesn't have to register in its own name if <b>each</b> partner holds a certificate.</p>`,
+nums:[['Vehicle certificate number','SCR-number, marked TX'],['Vehicle lettering height','At least 1 in.'],['Work allowed after losing the only RME','30 days'],['Certificate that does not allow planning','Underground fire main'],['Where the certificate number must appear','Bids, proposals, offers, drawings'],['New certificate after a full ownership change','Apply 14 days before'],['RMEs a contractor needs','At least one, full-time']]},
+
+{id:'app', std:'§34.713', short:'Insurance and applications', name:'Liability insurance and applications', ed:'Ins. Code §6003.152 · 28 TAC §34.713', lesson:`
+<h3>Insurance</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Minimum</th></tr></thead><tbody>
+<tr><td>Each occurrence (bodily injury and property damage combined)</td><td><b>$100,000</b></td></tr>
+<tr><td>Total for each policy year</td><td><b>$300,000</b></td></tr></tbody></table></div>
+<ul><li>General liability with <b>products and completed operations</b> coverage.</li>
+<li>Proof is a certificate of insurance from an insurer authorized in Texas, countersigned by a Texas-licensed agent. Surplus lines coverage can qualify.</li>
+<li>It names the insured and the <b>exact nature of the business</b>.</li>
+<li>Letting it lapse is grounds to deny, suspend or revoke.</li></ul>
+<h3>Certificate application</h3>
+<ul><li>Signed by the sole proprietor, <b>each</b> partner, or <b>an officer</b>.</li>
+<li>Includes written permission for the state fire marshal to enter and inspect.</li>
+<li>Corporations add the charter, taxpayer ID and a current franchise tax certificate.</li>
+<li>The named full-time RME <b>can't be the full-time RME of another firm</b>.</li>
+<li>An <b>RME-General Inspector doesn't count</b> as the RME a firm must have.</li></ul>
+<h3>License qualifications</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>License</th><th>Technical proof</th></tr></thead><tbody>
+<tr><td>RME-General</td><td>Texas professional engineer, or NICET <b>Level III</b> in water-based systems layout</td></tr>
+<tr><td>RME-Dwelling</td><td>Texas professional engineer, or NICET <b>Level II</b> in sprinkler layout plus current employment by a registered contractor</td></tr>
+<tr><td>RME-Underground</td><td>Texas professional engineer, or at least <b>70%</b> on the underground test</td></tr>
+<tr><td>RME-General Inspector</td><td>NICET <b>Level II</b> in inspection and testing, plus current employment by a registered contractor</td></tr></tbody></table></div>
+<p>Every applicant also needs a <b>criminal history report</b> from the Department of Public Safety and starts by asking for a <b>fingerprint service code</b>.</p>
+<div class="tip">An application must be complete within <b>180 days</b> of receipt, or you start over and pay again.</div>`,
+nums:[['Insurance, each occurrence','$100,000'],['Insurance, policy year total','$300,000'],['Time to complete an application','180 days'],['RME-General without an engineer registration','NICET Level III, layout'],['RME-Dwelling without an engineer registration','NICET Level II, layout'],['RME-General Inspector','NICET Level II, inspection and testing'],['RME-Underground without an engineer registration','70% on the underground test']]},
+
+{id:'lic', std:'§34.711', short:'RME license types', name:'RME licenses and what each one allows', ed:'Ins. Code §6003.153 · 28 TAC §34.711 to .712, .716', lesson:`
+<div class="scroll"><table class="stack"><thead><tr><th>License</th><th>What it allows</th></tr></thead><tbody>
+<tr><td>RME-General (G)</td><td>Any sprinkler system: planned, installed, maintained or serviced. May supervise any installation and do inspection, test and maintenance (ITM) work.</td></tr>
+<tr><td>RME-Dwelling (D)</td><td>Systems in <b>one- and two-family dwellings</b> only</td></tr>
+<tr><td>RME-Underground (U)</td><td><b>Underground fire mains</b> only. No planning.</td></tr>
+<tr><td>RME-General Inspector (I)</td><td><b>ITM service</b>. Doesn't supervise installation.</td></tr></tbody></table></div>
+<h3>Who may do ITM work</h3>
+<p>Outside of one- and two-family dwellings, only an <b>RME-General Inspector</b> or <b>RME-General</b>.</p>
+<h3>Rules for license holders</h3>
+<ul><li>Work only while <b>employed by a registered firm</b> and holding an unexpired license.</li>
+<li>Be able to <b>show proof</b> of the license while working as an RME.</li>
+<li>New employer, home address or mailing address: revised license, with written notice and fee within <b>14 days</b>.</li>
+<li>Lost or destroyed license: get a duplicate, with written notice without delay.</li>
+<li>A license can't be transferred, even for a short time.</li>
+<li>The firm reports an RME's termination within <b>14 days</b>.</li></ul>
+<h3>RMEs at each office</h3>
+<p>Every office where systems are <b>planned</b> needs at least one full-time RME-General or RME-Dwelling, licensed for the work the firm does.</p>
+<div class="tip">Altering a certificate or license makes it <b>invalid</b> and can lead to administrative action.</div>`,
+nums:[['Any sprinkler system','RME-General'],['Homes only','RME-Dwelling'],['Fire mains only','RME-Underground'],['ITM service only','RME-General Inspector'],['Who can do ITM on a commercial building','RME-General or RME-General Inspector'],['Report a new employer','Within 14 days'],['RME at each planning office','One full-time RME-G or RME-D']]},
+
+{id:'exempt', std:'§6003.002', short:'Who is exempt', name:'Work Chapter 6003 does not cover', ed:'Ins. Code §6003.002 · 28 TAC §34.704, .716', lesson:`
+<p>The chapter does <b>not</b> apply to:</p>
+<ol><li>a <b>government employee</b> doing sprinkler work for that federal, state or local government</li>
+<li>work in property owned by the <b>United States or the State of Texas</b></li>
+<li>someone acting under a <b>court order</b></li>
+<li>someone who <b>sells or supplies materials</b> to a registered contractor</li>
+<li>a job with a <b>total contract price under $100</b> for labor, materials and everything else</li>
+<li>a licensed <b>engineer</b> acting only as an engineer</li>
+<li>a <b>regular employee</b> of a registered contractor</li>
+<li>a property <b>owner or lessee</b> who installs a system for their own or family use and doesn't offer the property for sale or lease for <b>one year</b></li></ol>
+<div class="tip"><b>The $100 job.</b> It can't be part of a larger project, and a job can't be split into small contracts to get around the law.</div>
+<h3>Watch the wording</h3>
+<ul><li>Property owned by a <b>city, county or school district</b> isn't in the property exemption. Only federal and state property is.</li>
+<li>A city's <b>own employee</b> doing the city's work is exempt under item 1.</li>
+<li>The chapter doesn't let anyone practice <b>engineering</b> without an engineer's license.</li></ul>
+<h3>Service and inspection</h3>
+<ul><li>An <b>owner</b> may service, maintain or test their own system. Anyone else doing it must be a <b>registered firm</b>.</li>
+<li>A <b>visual inspection by itself</b>, with no service, maintenance, testing or certification, doesn't need a certificate of registration.</li></ul>`,
+nums:[['Small-job limit','Under $100 total'],['Owner must wait before selling or leasing','One year'],['Property exempt from the chapter','Owned by the U.S. or the state'],['Visual inspection alone','No certificate needed'],['Material supplier to a registered contractor','Exempt']]},
+
+{id:'test', std:'§34.715', short:'Exams and results', name:'License exams and results', ed:'Ins. Code §6003.156 to .159 · 28 TAC §34.715', lesson:`
+<h3>The exam</h3>
+<ul><li>Every applicant passes the test on Chapter 6003 and the sprinkler rules with at least <b>70%</b>, plus a technical test if the license calls for one.</li>
+<li>The state fire marshal sets the scope and type, and may hire a <b>testing service</b>.</li></ul>
+<h3>Deadlines</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Results after the exam</td><td><b>30 days</b></td></tr>
+<tr><td>Results after a testing service reports them</td><td><b>14 days</b></td></tr>
+<tr><td>Results late by more than 90 days</td><td>Tell the examinee why <b>before the 90th day</b></td></tr>
+<tr><td>Attempts at each type of test</td><td><b>Three</b> in 12 months</td></tr>
+<tr><td>Finish the application after passing</td><td><b>One year</b>, or the test is void (NICET tests excepted)</td></tr>
+<tr><td>License expired two years or longer</td><td>Test again for a new license</td></tr></tbody></table></div>
+<h3>If you fail</h3>
+<ul><li>File a retest application with the fee.</li><li>Ask <b>in writing</b> and the state fire marshal must send an analysis of how you did.</li></ul>
+<h3>Other points</h3>
+<ul><li>You can ask to move a State Fire Marshal's Office test that falls on a <b>religious holy day</b>.</li>
+<li><b>Continuing education</b> programs may be certified, but taking part is <b>voluntary</b>.</li>
+<li>The department <b>may</b> waive license requirements for someone licensed in a state with substantially equivalent requirements.</li></ul>`,
+nums:[['Passing score','70%'],['Attempts at each test','Three in 12 months'],['Finish the application after passing','Within one year'],['Results from a testing service sent on','Within 14 days'],['Results after the exam','Within 30 days'],['Continuing education','Voluntary'],['License renewed within two years: test?','No test']]},
+
+{id:'fees', std:'§34.714', short:'Fees and renewal', name:'Fees, expiration and renewal', ed:'Ins. Code §6003.201 to .203 · 28 TAC §34.714', lesson:`
+<p>These are the fees in the rule as amended <b>April 9, 2025</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Initial</th><th>Renewal (2 years)</th></tr></thead><tbody>
+<tr><td>Certificate, General</td><td>$900 + $50 application fee</td><td>$1,800</td></tr>
+<tr><td>Certificate, Dwelling or Underground</td><td>$300 + $50 application fee</td><td>$600</td></tr>
+<tr><td>RME-General</td><td>$200</td><td>$350</td></tr>
+<tr><td>RME-Dwelling or Underground</td><td>$150</td><td>$200</td></tr>
+<tr><td>RME-General Inspector</td><td>$50</td><td>$100</td></tr>
+<tr><td>Duplicate or revised document</td><td>$35</td><td></td></tr>
+<tr><td>Change of address</td><td>$0</td><td></td></tr></tbody></table></div>
+<ul><li>Pay by <b>cashier's check, money order or online</b>. Fees are nonrefundable and nontransferable, except overpayments from a mistake of law or fact.</li></ul>
+<h3>Renewal</h3>
+<ul><li>A first certificate or license lasts <b>one year</b>. A renewal lasts <b>two years</b>.</li>
+<li>Documents expire at <b>midnight</b> on the printed date, and the renewal must be <b>postmarked</b> by then.</li>
+<li>The department sends notice at least <b>30 days</b> before expiration.</li>
+<li>If the form is incomplete but insurance never lapsed, you get <b>30 days</b> from notice to fix it.</li>
+<li>A firm can't renew its certificate without a licensed <b>full-time RME</b>.</li></ul>
+<h3>If it expires</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Expired for</th><th>You pay</th></tr></thead><tbody>
+<tr><td>90 days or less</td><td>Renewal fee plus <b>half</b> the initial fee</td></tr>
+<tr><td>Over 90 days, under two years</td><td>All unpaid renewal fees plus the <b>full</b> initial fee</td></tr>
+<tr><td>Two years or longer</td><td>Can't renew; apply as new and test again</td></tr></tbody></table></div>
+<div class="tip">If it has been expired for <b>less than two years</b>, you can't skip the late fee by applying for a new one.</div>`,
+nums:[['General certificate, initial','$900'],['Application fee for a new certificate','$50'],['General certificate renewal, two years','$1,800'],['Dwelling or Underground certificate, initial','$300'],['RME-General, initial','$200'],['RME-General renewal, two years','$350'],['RME-General Inspector, initial','$50'],['Duplicate or revised document','$35'],['Late fee, 90 days or less','Half the initial fee'],['First certificate or license lasts','One year']]},
+
+{id:'work', std:'§34.716', short:'Install and service rules', name:'Installation, certificates and service rules', ed:'28 TAC §34.716', lesson:`
+<h3>Installation</h3>
+<ul><li>Every system is installed <b>under the supervision</b> of the right licensed RME.</li>
+<li><b>Planning</b> is done under the <b>direct supervision</b> of the right licensed RME.</li>
+<li>Work meets the adopted NFPA standards, or a standard the local government has adopted.</li></ul>
+<h3>Contractor's material and test certificate</h3>
+<p>When the installation is complete, the RME (G, D or U) has one put on or near the <b>system riser</b>. It comes from the <b>State Fire Marshal's Office</b>, for aboveground or underground piping.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Copy</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Original</td><td>Stays at the site</td></tr>
+<tr><td>Second</td><td>Installing firm, in a separate file, for the <b>life of the system</b></td></tr>
+<tr><td>Third</td><td>Local authority within <b>10 days</b> after completion</td></tr></tbody></table></div>
+<div class="tip">If the installation standard doesn't require testing, fill in <b>everything except the testing part</b>.</div>
+<h3>Service, maintenance and testing</h3>
+<ul><li>When someone other than the owner does it, it must be a <b>registered firm</b>.</li>
+<li><b>ITM service</b> is done by an RME-General Inspector or RME-General, except in one- and two-family dwellings.</li>
+<li>Keep <b>complete records</b> of service, maintenance, testing and certification, ready for the state fire marshal.</li></ul>`,
+nums:[['Test certificate copy to the local authority','Within 10 days'],['Firm keeps the test certificate','Life of the system'],['Where the certificate goes at the site','On or near the riser'],['Who supplies the certificate form','State Fire Marshal\'s Office'],['Who signs off on installation','RME type G, D or U'],['Planning supervision','Direct supervision of an RME']]},
+
+{id:'plans', std:'§34.717', short:'Plans', name:'As-built plans and submitted plans', ed:'28 TAC §34.717', lesson:`
+<h3>As-built plans</h3>
+<ul><li>When the installation is complete, the <b>owner</b> or representative gets as-built plans and <b>hydraulic calculations</b>. They show piping, calculations and alarm configurations.</li>
+<li>The firm keeps a set for the <b>life of the system</b>.</li></ul>
+<h3>When a system is changed</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Alteration</th><th>Updated plans?</th></tr></thead><tbody>
+<tr><td><b>20 sprinklers or fewer</b>, with all floor areas already protected</td><td>Not required</td></tr>
+<tr><td><b>More than 20</b> sprinklers</td><td>Required</td></tr></tbody></table></div>
+<p>Updated plans go to the owner, and the firm keeps them for the life of the system.</p>
+<h3>What every plan shows</h3>
+<ul><li>RME's name and license number</li><li>firm's name, address, phone and certificate of registration number</li></ul>
+<h3>Signed sets</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>As-built</th><th>Submitted to an authority</th></tr></thead><tbody>
+<tr><td>Signed sets</td><td>At least one</td><td>At least one</td></tr>
+<tr><td>Original signature</td><td>Required</td><td>Required unless the <b>local authority waives it</b></td></tr>
+<tr><td>Dated and certified by the RME</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Installation, alteration or addition date</td><td>Yes</td><td>Not listed</td></tr></tbody></table></div>
+<div class="tip">The RME certifies that the plans comply with the adopted NFPA standards, using the <b>RME plan stamp</b> shown in the rules.</div>`,
+nums:[['Alteration that needs updated plans','More than 20 sprinklers'],['Firm keeps as-built plans','Life of the system'],['Signed as-built sets','At least one'],['Who can waive the original signature on submitted plans','Local authority'],['Owner gets with the as-built plans','Hydraulic calculations']]},
+
+{id:'tags', std:'§34.718', short:'White and blue tags', name:'Installation, service and ITM tags', ed:'28 TAC §34.718 to .720', lesson:`
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Installation</th><th>Service</th><th>ITM</th></tr></thead><tbody>
+<tr><td>Color</td><td>White</td><td>White</td><td><b>Light blue</b></td></tr>
+<tr><td>When</td><td>System is finished and meets the standard</td><td>After any service</td><td>After a new installation or scheduled ITM</td></tr>
+<tr><td>Stays</td><td><b>Life of the system</b></td><td><b>Five years</b></td><td><b>Five years</b></td></tr></tbody></table></div>
+<ul><li>All are <b>5¼ in. high by 2⅝ in. wide</b> and go on the <b>riser of each system</b>.</li>
+<li>A new service or ITM tag goes on <b>each time</b>.</li>
+<li>Day, month and year are <b>punched</b>.</li></ul>
+<h3>Installation tag</h3>
+<ul><li>Records the <b>water supply test data</b>: main drain static and flowing pressure, and the flow test used to design the system.</li>
+<li>Signed by the RME-G or D, with the license number.</li>
+<li>Don't tag until the system meets the NFPA standard, <b>including freeze protection</b>.</li>
+<li>Add another one each time <b>more than 20 sprinklers</b> are added.</li></ul>
+<h3>Service tag</h3>
+<p>Lists the services performed, the RME's name and license number, and the service person's signature. It also shows the date any yellow or red tag conditions were corrected.</p>
+<h3>ITM tag</h3>
+<ul><li>Type: initial installation, monthly, quarterly, annual, third year or fifth year.</li>
+<li>Status afterward: <b>acceptable</b>, yellow tag attached, or red tag attached.</li>
+<li>Records <b>main drain static and flowing pressure</b> at the time of the service.</li></ul>
+<div class="tip">A new system gets <b>two</b> tags: an installation tag and an ITM tag.</div>`,
+nums:[['Tag size','5¼ in. high by 2⅝ in. wide'],['ITM tag color','Light blue'],['Installation and service tag color','White'],['Installation tag stays','Life of the system'],['Service and ITM tags stay','Five years'],['New installation tag when adding','More than 20 sprinklers'],['Where tags go','On each system\'s riser'],['Tags on a new system','Installation and ITM']]},
+
+{id:'yr', std:'§34.721', short:'Yellow and red tags', name:'Yellow and red tags and notice deadlines', ed:'28 TAC §34.721 to .722', lesson:`
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Yellow</th><th>Red</th></tr></thead><tbody>
+<tr><td>Means</td><td>Noncompliant, not tested or maintained to the standards, or has <b>recalled equipment</b></td><td><b>Emergency impairment</b></td></tr>
+<tr><td>Tell the owner and local authority</td><td><b>In writing</b> within <b>five business days</b></td><td><b>Orally, immediately</b>, then in writing within <b>24 hours</b></td></tr>
+<tr><td>After it is removed</td><td>Local authority within <b>five business days</b></td><td>Local authority within <b>five business days</b></td></tr></tbody></table></div>
+<h3>Which tag?</h3>
+<ol><li>Is it an emergency impairment, such as a ruptured pipe or lost water supply? <b>Red.</b></li>
+<li>If not, does it fail to meet a standard, or is there recalled equipment? <b>Yellow.</b></li></ol>
+<h3>Both tags</h3>
+<ul><li>Go on the <b>riser of each system</b>, and are the <b>same size as service tags</b>.</li>
+<li>Are signed by the service person or inspector, whose signature certifies the conditions listed.</li>
+<li>Show the RME's license number and the list of problems.</li></ul>
+<h3>Removing one</h3>
+<ul><li>Only an authorized employee of a <b>registered firm</b>, or a <b>government agency</b> with authority.</li>
+<li>First complete and attach a <b>service tag</b> showing the problem was corrected.</li></ul>
+<div class="tip">A yellow or red tag goes on <b>in addition to</b> the service or ITM tag.</div>`,
+nums:[['Yellow tag notice','Five business days, in writing'],['Red tag, first notice','Orally, immediately'],['Red tag, written notice','Within 24 hours'],['Tag removed: tell the authority','Within five business days'],['Red tag means','Emergency impairment'],['Recalled sprinklers, no emergency','Yellow tag'],['Before removing a yellow or red tag','Attach a service tag']]},
+
+{id:'enf', std:'§6003.251', short:'Violations and penalties', name:'Prohibited practices, discipline and penalties', ed:'Ins. Code §6003.160, .251 to .301 · 28 TAC §34.723 to .724', lesson:`
+<h3>What no one may do</h3>
+<ul><li>Plan, sell, install, maintain or service a system without a registration certificate.</li><li>Act as an RME without a license.</li><li>Get a certificate or license by <b>fraud</b>.</li><li>Work in violation of the chapter or the rules.</li></ul>
+<h3>Inspections by the state</h3>
+<ul><li>The state fire marshal inspects firms from time to time, as needed.</li>
+<li>After a violation, the firm or person is notified within <b>30 days</b> after the inspection report is complete.</li>
+<li>If it isn't corrected in a reasonable time, the state can take action.</li></ul>
+<h3>Discipline</h3>
+<p>After <b>notice and hearing</b>, the state fire marshal may suspend, revoke or refuse to issue or renew. Grounds are breaking the chapter, breaking the rules or standards, or misrepresentation in selling products or services.</p>
+<ul><li>Hearings are held by the <b>State Office of Administrative Hearings</b> under Government Code Chapter 2001.</li>
+<li>Other actions include a cease and desist order, an administrative penalty, and an order to repay people who were harmed.</li></ul>
+<h3>After a denial, refusal or revocation</h3>
+<ul><li>Wait until the <b>first anniversary</b> to reapply. If it went to court, count from the final court order.</li>
+<li>Show <b>good cause</b>, or the application may be denied.</li>
+<li>Failing a written exam isn't covered by this wait.</li></ul>
+<h3>Crime</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Offense</td><td><b>Knowingly</b> breaking §6003.151(a) (certificate), §6003.153 (RME) or §6003.251 (prohibited practices)</td></tr>
+<tr><td>Level</td><td><b>Class B misdemeanor</b></td></tr>
+<tr><td>Where it is tried</td><td><b>Travis County</b> or the county where it happened</td></tr></tbody></table></div>`,
+nums:[['Level of offense','Class B misdemeanor'],['Where a case can be tried','Travis County or where it happened'],['Wait after a revocation','One year'],['Who holds the hearing','State Office of Administrative Hearings'],['Notice of a violation after the inspection report','Within 30 days'],['To reapply, the applicant shows','Good cause']]}
+];
+
+/* ---------- questions ----------
+   [lesson, question, [right, wrong, wrong, wrong] or T/F, why, reference]. Choices are shuffled on screen.
+   Saved progress is keyed to list position, so add new questions at the end. */
+const TF=['True','False'];const T=0,F=1;
+const Q = [
+["start","Which chapter of the Insurance Code regulates fire protection sprinkler systems?",["Chapter 6003","Chapter 6001","Chapter 6002","Chapter 1001"],"6001 covers extinguishers and 6002 covers fire alarm.","Ins. Code Ch. 6003"],
+["start","Who adopts the sprinkler rules?",["The commissioner of insurance","The Texas Water Development Board","NFPA","The state plumbing board"],"The commissioner may issue rules to administer the chapter.","Ins. Code §6003.051"],
+["start","A city wants sprinkler contractors to hold a city registration. Under Chapter 6003 the city",["may not require it","may require it for large jobs","may require it with a $50 fee","may require it after a vote"],"Local governments can't require their own registration certificate.","Ins. Code §6003.003"],
+["start","What may a city require for the installation of a sprinkler system?",["A permit and permit fee","A city contractor exam","Higher insurance limits","A bond from the RME"],"The law allows permits, fees and building code requirements.","Ins. Code §6003.003"],
+["start","What proof of qualification may a county ask a sprinkler contractor for?",["The state registration certificate","A bank statement","Five references","A license issued by that county's building office"],"It can't set qualification or financial requirements beyond that.","Ins. Code §6003.003"],
+["start","A city may require a sprinkler system to conform to the city's building code.",T,"The law allows it.","Ins. Code §6003.003"],
+["start","A local rule is not cancelled by Chapter 6003 if it was in effect on",["September 1, 1983","April 1, 2009","January 1, 2000","July 1, 1996"],"The law protects local rules that were in place on that date.","Ins. Code §6003.003"],
+["start","Who must set up a process for complaints about sprinkler businesses?",["The commissioner of insurance","Each city council","NICET","Each registered firm, for its own work"],"The law gives this duty to the commissioner.","Ins. Code §6003.054"],
+["start","To whom may the commissioner delegate duties under Chapter 6003?",["The state fire marshal","A registered firm","NFPA","County judges"],"The delegation can include issuing licenses and certificates.","Ins. Code §6003.054"],
+["start","The sprinkler rules apply to",["firms and people engaged in the business","every building owner who has a sprinkler system","the general public","fire departments only"],"The subchapter does not apply to the general public.","28 TAC §34.703"],
+["start","The commissioner may ban sprinkler contractors from advertising on the radio.",F,"Rules may not restrict the advertising medium, only false, misleading or deceptive practices.","Ins. Code §6003.053"],
+["start","Fees collected under Chapter 6003 go to",["TDI's operating account in the state treasury","the county where the firm is located","the testing service","the local fire department"],"They are used to administer the chapter.","Ins. Code §6003.056"],
+["defs","What does RME stand for?",["Responsible managing employee","Registered maintenance engineer","Residential master electrician","Required monthly examination"],"It is the licensed person a firm names to see that systems meet the standards.","Ins. Code §6003.001"],
+["defs","A company says it can install sprinklers but has never done it. Under the law the company is",["a sprinkler contractor","exempt","a supplier of sprinkler parts","an inspector"],"Representing itself as able to do the work is enough to meet the definition.","Ins. Code §6003.001"],
+["defs","\"Service\" under Chapter 6003 means maintenance, repair or",["testing","planning","selling","visual inspection"],"The law defines service with those three words.","Ins. Code §6003.001"],
+["defs","Which event is an emergency impairment?",["An unexpected pipe rupture","A planned shutdown for a remodel","A missing sign","An overdue inspection"],"It is an unexpected event that puts all or part of the system out of order.","28 TAC §34.706"],
+["defs","Who holds a \"registration certificate\"?",["The contractor","The RME","The building owner","The local authority"],"The contractor is registered and the RME is licensed.","Ins. Code §6003.001"],
+["defs","Under the rules, an inspection is a",["visual examination","main drain flow test","trip test","pump test"],"Physical checks such as flow and trip tests are testing.","28 TAC §34.706"],
+["defs","Adding sprinklers to an existing system counts as",["installation","inspection","testing","maintenance only"],"Installation includes extending, modifying or altering equipment.","Ins. Code §6003.001"],
+["defs","Under the rules, an employee's pay must be subject to",["social security and income tax deductions","a yearly bonus","an agreement with a labor union about wages","a 1099 form"],"A 1099 worker does not fit the rules' definition of employee.","28 TAC §34.706"],
+["defs","A worker paid through a staff leasing company can count as the registered firm's employee.",T,"The definition includes workers paid that way.","28 TAC §34.706"],
+["defs","Which is an example of testing under the rules?",["Tripping a dry pipe valve","Looking at sprinklers from the floor","Filling out a proposal","Delivering pipe"],"Testing means physical checks such as flow, pump, alarm and trip tests.","28 TAC §34.706"],
+["defs","Work done on a system after the first installation, other than inspecting or testing, is",["repair","planning","certification","sale"],"That is the rules' definition of repair.","28 TAC §34.706"],
+["defs","How can a contractor certify a new installation?",["With a contractor's material and test certificate","With a verbal statement to the owner or local authority","With a paid invoice","With a photo of the riser"],"A completed service tag or other required form also certifies work.","28 TAC §34.706"],
+["defs","Underground piping can be part of a fire protection sprinkler system under the law.",T,"The definition covers underground or overhead piping.","Ins. Code §6003.001"],
+["stds","Which edition of NFPA 13 does Texas adopt in the sprinkler rules?",["2019","2016","2022","2025"],"The rule lists NFPA 13-2019.","28 TAC §34.707"],
+["stds","Which edition of NFPA 25 does Texas adopt in the sprinkler rules?",["2020","2017","2019","2023"],"The rule lists NFPA 25-2020.","28 TAC §34.707"],
+["stds","Which adopted standard covers fire pumps?",["NFPA 20","NFPA 14","NFPA 22","NFPA 24"],"NFPA 20-2019 covers stationary pumps.","28 TAC §34.707"],
+["stds","Which adopted standard covers private fire service mains?",["NFPA 24","NFPA 13R","NFPA 20","NFPA 30"],"NFPA 24-2019 covers private mains and their appurtenances.","28 TAC §34.707"],
+["stds","Which adopted standard covers standpipe and hose systems?",["NFPA 14","NFPA 15","NFPA 22","NFPA 409"],"NFPA 14-2019 covers standpipes.","28 TAC §34.707"],
+["stds","A sprinkler system goes in a single-family house. Which adopted standard is written for it?",["NFPA 13D","NFPA 13R","NFPA 14","NFPA 750"],"13D covers one- and two-family dwellings. 13R covers low-rise residential.","28 TAC §34.707"],
+["stds","Which adopted standard covers water tanks for private fire protection?",["NFPA 22","NFPA 20","NFPA 24","NFPA 214"],"The rule lists NFPA 22-2018.","28 TAC §34.707"],
+["stds","Which standard is not on the sprinkler rules' adopted list?",["NFPA 72","NFPA 13R","NFPA 25","NFPA 750"],"NFPA 72 is adopted in the fire alarm rules.","28 TAC §34.707"],
+["stds","Which adopted standard covers aircraft hangars?",["NFPA 409","NFPA 307","NFPA 30B","NFPA 16"],"NFPA 409-2016 covers hangars. 307 covers marine terminals.","28 TAC §34.707"],
+["stds","When may work follow a standard that differs from the state-adopted one?",["When the local government has adopted that standard","When the owner asks for it","When the RME prefers it","When the standard's materials are in short supply"],"The rule makes an exception for standards adopted by the political subdivision.","28 TAC §34.716"],
+["stds","Which organization is approved for testing sprinkler license applicants?",["NICET","UL","ESA","FM Global"],"The rule names NICET.","28 TAC §34.709"],
+["stds","An approved testing laboratory's job under the rules is to",["list equipment","license RMEs","review plans","set fees"],"The laboratory lists equipment for use under the adopted standards.","28 TAC §34.708"],
+["firm","Which certificate lets a firm plan and install a system in a warehouse?",["General","Dwelling","Underground fire main","Any of the three"],"Only the General certificate covers all systems.","28 TAC §34.710"],
+["firm","Which work is not allowed under an Underground Fire Main certificate?",["Planning","Installation","Sales","Maintenance"],"The rule leaves planning out of that certificate.","28 TAC §34.710"],
+["firm","A firm with a Dwelling certificate may install a system in",["a two-family house","a 12-unit apartment building","a restaurant","a church"],"It is limited to one- or two-family dwellings.","28 TAC §34.710"],
+["firm","A firm's only RME leaves. How long may the firm keep operating without approval for more time?",["30 days","14 days","60 days","90 days"],"The commissioner may approve a longer period.","Ins. Code §6003.153"],
+["firm","Where must a contractor's registration certificate number be shown?",["On every bid, proposal, offer and installation drawing","On invoices sent after the system has been finished","On employee badges","On each sprinkler"],"The law requires it to be prominently displayed.","Ins. Code §6003.155"],
+["firm","How is a sprinkler firm's number shown on its service vehicles?",["SCR-number, marked TX","ACR-number, marked TX","ECR-number, marked TX","RME-number, marked TX"],"SCR is sprinkler, ACR is alarm and ECR is extinguisher.","28 TAC §34.716"],
+["firm","How tall must vehicle lettering be?",["At least 1 in.","At least ½ in.","At least 3 in.","At least 6 in."],"It goes on each side in a contrasting color.","28 TAC §34.716"],
+["firm","A registered firm may subcontract sprinkler work to an unregistered firm if the RME agrees.",F,"The rule prohibits subcontracting this work to an unregistered firm.","28 TAC §34.710"],
+["firm","Where must certificates and licenses be posted?",["In a conspicuous place at the business","At each job site","On both sides of the firm's service vehicles","In the RME's home"],"The law requires posting at the contractor's place of business.","Ins. Code §6003.154"],
+["firm","Each partner in a joint venture holds a registration certificate. The joint venture itself",["does not have to register in its own name","must register within 14 days","must register as a Dwelling firm","can't do sprinkler work"],"The law allows this when every partner or joint venturer is registered.","Ins. Code §6003.151"],
+["firm","A firm will be sold completely. When should the new application be submitted?",["14 days before the sale","14 days after the sale","30 days after the sale","At the next renewal"],"A total change of ownership makes the current certificate invalid.","28 TAC §34.710"],
+["firm","A firm moves to a new address. When is written notice and the fee due?",["Within 14 days after the move","Within 60 days after the move","30 days before the move","At the next renewal"],"A revised certificate is required.","28 TAC §34.710"],
+["firm","Which address may a sprinkler firm use as its business location?",["A physical address","A P.O. box","A mail forwarding service","A phone number"],"The rule does not accept a mailing address or P.O. box.","28 TAC §34.710"],
+["app","What is the minimum liability coverage for each occurrence?",["$100,000","$50,000","$300,000","$2,000,000"],"It is a combined limit for bodily injury and property damage.","Ins. Code §6003.152"],
+["app","What is the minimum aggregate coverage for each policy year?",["$300,000","$100,000","$900,000","$1,000,000"],"The aggregate covers all occurrences in the policy year.","Ins. Code §6003.152"],
+["app","An RME-General applicant is not an engineer. Which NICET level in water-based systems layout is required?",["Level III","Level I","Level II","Level IV"],"Level II layout is for RME-Dwelling.","28 TAC §34.713"],
+["app","An RME-Dwelling applicant is not an engineer. What is required besides current employment?",["NICET Level II in sprinkler layout","NICET Level III in fire alarm","A plumbing license","Five years of experience"],"The rule asks for NICET Level II and employment by a registered contractor.","28 TAC §34.713"],
+["app","Which NICET certification area applies to an RME-General Inspector?",["Inspection and testing of water-based systems","Layout of water-based fire protection systems","Special hazards systems","Fire alarm systems"],"Level II in that area is required, plus employment by a registered contractor.","28 TAC §34.713"],
+["app","An RME-Underground applicant who is not an engineer must",["score at least 70% on the underground test","hold NICET Level III","complete a seven-hour course","work at least two years as a registered firm's helper"],"The test covers underground fire mains for sprinkler systems.","28 TAC §34.713"],
+["app","A firm's only RME holds a General Inspector license. Does this satisfy the rule for a full-time RME?",["No","Yes","Yes, for 90 days","Yes, if the firm is small"],"The rule says this license does not meet the requirement.","28 TAC §34.713"],
+["app","One person may be the designated full-time RME for two registered firms.",F,"An applicant may not name the full-time RME of another registered firm.","28 TAC §34.713"],
+["app","How long may an application stay incomplete before a new one is needed?",["180 days from receipt","14 days from receipt","90 days from receipt","Two years from receipt"],"A new application includes all the fees again.","28 TAC §34.713"],
+["app","Who signs the certificate application for a corporation?",["An officer","Any RME","Every shareholder","The insurance agent"],"Each partner signs for a partnership.","28 TAC §34.713"],
+["app","An RME applicant starts the process by requesting",["a fingerprint service code","a building permit","a credit report from the employer","a credit report"],"The rule also requires a criminal history report.","28 TAC §34.713"],
+["app","What must a corporation's franchise tax certificate show?",["That the corporation is in active status","That it has no debts","That the corporation has at least 10 employees","That it is five years old"],"It comes from the State Comptroller's Office.","28 TAC §34.713"],
+["lic","Which license lets a person supervise the installation of any sprinkler system?",["RME-General","RME-Dwelling","RME-Underground","RME-General Inspector"],"The General license covers all systems, including dwellings.","28 TAC §34.716"],
+["lic","Which license is for inspection, testing and maintenance service only?",["RME-General Inspector","RME-Dwelling","RME-Underground","Fire alarm technician"],"It does not allow the holder to supervise installations.","28 TAC §34.711"],
+["lic","An RME-Dwelling may supervise an installation in",["a duplex","a hotel","a small office","a three-story apartment building"],"It is limited to one- and two-family dwellings.","28 TAC §34.716"],
+["lic","Who may perform ITM service on a sprinkler system in an office building?",["An RME-General or RME-General Inspector","An RME-Dwelling","An RME-Underground","Any helper with two years of experience"],"One- and two-family dwellings are the only exception.","28 TAC §34.716"],
+["lic","An RME-Underground may supervise the installation of",["underground piping that supplies a sprinkler system","overhead piping in a warehouse with storage racks","a home sprinkler system","a standpipe in a stairwell"],"The license covers underground fire mains only.","28 TAC §34.716"],
+["lic","An RME goes to work for a different firm. How soon is the written notice due?",["Within 14 days","Within 24 hours","Within 30 days","At renewal"],"A new employer, home address or mailing address needs a revised license.","28 TAC §34.711"],
+["lic","An RME is fired. Who must notify the state fire marshal, and how soon?",["The firm, within 14 days","The RME, within 60 days","The local authority, within 5 days","No one"],"The registered firm reports the termination.","28 TAC §34.711"],
+["lic","An RME with a valid license is between jobs. May the RME supervise an installation as a business?",["No, employment by a registered firm is required","Yes, for 30 days","Yes, for one- and two-family homes","Yes, if the building's owner agrees in writing"],"A licensee must be employed by a registered firm.","28 TAC §34.711"],
+["lic","Who must be at each office where a firm plans sprinkler systems?",["A full-time RME-General or RME-Dwelling","A professional engineer","An RME-General Inspector with ITM experience","A fire marshal"],"The RME must be licensed for the work the firm does.","28 TAC §34.716"],
+["lic","An RME may lend a license to a coworker for one day.",F,"A license can't be transferred, temporarily or permanently.","28 TAC §34.711"],
+["lic","What happens to a license that someone alters?",["It becomes invalid","It is reissued free","It stays valid until renewal","It becomes a Dwelling license"],"Alteration is also a basis for administrative action.","28 TAC §34.712"],
+["lic","An RME loses a license. What must the RME get?",["A duplicate license","A new test score","A revised certificate","A letter from NICET"],"Written notice without delay and the fee are required.","28 TAC §34.711"],
+["exempt","A small repair is exempt if the total contract price is less than",["$100","$50","$500","$1,000"],"The price includes labor, materials and all other services.","Ins. Code §6003.002"],
+["exempt","A contractor splits a $900 job into ten small contracts to avoid the law. The work is",["not exempt","exempt","exempt if the owner agrees","exempt for one year"],"A project can't be divided to evade the chapter.","Ins. Code §6003.002"],
+["exempt","Sprinkler work in which building is outside Chapter 6003?",["An office building owned by the State of Texas","A city library","A county jail paid for with county funds","A private hospital"],"The property exemption covers federal and state property.","Ins. Code §6003.002"],
+["exempt","A supplier sells pipe and fittings to a registered contractor. The supplier",["is exempt","needs an SCR-U","needs an RME on staff","needs a city permit"],"Selling or supplying materials to a registered contractor is exempt.","Ins. Code §6003.002"],
+["exempt","A homeowner installs sprinklers in their own home. To stay exempt, the home can't be offered for sale or lease for",["one year","30 days","six months","two years"],"The year runs from the date of installation.","Ins. Code §6003.002"],
+["exempt","An engineer who acts only as an engineer needs an RME license.",F,"The chapter does not apply to an engineer acting solely in that professional capacity.","Ins. Code §6003.002"],
+["exempt","Who may service a sprinkler system without a certificate of registration?",["The building's owner","A tenant's plumber","A handyman hired by the owner","Any licensed electrician"],"When someone other than the owner does it, it must be a registered firm.","28 TAC §34.716"],
+["exempt","A consultant walks a building and looks at the sprinklers, with no testing, service or certification. A certificate of registration is",["not required","required","required for buildings over 10,000 sq ft","required in cities"],"A visual inspection alone does not need one.","28 TAC §34.716"],
+["exempt","A city employee repairs the sprinkler system in the city's own building as part of the job. This work is",["exempt","allowed only with an SCR","allowed only under $100","a prohibited practice"],"Government employees acting for their employer are exempt.","Ins. Code §6003.002"],
+["exempt","Someone installs a sprinkler system as ordered by a court. Chapter 6003",["does not apply","applies in full","applies to the planning only","applies after 30 days"],"Acting under court order is exempt.","Ins. Code §6003.002"],
+["exempt","Does Chapter 6003 allow a registered contractor to practice engineering?",["No","Yes, for sprinkler systems","Yes, with an RME-General","Yes, under $100"],"Engineering still requires compliance with Occupations Code Chapter 1001.","Ins. Code §6003.002"],
+["exempt","A regular employee of a registered contractor is exempt from Chapter 6003.",T,"The chapter exempts a registered contractor's regular employees.","Ins. Code §6003.002"],
+["test","What grade passes the sprinkler rules test?",["70%","60%","75%","80%"],"The rule requires at least 70 percent.","28 TAC §34.715"],
+["test","How many times may you schedule the same type of test in 12 months?",["Three","Two","Five","No limit"],"The rule sets the limit at three.","28 TAC §34.715"],
+["test","How long after passing the rules test do you have to finish the license application?",["One year","60 days","180 days","Three years"],"After one year the test is void, except tests given by NICET.","28 TAC §34.715"],
+["test","A license expired 18 months ago and is being renewed. Is a new test needed?",["No","Yes","Only the technical test","Only if the firm moved"],"No test is needed within two years of expiration.","28 TAC §34.715"],
+["test","A license expired three years ago. What is required to be licensed again?",["A new application and test","The late fee only","A public hearing","A letter from the former employer"],"At two years or longer, the person starts over.","28 TAC §34.715"],
+["test","A testing service sends exam results to the state. How soon must the examinee be notified?",["Within 14 days","Within 3 days","Within 45 days","Within 90 days"],"The general limit is 30 days after the exam.","Ins. Code §6003.157"],
+["test","Exam results will be more than 90 days late. What must the state fire marshal do?",["Send the reason before the 90th day","Refund the fee","Pass the examinee","Schedule a new exam at no cost to the examinee"],"The notice explains the reason for the delay.","Ins. Code §6003.157"],
+["test","A person who failed the exam wants to know how they did. What must they do?",["Ask for an analysis in writing","File a lawsuit","Request a hearing within 30 days","Wait one year"],"The state fire marshal must then send the analysis.","Ins. Code §6003.157"],
+["test","Continuing education for an RME is",["voluntary","required every year","required every two years","required after a violation"],"The law says participation is voluntary.","Ins. Code §6003.158"],
+["test","Who sets the scope and type of the license exam?",["The state fire marshal","NFPA","The testing service","The Legislature"],"The state fire marshal may contract with a testing service to give it.","Ins. Code §6003.156"],
+["test","The department must accept every license from another state.",F,"It may waive a requirement when the other state's requirements are substantially equivalent.","Ins. Code §6003.159"],
+["test","An examinee fails. What must be filed to test again?",["A retest application with the fee","A new insurance certificate","A letter from the RME","A request for a hearing"],"The rule requires the application and fee.","28 TAC §34.715"],
+["fees","What is the initial fee for a General certificate, not counting the application fee?",["$900","$300","$450","$1,800"],"A $50 application fee is added to a new application.","28 TAC §34.714"],
+["fees","What application fee goes with a new certificate of registration?",["$50","$20","$35","$100"],"All initial certificate applications include it.","28 TAC §34.714"],
+["fees","What is the initial fee for an RME-General license?",["$200","$50","$150","$350"],"The two-year renewal is $350.","28 TAC §34.714"],
+["fees","What is the initial fee for an RME-General Inspector license?",["$50","$35","$150","$200"],"It renews for $100 for two years.","28 TAC §34.714"],
+["fees","What is the two-year renewal fee for an Underground certificate?",["$600","$200","$300","$1,800"],"Dwelling and Underground certificates have the same fees.","28 TAC §34.714"],
+["fees","How much does a duplicate license cost?",["$35","$0","$20","$70"],"Revised documents are also $35.","28 TAC §34.714"],
+["fees","An RME-General license expired 30 days ago. What late fee is added?",["$100","$35","$50","$200"],"For 1 to 90 days it is half the $200 initial fee.","28 TAC §34.714"],
+["fees","A General certificate expired six months ago. What late fee applies?",["$900","$225","$450","$1,800"],"From 91 days to two years it equals the initial fee.","28 TAC §34.714"],
+["fees","How long is a first license or certificate generally valid?",["One year","Six months","Two years","Three years"],"After that, renewals last two years.","Ins. Code §6003.201"],
+["fees","How long does a renewed license last?",["Two years","One year","Three years","Five years"],"Both years' fees are paid at renewal.","Ins. Code §6003.201"],
+["fees","A license has been expired for one year. May the person skip the late fee by applying for a new license?",["No","Yes","Yes, after a hearing","Yes, if the employer agrees"],"A new one can't be issued when it has been expired less than two years.","28 TAC §34.714"],
+["fees","A renewal postmarked on the expiration date is on time.",T,"It must be postmarked on or before the expiration date.","28 TAC §34.714"],
+["fees","What must a firm have before its certificate can be renewed?",["A licensed full-time RME","A new building permit","A NICET office","A second location"],"The rule requires at least one RME as a full-time employee.","28 TAC §34.713"],
+["fees","How far ahead must the department send a notice of expiration?",["At least 30 days","At least 7 days","At least 14 days","At least 180 days"],"It goes to the holder's last known address.","Ins. Code §6003.202"],
+["work","Who supplies the contractor's material and test certificate form?",["The State Fire Marshal's Office","NICET","The manufacturer of the pipe and fittings","The building owner"],"The rule says it must come from that office.","28 TAC §34.716"],
+["work","Where is the contractor's material and test certificate placed at the site?",["On or near the system riser","At the fire department connection","On the front door","At the fire pump only"],"The original stays at the site.","28 TAC §34.716"],
+["work","How soon must the local authority get its copy of the material and test certificate?",["Within 10 days after completion","Within 24 hours after completion","Within 30 days after completion","Before installation starts"],"It is the third copy.","28 TAC §34.716"],
+["work","How long does the installing firm keep its copy of the material and test certificate?",["For the life of the system","One year","Five years","Ten years after the installation"],"It stays in a separate file used only for these certificates.","28 TAC §34.716"],
+["work","The installation standard for a job does not require testing. What is done with the test certificate?",["Complete all but the testing portion","Skip it entirely","Send a blank copy","Write it up as a service tag"],"All the other sections still have to be completed.","28 TAC §34.716"],
+["work","Which RME may not sign off on a new installation?",["RME-General Inspector","RME-General","RME-Dwelling, in a home","RME-Underground, for a fire main"],"The rule names types G, D and U.","28 TAC §34.716"],
+["work","An owner hires a company to test the building's sprinkler system. The company must be",["a registered firm","the original installer","a plumbing company","a city department"],"Service, maintenance or testing by anyone other than the owner requires it.","28 TAC §34.716"],
+["work","Planning a sprinkler system must be done under",["the direct supervision of the right RME","the owner's direction","the fire marshal's supervision","a NICET examiner"],"The RME must be licensed for that kind of system.","28 TAC §34.716"],
+["work","Which records must a sprinkler firm keep?",["Service, maintenance, testing and certification","Testing only","Installations of more than 20 sprinklers only","Emergency calls only"],"They must be available to the state fire marshal.","28 TAC §34.716"],
+["work","A sprinkler system may be installed without an RME's supervision if it has fewer than 20 sprinklers.",F,"All systems installed under the chapter need supervision by the right RME.","28 TAC §34.716"],
+["work","A system has both aboveground and underground piping. Test certificates are made for",["aboveground and underground piping","aboveground piping only","underground piping only","fittings only"],"The rule covers the certificate for either type of piping.","28 TAC §34.716"],
+["plans","An alteration adds 12 sprinklers in an area that was already fully protected. Are updated plans required?",["No","Yes","Only if the owner asks","Only in a high-rise"],"Updated plans are not required for 20 or fewer when all areas were already protected.","28 TAC §34.717"],
+["plans","Updated plans are required for an alteration of more than how many sprinklers?",["20","5","10","50"],"The rule sets the line at more than 20.","28 TAC §34.717"],
+["plans","What goes to the owner with the as-built plans?",["Hydraulic calculations","The firm's insurance policy","The RME's test scores","A list of suppliers"],"The plans show piping, calculations and alarm configurations.","28 TAC §34.717"],
+["plans","How long must the firm keep a set of as-built plans?",["For the life of the system","Two years","Five years","Ten years after the installation"],"Updated plans are kept just as long.","28 TAC §34.717"],
+["plans","Who signs and dates the as-built plans?",["The RME","The owner","The local authority","The pipe fitter"],"At least one set has the RME's original signature.","28 TAC §34.717"],
+["plans","Who can waive the original signature on plans submitted for a permit?",["The local authority","The building's owner","The RME","The architect"],"The waiver applies to plans submitted to an authority, not to as-built plans.","28 TAC §34.717"],
+["plans","What does the RME certify on submitted plans?",["That they comply with the adopted NFPA standards","That the price is fair","That the building's owner has reviewed and approved them","That the materials are in stock"],"The certification uses the RME plan stamp.","28 TAC §34.717"],
+["plans","Which number must be on all sprinkler plans along with the RME's license number?",["The firm's certificate of registration number","The owner's tax number","The permit number","The candidate number on the RME's NICET letter"],"The firm's name, address and phone are required too.","28 TAC §34.717"],
+["plans","At least one set of as-built plans must carry the RME's original signature.",T,"The rule requires one signed, dated set.","28 TAC §34.717"],
+["plans","A previously unprotected floor gets 15 new sprinklers. Does the \"20 sprinklers or less\" exception apply?",["No, because the area was not protected before","Yes, because it is under 20","Yes, if the owner agrees","Yes, because the building already had a sprinkler system"],"The exception requires that all floor areas were already protected.","28 TAC §34.717"],
+["plans","Which date must be on signed as-built plans besides the RME's signature date?",["The date of installation, alteration or addition","The date of the bid","The date the building was first opened to the public","The RME's renewal date"],"It is one of the listed items for as-built plans.","28 TAC §34.717"],
+["tags","What color is an ITM tag?",["Light blue","White","Yellow","Green"],"Installation and service tags are white.","28 TAC §34.720"],
+["tags","What size are sprinkler system tags?",["5¼ in. high by 2⅝ in. wide","3 in. by 3 in.","5 in. high by 4 in. wide","8½ in. by 11 in."],"All the tags in the rules are the same size.","28 TAC §34.718"],
+["tags","How long must an installation tag stay on the system?",["For the life of the system","One year","Five years","Until the next inspection"],"The tag itself says so.","28 TAC §34.718"],
+["tags","How long must a service tag stay on the riser?",["Five years","One year","Two years","For the life of the system"],"ITM tags also stay five years.","28 TAC §34.719"],
+["tags","Which tags does a newly finished system get?",["Installation and ITM","Installation only","Service only","Service and yellow"],"The ITM tag goes on after the required first tests and inspections.","28 TAC §34.718"],
+["tags","When does an existing system need another installation tag?",["When more than 20 sprinklers are added","Every five years","After each five-year inspection service","When the owner changes"],"It goes on in addition to the existing installation tag.","28 TAC §34.718"],
+["tags","Where do sprinkler tags go?",["On the riser of each system","On the control room door","On the fire pump only","On the nearest sprinkler"],"Each system's riser gets its own tag.","28 TAC §34.719"],
+["tags","An ITM tag must record the static and flowing pressure from",["the main drain test","the fire pump relief valve","the inspector's test connection","the city hydrant"],"It is taken when the ITM service is done.","28 TAC §34.720"],
+["tags","Which of these may not be tagged as complete?",["A system without its required freeze protection","A system in a one-story building","A system with 20 sprinklers","A system that takes its water from a fire pump"],"The system must comply with the standard, including freeze protection methods.","28 TAC §34.718"],
+["tags","Who signs an installation tag?",["RME-G or RME-D","RME-I","The owner","The local authority"],"The tag also has the RME's license number.","28 TAC §34.718"],
+["tags","A new ITM tag goes on each time ITM service is performed.",T,"The rule requires a new tag each time.","28 TAC §34.720"],
+["tags","How are the day, month and year shown on a service tag?",["They are punched","They are stamped in ink","They are left blank","They are printed at the factory"],"The rule says they are to be punched.","28 TAC §34.719"],
+["tags","Which is a status choice on an ITM tag?",["Acceptable","Pending","Expired","Exempt"],"The others are yellow tag attached and red tag attached.","28 TAC §34.720"],
+["yr","Which condition calls for a red tag?",["An emergency impairment","A missing spare sprinkler","An overdue annual test","A recalled sprinkler that still works"],"The others, if they don't create an emergency impairment, get a yellow tag.","28 TAC §34.722"],
+["yr","A system contains recalled sprinklers, but there is no emergency impairment. Which tag goes on?",["Yellow","Red","White only","Blue only"],"Recalled equipment is named in the yellow tag rule.","28 TAC §34.721"],
+["yr","After a red tag is attached, what is the first notice?",["Oral, immediately","Written, within 24 hours","Written, within three business days","Written, within five business days"],"The written notice follows within 24 hours.","28 TAC §34.722"],
+["yr","How soon must written notice of a red tag go out?",["Within 24 hours","Within three business days","Within five business days","Within 10 days"],"It goes to the owner and, where available, the local authority.","28 TAC §34.722"],
+["yr","How soon must written notice of a yellow tag go out?",["Within five business days","Within 24 hours","Within 48 hours","Within 30 days"],"It goes to the owner and the local authority.","28 TAC §34.721"],
+["yr","A red tag is removed. How soon must the local authority be notified?",["Within five business days","Within 24 hours","Within three business days","Within 14 days"],"The limit is the same for a yellow tag.","28 TAC §34.722"],
+["yr","What must be attached before a yellow tag is removed?",["A service tag showing the corrections","A new installation tag signed by the RME","A red tag","A copy of the invoice"],"The service tag shows the noncompliant conditions were corrected.","28 TAC §34.721"],
+["yr","Who may remove a red tag?",["A registered firm's authorized employee","The building owner","The manager who called for the service","The owner's insurer"],"An authorized government agency representative may also remove it.","28 TAC §34.722"],
+["yr","A yellow tag takes the place of the service tag.",F,"The yellow tag is attached in addition to the service tag.","28 TAC §34.719"],
+["yr","What size are yellow and red tags?",["The same as service tags","Half the size of service tags","Twice the size of service tags","Any size"],"They are 5¼ in. by 2⅝ in.","28 TAC §34.721"],
+["yr","What does the signature on a yellow tag certify?",["The conditions that put the system out of compliance","That the system is in full working order","That the owner has paid","That repairs are done"],"The service person or inspector signs it.","28 TAC §34.721"],
+["yr","A system is in good condition but is not being tested as the standard requires. Which tag fits?",["Yellow","Red","None","Installation"],"Not being tested or maintained to the standards is a yellow tag condition.","28 TAC §34.721"],
+["enf","Knowingly working as a sprinkler contractor without a certificate is a",["Class B misdemeanor","Class A misdemeanor","Class C misdemeanor","state jail felony"],"The law sets a Class B misdemeanor.","Ins. Code §6003.301"],
+["enf","Where may a Chapter 6003 criminal case be tried?",["Travis County or where the offense happened","The county where the contractor's office is located","Any county the state picks","Federal court"],"The law gives those two choices.","Ins. Code §6003.301"],
+["enf","A certificate is revoked and no one goes to court. When may the firm reapply?",["One year after the revocation","30 days after the revocation","Two years after the revocation","At any time"],"With court review, the year runs from the final court order.","Ins. Code §6003.255"],
+["enf","What must a firm show when it reapplies after a revocation?",["Good cause","A new company name","A new building","Double the insurance"],"Without good cause, the commissioner may deny the application.","Ins. Code §6003.255"],
+["enf","Who holds the hearing when the state proposes to suspend a license?",["State Office of Administrative Hearings","The local fire marshal","The Texas Legislature","The testing service that gave the exam"],"The license holder is entitled to this hearing.","Ins. Code §6003.253"],
+["enf","Which Government Code chapter governs disciplinary proceedings?",["2001","552","791","1001"],"It is the Administrative Procedure Act.","Ins. Code §6003.254"],
+["enf","A state inspection finds a violation. How soon must the firm be notified after the report is done?",["Within 30 days","Within 24 hours","Within 60 days","Within 90 days"],"The notice goes to the firm or person responsible for correcting it.","28 TAC §34.723"],
+["enf","Which is grounds for suspending a license?",["Misrepresentation in selling services","Losing a bid","Advertising under a trade name","Working on weekends"],"Misrepresentation in products or services is named in the law.","Ins. Code §6003.252"],
+["enf","A registration certificate may be transferred to a new owner for a fee.",F,"Certificates and licenses are not transferable.","Ins. Code §6003.160"],
+["enf","Which is a possible administrative action under the rules?",["A cease and desist order","A jail sentence","Seizure of the customer's building","Loss of a driver's license"],"Suspension, revocation, penalties and restitution are also listed.","28 TAC §34.724"],
+["enf","Discipline against a license holder comes only after",["notice and hearing","a criminal conviction","three complaints","a vote of other contractors"],"The law requires both steps.","Ins. Code §6003.252"],
+["enf","A person who only failed the written exam may apply again without waiting a year.",T,"The one-year wait does not apply to failing a written exam.","Ins. Code §6003.255"]
+].map((x,i)=>{const tf=!Array.isArray(x[2]);return {id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:tf?TF:x[2],a:tf?x[2]:0,e:x[3],r:x[4]}});
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=m=>/^\d/.test(m.std);
+const std=()=>'Ins. Code Ch. 6003 and 28 TAC §34.700'; /* the same for every question, so it gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=()=>3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{
+ // TODO(human): decide how many questions each lesson quiz asks. Right now it is a third of the lesson's bank, at least 5.
+ const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+const startDrill=()=>startQuiz('drill',pickQuestions(Q,15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>{const low=y1>y2;return `<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)" stroke="#fff"/><text class="lbl" x="${x1}" y="${low?y1+22:y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${low?y1+40:y1-6}" text-anchor="${anchor}">${s}</text></a>`};
+ const SS='#c3cad0',SD='#98a2aa',DK='#2b2f33',RD='#c8202a',IV='#f6f4ee',YL='#f2c81f',BL='#a9d3ee',WD='#8a6a4a'; /* stainless, shaded, black, red, ivory, yellow tag, light blue tag, wood */
+ const txt=(x,y,s,t,c=DK)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${s}px Barlow,sans-serif;fill:${c}">${t}</text>`;
+ /* hanging tag: x is its center, y is the hole */
+ const tag=(x,y,c)=>`<path d="M${x} ${y-12} v12" stroke="${DK}" stroke-width="1.2"/><rect x="${x-9}" y="${y-4}" width="18" height="36" rx="2" fill="${c}" stroke="${DK}" stroke-width="1.2"/><path d="M${x-5} ${y+8} h10 M${x-5} ${y+14} h10 M${x-5} ${y+20} h7" stroke="${DK}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff" stroke="${DK}" stroke-width=".8"/>`;
+ /* square panel label */
+ const lab=(x,y,c)=>`<rect x="${x}" y="${y}" width="22" height="22" fill="${c}" stroke="${DK}" stroke-width="1"/><path d="M${x+4} ${y+6} h14 M${x+4} ${y+11} h14 M${x+4} ${y+16} h9" stroke="${DK}" stroke-width="1.4"/>`;
+ const ext=(x,y)=>`<path d="M${x-14} ${y+28} q0 -14 14 -14 q14 0 14 14 v60 h-28 z" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><rect x="${x-4}" y="${y+6}" width="8" height="9" fill="${DK}"/><path d="M${x-13} ${y+3} h22 M${x-13} ${y+9} h15" stroke="${DK}" stroke-width="3.5"/><path d="M${x-5} ${y+10} q-18 4 -16 28 v22" stroke="${DK}" stroke-width="3" fill="none"/><rect x="${x-10}" y="${y+50}" width="20" height="20" fill="#fff" stroke="${DK}" stroke-width=".8"/>`;
+ return `<svg class="scene" viewBox="0 0 900 510" role="group" aria-label="A fire protection office with a certificate, license, calendar, standards and exam, a marked service van, a building owner, and a room with a sprinkler riser carrying white, blue, yellow and red tags">
+ <rect x="0" y="430" width="900" height="10" fill="var(--steel)"/>
+ <!-- office -->
+ <rect x="16" y="130" width="384" height="300" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="8" y="122" width="400" height="10" fill="var(--steel)"/>
+ <rect x="36" y="168" width="72" height="54" fill="${WD}"/><rect x="41" y="173" width="62" height="44" fill="${IV}"/>${txt(72,186,7,'CERTIFICATE OF')}${txt(72,195,7,'REGISTRATION')}<path d="M50 203 h30" stroke="${DK}" stroke-width="1.2"/><circle cx="91" cy="206" r="6" fill="${RD}"/>
+ <rect x="136" y="178" width="56" height="36" rx="4" fill="#fff" stroke="${DK}" stroke-width="1.5"/><rect x="136" y="178" width="56" height="9" rx="3" fill="${RD}"/><circle cx="149" cy="197" r="5" fill="${SD}"/><path d="M142 210 q7 -9 14 0 z" fill="${SD}"/><path d="M162 195 h24 M162 201 h24 M162 207 h16" stroke="${DK}" stroke-width="1.6"/>
+ <rect x="222" y="168" width="50" height="54" rx="3" fill="#fff" stroke="${DK}" stroke-width="1.5"/><rect x="222" y="168" width="50" height="13" rx="3" fill="${RD}"/>${txt(247,210,24,'30')}
+ <rect x="298" y="222" width="90" height="6" fill="${WD}"/><rect x="304" y="180" width="13" height="42" fill="#3d6fa3" stroke="${DK}"/><rect x="317" y="174" width="15" height="48" fill="${RD}" stroke="${DK}"/><rect x="332" y="184" width="12" height="38" fill="#5c7f78" stroke="${DK}"/><rect x="344" y="178" width="14" height="44" fill="${DK}" stroke="${DK}"/><rect x="358" y="182" width="13" height="40" fill="#c98b2c" stroke="${DK}"/>
+ <rect x="30" y="366" width="262" height="8" fill="${WD}"/><path d="M40 374 V430 M282 374 V430" stroke="${WD}" stroke-width="6"/>
+ <path d="M38 352 q12 -7 24 0 q12 -7 24 0 v13 q-12 -6 -24 0 q-12 -6 -24 0 z" fill="${IV}" stroke="${DK}" stroke-width="1.5"/><path d="M62 352 v13" stroke="${DK}"/>
+ <path d="M110 366 l6 -34 h34 l-6 34 z" fill="#fff" stroke="${DK}" stroke-width="1.5"/><path d="M121 341 h22 M120 347 h22 M119 353 h14" stroke="${DK}" stroke-width="1.5"/>
+ <rect x="172" y="316" width="56" height="38" rx="2" fill="${DK}"/><rect x="176" y="320" width="48" height="30" fill="#b9cbd8"/><path d="M182 328 l3 3 5 -6 M182 340 l3 3 5 -6" stroke="${DK}" stroke-width="2" fill="none"/><path d="M196 329 h22 M196 341 h22" stroke="${DK}" stroke-width="2"/><path d="M200 354 v10 M190 365 h20" stroke="${DK}" stroke-width="4"/>
+ <path d="M246 362 h26" stroke="${WD}" stroke-width="6"/><g transform="rotate(-28 262 344)"><rect x="248" y="336" width="20" height="15" rx="2" fill="${WD}" stroke="${DK}"/><path d="M268 343 h22" stroke="${WD}" stroke-width="4"/></g>
+ <path d="M312 352 l70 -14 v8 l-70 14 z" fill="${WD}"/><path d="M320 356 V430 M374 346 V430" stroke="${WD}" stroke-width="5"/><path d="M318 349 l56 -11 v-5 l-56 11 z" fill="#fff" stroke="${DK}"/><path d="M326 344 l38 -8" stroke="#3d6fa3" stroke-width="2"/>
+ <!-- service van -->
+ <path d="M424 412 V338 q0 -8 8 -8 h104 q8 0 13 8 l14 26 q15 3 15 12 v36 z" fill="#fff" stroke="${DK}" stroke-width="2"/><path d="M530 338 h8 l14 26 h-22 z" fill="#b9cbd8" stroke="${DK}"/><path d="M424 398 h154" stroke="${RD}" stroke-width="6"/><circle cx="456" cy="412" r="17" fill="${DK}"/><circle cx="456" cy="412" r="7" fill="${SS}"/><circle cx="546" cy="412" r="17" fill="${DK}"/><circle cx="546" cy="412" r="7" fill="${SS}"/>
+ ${txt(477,350,11,'FIRE CO.')}${txt(477,366,12,'TX: SCR-0000',RD)}${txt(477,380,9,'555-0100')}
+ <!-- building owner -->
+ <circle cx="598" cy="352" r="9" fill="#b98a66"/><path d="M586 396 v-22 q0 -11 12 -11 q12 0 12 11 v22 z" fill="#3d6fa3"/><path d="M593 396 V430 M603 396 V430" stroke="${DK}" stroke-width="6"/>
+ <!-- equipment -->
+ <rect x="624" y="130" width="260" height="300" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="616" y="122" width="276" height="10" fill="var(--steel)"/>
+ <path d="M754 430 V150 M640 150 H868" stroke="${RD}" stroke-width="13" fill="none"/><path d="M664 156 v12 M712 156 v12 M800 156 v12 M848 156 v12" stroke="#b8862b" stroke-width="5"/><path d="M657 169 h14 M705 169 h14 M793 169 h14 M841 169 h14" stroke="#b8862b" stroke-width="3"/>
+ <rect x="734" y="262" width="40" height="46" rx="5" fill="${RD}" stroke="${DK}" stroke-width="2"/><path d="M742 285 h24" stroke="${DK}" stroke-width="2"/><rect x="742" y="350" width="24" height="20" fill="${RD}" stroke="${DK}" stroke-width="2"/><path d="M742 360 h-22" stroke="${SD}" stroke-width="5"/><circle cx="714" cy="360" r="14" fill="none" stroke="${DK}" stroke-width="4"/><path d="M714 346 v28 M700 360 h28" stroke="${DK}" stroke-width="2"/>
+ <circle cx="786" cy="250" r="10" fill="#fff" stroke="${DK}" stroke-width="2"/><path d="M786 250 l5 -5" stroke="${RD}" stroke-width="2"/><path d="M776 252 h-16" stroke="${SD}" stroke-width="3"/><path d="M774 296 h20 v124 h22" stroke="${RD}" stroke-width="6" fill="none"/>
+ <path d="M690 214 H820" stroke="${DK}" stroke-width="1.5"/>${tag(700,226,'#fff')}${tag(726,226,BL)}${tag(784,226,YL)}${tag(810,226,'#f08a86')}
+ <rect x="820" y="318" width="42" height="56" rx="2" fill="${WD}" stroke="${DK}"/><rect x="825" y="326" width="32" height="43" fill="#fff"/><rect x="833" y="314" width="16" height="8" rx="2" fill="${SS}" stroke="${DK}"/><path d="M829 334 h24 M829 341 h24 M829 348 h24 M829 355 h16" stroke="${DK}" stroke-width="1.5"/>
+ ${call('firm',24,62,72,170,'Certificates','Firms, changes')}
+ ${call('lic',146,62,164,180,'Licenses','What each allows')}
+ ${call('fees',272,62,250,170,'Renewal','Fees, late fees')}
+ ${call('stds',392,62,338,178,'Standards','Adopted editions')}
+ ${call('firm',516,62,486,331,'Vehicles','Markings')}
+ ${call('start',24,456,62,360,'The law','Who runs it')}
+ ${call('app',124,456,131,350,'Insurance','Applications')}
+ ${call('test',232,456,200,338,'Exams','Deadlines')}
+ ${call('enf',326,456,262,346,'Penalties','Discipline')}
+ ${call('plans',432,456,350,342,'Plans','As-builts, stamp')}
+ ${call('exempt',560,456,598,388,'Exemptions','Who needs no license')}
+ ${call('tags',640,62,700,232,'Tags','White and blue')}
+ ${call('yr',888,62,810,232,'Yellow and red','Notice deadlines','end')}
+ ${call('work',888,456,841,362,'Install rules','Test certificate','end')}
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor())+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>
