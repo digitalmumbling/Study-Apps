@@ -1,0 +1,16 @@
+{
+ "name": "NICET Special Hazards Level I study",
+ "short_name": "SH I",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#00477c",
+ "icons": [
+  {
+   "src": "../icons/nicet-sh-1.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
