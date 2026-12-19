@@ -1,0 +1,16 @@
+{
+ "name": "NICET Fire Alarm Level II study",
+ "short_name": "FA II",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#00477c",
+ "icons": [
+  {
+   "src": "../icons/nicet-fa-2.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
