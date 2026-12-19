@@ -1,0 +1,16 @@
+{
+ "name": "NICET ITWBS Levels I & II study",
+ "short_name": "ITWBS I-II",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b3121b",
+ "icons": [
+  {
+   "src": "../icons/nicet-itwbs-1-2.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
