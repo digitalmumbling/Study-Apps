@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-type-b-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX Type B">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas Type B study</title>
+<meta name="claude:search" content="Study app for the Texas Type B portable fire extinguisher license test (TFM02). Lessons on NFPA 10 fire classes, agents, selection, spacing, inspection, maintenance, recharging and hydrostatic testing, with rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated building and service shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas Type B study</h1>
+      <p>TFM02 portable extinguisher test: 50 questions, closed book, 70% to pass. Written to NFPA 10-2018, the edition Texas adopts in 28 TAC §34.507.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow the Texas-adopted edition, NFPA 10-2018. Check anything you doubt in the standard itself before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txTypeB.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'start', std:'Start', short:'The test and NFPA 10', name:'What TFM02 covers and how NFPA 10 is laid out', ed:'TFM02 · 28 TAC Ch. 34', lesson:`
+<p>TFM02 is the technical test for the <b>Type B portable fire extinguisher license (FEL-B)</b>. Every question comes from <b>NFPA 10</b>, and Texas uses the <b>2018 edition</b>.</p>
+<h3>What the test looks like</h3>
+<ul><li>50 questions, true/false or multiple choice, closed book, 70% to pass (35 correct).</li>
+<li>Questions can refer to a drawing, chart or figure.</li>
+<li>You also need <b>TFM01</b>, the statutes and rules test. It has its own app, Texas Extinguisher Rules study.</li></ul>
+<h3>What TDI lists</h3>
+<ol><li>General requirements for portable extinguishers</li><li>Selecting the right extinguisher for the hazard or fire class</li><li>Distribution, inspection and maintenance</li><li>Hydrostatic testing of extinguishers and hoses</li></ol>
+<h3>NFPA 10 by chapter</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Chapter</th><th>What it covers</th></tr></thead><tbody>
+<tr><td>3</td><td>Definitions</td></tr><tr><td>4</td><td>Listing, labeling and obsolete types</td></tr><tr><td>5</td><td>Selection: fire classes, hazards, ratings</td></tr><tr><td>6</td><td>Installation: number, spacing, height</td></tr><tr><td>7</td><td>Inspection, maintenance and recharging</td></tr><tr><td>8</td><td>Hydrostatic testing</td></tr></tbody></table></div>
+<h3>Words the test leans on</h3>
+<ul><li><b>Inspection:</b> a quick check that the extinguisher is in place, not used or tampered with, and has no obvious damage.</li>
+<li><b>Maintenance:</b> a thorough examination by a certified person, to find needed repair, internal work or hydrostatic testing.</li>
+<li><b>Dry chemical</b> is for Class A, B and C fires, depending on type. <b>Dry powder</b> is for Class D metal fires.</li>
+<li><b>High-pressure cylinder:</b> over 500 psi at 70°F. <b>Low-pressure:</b> 500 psi or less.</li>
+<li><b>Shall</b> is a requirement. <b>Should</b> is a recommendation.</li></ul>
+<div class="tip"><b>Extinguishers are a first line of defense</b> for fires of limited size. You need them whether or not the building has sprinklers.</div>`,
+nums:[['Questions and passing score','50 questions, 70%'],['NFPA 10 edition Texas uses','2018'],['Selection chapter','Chapter 5'],['Installation chapter','Chapter 6'],['Inspection, maintenance and recharging chapter','Chapter 7'],['Hydrostatic testing chapter','Chapter 8'],['High-pressure cylinder','Over 500 psi at 70°F']]},
+
+{id:'fires', std:'Ch. 5', short:'Fire classes and ratings', name:'Fire classes, hazards and ratings', ed:'NFPA 10-2018 · 5.2 to 5.4', lesson:`
+<h3>Five classes of fire</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>What burns</th></tr></thead><tbody>
+<tr><td>A</td><td>Ordinary combustibles: wood, cloth, paper, rubber, many plastics</td></tr>
+<tr><td>B</td><td>Flammable and combustible liquids, petroleum greases, oil-based paints, solvents, alcohols, flammable gases</td></tr>
+<tr><td>C</td><td>Energized electrical equipment</td></tr>
+<tr><td>D</td><td>Combustible metals: magnesium, titanium, zirconium, sodium, lithium, potassium</td></tr>
+<tr><td>K</td><td>Cooking appliances with vegetable or animal oils and fats</td></tr></tbody></table></div>
+<h3>Reading a rating</h3>
+<p>Classes A and B carry a <b>number</b> that shows relative strength. Classes <b>C, D and K have no number</b>.</p>
+<div class="tip"><b>2-A:20-B:C</b> means 2 units of Class A, 20 units of Class B, and safe on energized equipment. One extinguisher with several letters can count for each class.</div>
+<h3>Hazard levels</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Class B liquid in a room or area</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Light</td><td>Less than 1 gal</td><td>Offices, classrooms, churches, hotel guest rooms</td></tr>
+<tr><td>Ordinary</td><td>1 to 5 gal</td><td>Dining areas, shops, light manufacturing, auto showrooms, parking garages</td></tr>
+<tr><td>Extra</td><td>More than 5 gal</td><td>Woodworking, vehicle repair, cooking areas, painting and dipping</td></tr></tbody></table></div>
+<p>The amount of Class A material and how fast a fire would grow also set the level.</p>
+<h3>Building and occupancy</h3>
+<ul><li>Every building needs Class A extinguishers for the <b>building itself</b>.</li>
+<li>Add Class B, C, D or K extinguishers for the <b>occupancy hazards</b> inside it.</li></ul>`,
+nums:[['Class A fuel','Ordinary combustibles'],['Class D fuel','Combustible metals'],['Classes with no rating number','C, D and K'],['Light hazard Class B limit','Less than 1 gal'],['Ordinary hazard Class B amount','1 to 5 gal'],['Extra hazard Class B amount','More than 5 gal'],['Auto showroom hazard level','Ordinary'],['Vehicle repair hazard level','Extra']]},
+
+{id:'agents', std:'Annex', short:'Agents and how they work', name:'Extinguisher types and agents', ed:'NFPA 10-2018 · Ch. 3, Annex D', lesson:`
+<h3>How the agent gets out</h3>
+<ul><li><b>Stored-pressure:</b> agent and gas share one container, with a gauge or indicator.</li>
+<li><b>Cartridge- or cylinder-operated:</b> the gas is in a separate container.</li>
+<li><b>Self-expelling:</b> the agent's own vapor pressure pushes it out, as with carbon dioxide.</li>
+<li><b>Pump tank:</b> the user pumps it by hand.</li></ul>
+<h3>Agents</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Agent</th><th>Use on</th><th>Know this</th></tr></thead><tbody>
+<tr><td>Water</td><td>A</td><td>Protect from freezing. Conducts electricity.</td></tr>
+<tr><td>Water mist</td><td>A, C</td><td>Distilled or de-ionized water in a fine spray</td></tr>
+<tr><td>AFFF and FFFP foam</td><td>A, B</td><td>Forms a film on liquid fuel. Antifreeze ruins it.</td></tr>
+<tr><td>Carbon dioxide</td><td>B, C</td><td>No residue. Range only 3 to 8 ft, and wind affects it.</td></tr>
+<tr><td>Halogenated (halon, halocarbon)</td><td>B, C; larger ones also A</td><td>No residue. Avoid breathing it in small rooms.</td></tr>
+<tr><td>Ordinary dry chemical</td><td>B, C</td><td>Sodium or potassium bicarbonate base</td></tr>
+<tr><td>Multipurpose dry chemical</td><td>A, B, C</td><td>Ammonium phosphate base</td></tr>
+<tr><td>Dry powder</td><td>D</td><td>Must match the metal</td></tr>
+<tr><td>Wet chemical</td><td>K, A</td><td>Cools the oil and forms a foam blanket</td></tr></tbody></table></div>
+<h3>Using them</h3>
+<ul><li>Aim at the <b>base of the flames</b>. On a liquid fire, start at the near edge and sweep side to side toward the back.</li>
+<li>Dry chemical of 20-B or less empties in about 8 to 20 seconds. Its stream reaches 5 to 30 ft.</li>
+<li>Outdoors, keep the wind at your back.</li>
+<li>Apply dry powder deep enough to smother the metal, then leave the crust alone until it cools.</li>
+<li>Carbon dioxide is about 1 1/2 times heavier than air and lowers the oxygen level.</li></ul>
+<div class="tip"><b>Do not use CO₂ or halogenated agents</b> on cooking grease or pressurized fuel fires.</div>`,
+nums:[['Multipurpose dry chemical base','Ammonium phosphate'],['Ordinary dry chemical bases','Sodium or potassium bicarbonate'],['CO₂ stream range','3 to 8 ft'],['Dry chemical stream range','5 to 30 ft'],['Discharge time, dry chemical 20-B or less','8 to 20 seconds'],['CO₂ weight against air','1 1/2 times heavier'],['Water mist rating classes','A and C'],['Agent for metal fires','Dry powder']]},
+
+{id:'listing', std:'Ch. 4', short:'Labels and obsolete types', name:'Listing, labels and obsolete extinguishers', ed:'NFPA 10-2018 · Ch. 4', lesson:`
+<h3>Listed and labeled</h3>
+<p>Extinguishers must be listed and labeled, and meet the fire test standard <b>UL 711</b> plus the performance standard for their type.</p>
+<h3>What the extinguisher is marked with</h3>
+<ul><li>The listing and labeling organization</li><li>The type of extinguisher</li><li>Its classification, such as 2-A:10-B:C</li><li>The performance and fire test standards it meets</li></ul>
+<h3>Contents label</h3>
+<ul><li>Product name as shown on the safety data sheet, and the hazard identification</li><li>Hazardous materials over <b>1.0%</b> of the contents</li><li>Each chemical over <b>5.0%</b> of the contents</li><li>Name, address and phone of the manufacturer or service agency</li></ul>
+<p>The owner also gets an <b>instruction manual</b> that refers to NFPA 10.</p>
+<h3>Class C and conductivity</h3>
+<p>An extinguisher listed for Class C may not hold an agent that conducts electricity.</p>
+<h3>Obsolete: remove from service</h3>
+<ul><li>Soda acid and chemical foam (film-forming foam is fine)</li>
+<li>Carbon tetrachloride, methyl bromide and chlorobromomethane</li>
+<li>Cartridge-operated <b>water</b> or <b>loaded stream</b></li>
+<li>Copper or brass shells joined by soft solder or rivets (pump tanks excepted)</li>
+<li>Carbon dioxide with a <b>metal horn</b></li>
+<li>Solid charge AFFF with a paper cartridge</li>
+<li>Pressurized water made before <b>1971</b></li>
+<li>Stored-pressure water with a fiberglass shell (before 1976)</li>
+<li>Anything you must <b>turn upside down</b> to operate</li>
+<li>Anything made before <b>1955</b></li>
+<li>Ratings of 4-B, 6-B, 8-B, 12-B and 16-B</li>
+<li>Stored-pressure dry chemical made in <b>1984 or earlier</b>, except wheeled types</li>
+<li>Anything that can no longer be serviced by its maker's manual</li></ul>
+<div class="tip"><b>Maker out of business?</b> You can keep using the extinguisher while the agent, parts and manual are available. Once they are not, it comes out of service.</div>`,
+nums:[['Fire test and rating standard','UL 711'],['Pressurized water: remove if made before','1971'],['Any extinguisher: remove if made before','1955'],['Stored-pressure dry chemical: remove if made','1984 or earlier'],['CO₂ part that makes it obsolete','Metal horn'],['Hazardous materials listed above','1.0% of contents'],['Each chemical listed above','5.0% of contents'],['Obsolete B ratings','4-B, 6-B, 8-B, 12-B, 16-B']]},
+
+{id:'select', std:'Ch. 5', short:'Choosing for the hazard', name:'Choosing for specific hazards', ed:'NFPA 10-2018 · 5.5', lesson:`
+<div class="scroll"><table class="stack"><thead><tr><th>Hazard</th><th>What to choose</th></tr></thead><tbody>
+<tr><td>Pressurized liquid or gas fire</td><td>Dry chemical, <b>10 lb or more</b>, flowing <b>1 lb/sec or more</b></td></tr>
+<tr><td>Three-dimensional fire</td><td>The same large dry chemical</td></tr>
+<tr><td>Obstacle fire</td><td>Vapor-suppressing foam, several extinguishers used together, or one of 10 lb and 1 lb/sec</td></tr>
+<tr><td>Alcohol, acetone and other water-soluble liquids</td><td>No AFFF or FFFP unless the nameplate says so</td></tr>
+<tr><td>Cooking oils and fats</td><td>Class K</td></tr>
+<tr><td>Delicate electronics</td><td>Listed for Class C, and <b>no dry chemical</b></td></tr>
+<tr><td>Pool chemicals with chlorine or bromine</td><td><b>Water or foam only</b>. No multipurpose dry chemical.</td></tr>
+<tr><td>Combustible metals</td><td>Class D agent that suits the exact metal</td></tr></tbody></table></div>
+<h3>Why these rules exist</h3>
+<ul><li>Dry chemical leaves residue that can corrode electronics.</li>
+<li>Ammonium compounds and chlorine can form an <b>explosive</b> compound.</li>
+<li>Water on burning metal can react violently.</li>
+<li>Dry chemical on <b>wet</b> energized equipment can carry current.</li></ul>
+<h3>Class K details</h3>
+<ul><li>A cooking extinguisher without a Class K rating is removed from service.</li>
+<li>Made after January 1, 2002: no extended wand.</li>
+<li>Where a fixed system protects the hazard, a <b>placard</b> says to operate that system first.</li></ul>
+<h3>Halon and wheeled types</h3>
+<ul><li>Halon is limited to places that need a clean agent, or where other agents could be a hazard to people.</li>
+<li>Follow the nameplate's minimum room volume for halogenated agents.</li>
+<li>Consider wheeled extinguishers where the hazard is high and few people are available. They give more flow, range and capacity.</li></ul>`,
+nums:[['Pressurized fuel fire: smallest dry chemical','10 lb'],['Pressurized fuel fire: lowest discharge rate','1 lb/sec'],['Pool chemicals with chlorine','Water or foam only'],['Delicate electronics: never install','Dry chemical'],['Alcohol or acetone: not allowed unless on the nameplate','AFFF or FFFP'],['No extended wands on Class K made after','January 1, 2002'],['Kitchen placard says','Operate the fixed system first']]},
+
+{id:'place', std:'Ch. 6', short:'Location and mounting', name:'Location, height and cabinets', ed:'NFPA 10-2018 · 6.1', lesson:`
+<h3>Where it goes</h3>
+<ul><li>Easy to see, easy to reach, along <b>normal paths of travel</b>, including exits.</li>
+<li>Where the view is blocked and that cannot be avoided, put up a sign close to the extinguisher, visible from the path of travel.</li>
+<li>Keep it fully charged and in its place when not in use.</li></ul>
+<h3>Mounting height</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Gross weight</th><th>Top of the extinguisher</th></tr></thead><tbody>
+<tr><td>40 lb or less</td><td>No more than 5 ft above the floor</td></tr>
+<tr><td>Over 40 lb (not wheeled)</td><td>No more than 3 1/2 ft above the floor</td></tr></tbody></table></div>
+<p>The bottom is never less than <b>4 in.</b> above the floor.</p>
+<h3>How it is held</h3>
+<ul><li>On a hanger made for it, in a bracket, or in an approved cabinet or wall recess.</li>
+<li>Hangers and brackets are <b>not made in the field</b>.</li>
+<li>In vehicles, or where it could shake loose: an approved <b>strap-type bracket</b>.</li>
+<li>Protect it where it could be hit or damaged.</li>
+<li>Wheeled units sit in designated locations.</li></ul>
+<h3>Labels</h3>
+<ul><li>Operating instructions face <b>outward</b>.</li>
+<li>Hazard, 6-year and hydrostatic test labels do <b>not</b> go on the front.</li></ul>
+<h3>Cabinets</h3>
+<ul><li>Not locked, unless there is a risk of malicious use and a means of emergency access.</li>
+<li>In high heat: screened openings and drains.</li>
+<li>In a fire-rated wall: surface-mounted or listed fire-rated cabinets only.</li></ul>
+<h3>Temperature</h3>
+<ul><li>Stay inside the range on the label.</li>
+<li>Plain water can be protected to <b>-40°F</b> with the antifreeze named on the nameplate.</li>
+<li>No calcium chloride in a <b>stainless steel</b> shell.</li></ul>`,
+nums:[['Top of extinguisher, 40 lb or less','5 ft at most'],['Top of extinguisher, over 40 lb','3 1/2 ft at most'],['Clearance under the extinguisher','4 in. at least'],['Water with antifreeze is good to','-40°F'],['Vehicle mounting','Strap-type bracket'],['Never use in stainless steel shells','Calcium chloride'],['Operating instructions face','Outward']]},
+
+{id:'aspace', std:'Ch. 6', short:'Class A spacing', name:'Class A size and spacing', ed:'NFPA 10-2018 · 6.2', lesson:`
+<h3>Table 6.2.1.1</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Hazard</th><th>Smallest rating</th><th>Area per unit of A</th><th>Most area per extinguisher</th><th>Travel</th></tr></thead><tbody>
+<tr><td>Light</td><td>2-A</td><td>3,000 ft²</td><td>11,250 ft²</td><td>75 ft</td></tr>
+<tr><td>Ordinary</td><td>2-A</td><td>1,500 ft²</td><td>11,250 ft²</td><td>75 ft</td></tr>
+<tr><td>Extra</td><td>4-A</td><td>1,000 ft²</td><td>11,250 ft²</td><td>75 ft</td></tr></tbody></table></div>
+<h3>Working out how many</h3>
+<ol><li>Multiply the A rating by the area per unit of A. Stop at 11,250 ft².</li>
+<li>Divide the <b>floor</b> area by that number and round up.</li>
+<li>Check the 75 ft travel distance, and add more if any spot is too far.</li></ol>
+<div class="tip"><b>Example.</b> A 24,000 ft² ordinary hazard floor with 2-A extinguishers. 2 × 1,500 = 3,000 ft² each. 24,000 ÷ 3,000 = <b>8 extinguishers</b>. With 4-A it is 24,000 ÷ 6,000 = <b>4</b>, if travel still works.</div>
+<h3>Travel distance</h3>
+<ul><li>It is the <b>actual walking distance</b>, around walls, doors, aisles and stored goods.</li>
+<li>For Class A it runs from any point to the extinguisher.</li></ul>
+<h3>Other rules</h3>
+<ul><li>Count each floor by itself.</li>
+<li>A floor smaller than the table area still needs at least one.</li>
+<li>Two 1-A water types can stand in for one 2-A.</li>
+<li>Two 2 1/2 gal water types can stand in for one 4-A.</li>
+<li>Up to <b>half</b> the extinguishers can be replaced by evenly spaced 1 1/2 in. hose stations, and never more than every other one.</li>
+<li>An extinguisher rated only B and C does not count toward Class A.</li></ul>`,
+nums:[['Class A travel distance','75 ft'],['Most area per Class A extinguisher','11,250 ft²'],['Area per unit of A, light hazard','3,000 ft²'],['Area per unit of A, ordinary hazard','1,500 ft²'],['Area per unit of A, extra hazard','1,000 ft²'],['Smallest rating, light or ordinary hazard','2-A'],['Smallest rating, extra hazard','4-A'],['Share hose stations can replace','Up to half']]},
+
+{id:'bspace', std:'Ch. 6', short:'Class B, C, D, K spacing', name:'Class B, C, D and K spacing', ed:'NFPA 10-2018 · 6.3 to 6.6', lesson:`
+<h3>Class B spill fires, Table 6.3.1.1</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Hazard</th><th>Within 30 ft</th><th>Within 50 ft</th></tr></thead><tbody>
+<tr><td>Light</td><td>5-B</td><td>10-B</td></tr><tr><td>Ordinary</td><td>10-B</td><td>20-B</td></tr><tr><td>Extra</td><td>40-B</td><td>80-B</td></tr></tbody></table></div>
+<p>The farther you walk, the bigger the extinguisher. You may not add up smaller ones to reach the rating, with these foam exceptions:</p>
+<ul><li>Ordinary hazard: two AFFF or FFFP of at least 1.6 gal.</li><li>Extra hazard: up to three AFFF or FFFP of at least 2 1/2 gal.</li></ul>
+<h3>Liquids of appreciable depth (over 1/4 in.)</h3>
+<ul><li>Provide <b>2 units of B per square foot</b> of liquid surface. For AFFF or FFFP it is 1-B per square foot.</li>
+<li>Travel is no more than 50 ft.</li>
+<li>Extinguishers may not be the only protection over <b>10 ft²</b> of surface. With trained people on site, the limit is 20 ft².</li></ul>
+<div class="tip"><b>Example.</b> An 8 ft² dip tank needs 8 × 2 = <b>16-B</b>, so use a 20-B. With AFFF it needs 8-B.</div>
+<h3>Obstacle, three-dimensional and pressure fires</h3>
+<ul><li>Hand portable: within <b>30 ft</b>.</li><li>Wheeled, 125 lb or more: within <b>100 ft</b>.</li></ul>
+<h3>Class C, D and K</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Rule</th></tr></thead><tbody>
+<tr><td>C</td><td>Size and space it for the Class A or B hazard that is there</td></tr>
+<tr><td>D</td><td>Within 75 ft of the metal hazard. Size by the metal, particle size and area.</td></tr>
+<tr><td>K</td><td>Within 30 ft of the cooking hazard</td></tr></tbody></table></div>
+<p>Solid fuel cooking with a firebox of 5 ft³ or less needs a 2-A water type or a 1.6 gal Class K wet chemical.</p>`,
+nums:[['Light hazard Class B, 30 ft / 50 ft','5-B / 10-B'],['Ordinary hazard Class B, 30 ft / 50 ft','10-B / 20-B'],['Extra hazard Class B, 30 ft / 50 ft','40-B / 80-B'],['Appreciable depth','Over 1/4 in.'],['Dip tank rating','2 units of B per ft²'],['Dip tank rating with AFFF or FFFP','1 unit of B per ft²'],['Class D travel distance','75 ft'],['Class K travel distance','30 ft'],['Wheeled, 125 lb or more, pressure fire','100 ft']]},
+
+{id:'inspect', std:'Ch. 7', short:'Monthly inspection', name:'Inspection', ed:'NFPA 10-2018 · 7.1 and 7.2', lesson:`
+<h3>Who does what</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Who</th></tr></thead><tbody>
+<tr><td>Responsible for all of it</td><td>The owner, the owner's agent or the occupant</td></tr>
+<tr><td>Inspection</td><td>Anyone. No certification needed.</td></tr>
+<tr><td>Maintenance and recharging</td><td>A certified person, or a trainee with one right there</td></tr></tbody></table></div>
+<h3>How often</h3>
+<ul><li>By hand when first placed in service.</li>
+<li>Then at least once each calendar month, no more than <b>31 days</b> apart, by hand or electronic monitoring.</li>
+<li>Daily or weekly where conditions call for it.</li>
+<li>Methods other than manual need the AHJ's approval.</li></ul>
+<h3>What to check every time</h3>
+<ol><li>In its designated place</li><li>Visible, or its location is marked</li><li>Access is clear</li><li>Gauge or indicator in the operable range</li><li>Full, by weighing or hefting</li><li>Wheeled: tires, wheels, carriage, hose and nozzle</li><li>Nonrechargeable: the push-to-test indicator</li></ol>
+<h3>Extra checks in harsh places</h3>
+<p>Where fires are frequent, hazards are severe, or the unit can be damaged, overheated or corroded, also check that:</p>
+<ul><li>the instructions are legible and face out</li><li>seals and tamper indicators are not broken or missing</li><li>there is no damage, corrosion, leakage or clogged nozzle</li></ul>
+<h3>When something is wrong</h3>
+<ul><li>Take corrective action <b>immediately</b>.</li>
+<li>Rechargeable: do the maintenance.</li>
+<li>Nonrechargeable dry chemical: take it out of use, discharge it and destroy it, or return it to the maker.</li>
+<li>Nonrechargeable halon: do <b>not</b> discharge it. Return it so the halon can be recovered.</li></ul>
+<h3>Records</h3>
+<p>Record the month, year and initials on a tag, a checklist or electronically. Show at least the <b>last 12 monthly inspections</b>.</p>`,
+nums:[['Longest time between inspections','31 days'],['Inspection records show','Last 12 monthly inspections'],['Who may inspect','Anyone, no certification needed'],['Who is responsible for inspection and maintenance','Owner, agent or occupant'],['Checking fullness','Weighing or hefting'],['Nonrechargeable halon with a fault','Do not discharge. Return it.'],['Manual inspection record','Month, year and initials']]},
+
+{id:'maint', std:'Ch. 7', short:'Annual maintenance', name:'Annual maintenance', ed:'NFPA 10-2018 · 7.3, 7.4, 7.6, 7.7', lesson:`
+<h3>When</h3>
+<ul><li>At least every <b>1 year</b></li><li>At the time of a hydrostatic test</li><li>When an inspection or electronic notice calls for it</li></ul>
+<h3>Four things you examine</h3>
+<ol><li>Mechanical parts</li><li>Extinguishing agent</li><li>Expelling means</li><li>Physical condition</li></ol>
+<h3>The external exam</h3>
+<ul><li>Look for damage, corrosion and a blocked nozzle.</li>
+<li>Check that the instructions are there, legible and facing forward.</li>
+<li>See whether a 6-year exam or hydrostatic test is due.</li>
+<li>Take off removable boots, foot rings and attachments to see the whole cylinder.</li>
+<li>Pull the pin to remove the old <b>tamper seal</b>, then fit a new listed one at the end. On a <b>nonrechargeable</b> unit, leave the seal alone.</li></ul>
+<h3>Replacement</h3>
+<p>Leave a replacement that suits the hazard and has <b>at least an equal rating</b>.</p>
+<h3>Maintenance tag</h3>
+<p>Month and year, the person, and the agency.</p>
+<h3>Carbon dioxide hose</h3>
+<ul><li>Do a <b>conductivity test every year</b>. Replace a hose that fails.</li>
+<li>A hose that passes gets a label at least 1/2 in. × 3 in., put on without heat.</li></ul>
+<h3>Wheeled units</h3>
+<ul><li>Uncoil the hose fully and check it every year. Coil it again so it will not kink.</li>
+<li>Test the pressure regulator every year for static pressure and flow.</li></ul>
+<h3>Electronic monitoring</h3>
+<ul><li>Test 100% of units at installation.</li>
+<li>Then test <b>20% a year</b>, so all are done within 5 years.</li></ul>
+<div class="tip"><b>High heat:</b> a stored-pressure unit on a 12-year test cycle that sees temperatures at or above its rating is emptied and serviced <b>every year</b>.</div>`,
+nums:[['Maintenance interval','1 year'],['CO₂ hose conductivity test','Every year'],['Conductivity label size','1/2 in. × 3 in. minimum'],['Wheeled hose and regulator check','Every year'],['Monitoring units tested each year','20%'],['Loaner extinguisher rating','At least equal'],['Maintenance tag shows','Month and year, person, agency'],['Tamper seal on a nonrechargeable unit','Leave it in place']]},
+
+{id:'intern', std:'Ch. 7', short:'Internal exams and collars', name:'Internal examination and service collars', ed:'NFPA 10-2018 · 7.3 and 7.11', lesson:`
+<h3>Internal examination, Table 7.3.3.1</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Every</th><th>Types</th></tr></thead><tbody>
+<tr><td>1 year</td><td>Stored-pressure loaded stream and antifreeze; pump tank; wetting agent; cartridge- or cylinder-operated dry chemical and dry powder</td></tr>
+<tr><td>3 years</td><td>AFFF and FFFP</td></tr>
+<tr><td>5 years</td><td>Stored-pressure water; carbon dioxide; wet chemical; dry chemical with a stainless steel shell</td></tr>
+<tr><td>6 years</td><td>Stored-pressure dry chemical with mild steel, brazed brass or aluminum shell; halogenated agents; stored-pressure dry powder</td></tr></tbody></table></div>
+<h3>The 6-year examination</h3>
+<ul><li>It applies to stored-pressure types with a <b>12-year</b> hydrostatic test.</li>
+<li>Empty the unit, then examine it inside and out.</li>
+<li>A recharge or hydrostatic test that includes the same work <b>restarts</b> the 6 years.</li>
+<li>Remove halon only with a listed closed recovery system.</li></ul>
+<h3>6-year label</h3>
+<ul><li>At least <b>2 in. × 3 1/2 in.</b>, weatherproof, put on without heat.</li>
+<li>Destroys itself if someone peels it off. Remove the old one first.</li>
+<li>Shows month and year, the person and the agency.</li></ul>
+<h3>Nonrechargeable units</h3>
+<p>No 6-year exam and no hydrostatic test. Take them out of service <b>12 years</b> from the date of manufacture.</p>
+<h3>Verification-of-service collar</h3>
+<ul><li>Goes around the neck after an internal examination, or a recharge that removes the valve.</li>
+<li>One solid ring that cannot come off unless the valve is removed.</li>
+<li>Shows the month and year, and the agency.</li></ul>
+<p><b>Not needed on:</b></p>
+<ul><li>New units getting their first charge in the field</li>
+<li>CO₂, halogenated or liquefied gas units recharged <b>without</b> removing the valve</li>
+<li>Cartridge- and cylinder-operated units</li></ul>`,
+nums:[['Internal exam: stored-pressure dry chemical, mild steel','6 years'],['Internal exam: carbon dioxide','5 years'],['Internal exam: AFFF and FFFP','3 years'],['Internal exam: cartridge-operated dry chemical','1 year'],['Internal exam: stored-pressure water','5 years'],['Nonrechargeable units: remove after','12 years from manufacture'],['6-year label size','2 in. × 3 1/2 in. minimum'],['Service collar shows','Month and year, agency']]},
+
+{id:'charge', std:'Ch. 7', short:'Recharging', name:'Recharging, agents and gas', ed:'NFPA 10-2018 · 7.8 to 7.10', lesson:`
+<h3>When and how</h3>
+<ul><li>Recharge after <b>any use</b>, or when an inspection or service shows the need.</li>
+<li>Follow the maker's service manual. Check the amount of agent by <b>weighing</b>.</li>
+<li>Leak test stored-pressure and self-expelling types afterward.</li>
+<li>Never recharge a unit that is past its hydrostatic test date.</li></ul>
+<h3>Agent rules</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Agent</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Any</td><td>Only what the nameplate names, or a proven equal</td></tr>
+<tr><td>Dry chemical</td><td>Can be reused if a closed recovery system is used and it is the right type, clean and in good condition</td></tr>
+<tr><td>Multipurpose and alkaline-based dry chemical</td><td><b>Never mix.</b> The reaction can burst the cylinder.</td></tr>
+<tr><td>Wet chemical, water mist</td><td>Never reused. Replace at the hydrostatic test.</td></tr>
+<tr><td>Dry powder</td><td>Keep the pail full and sealed. Replace it if damp.</td></tr>
+<tr><td>Wetting agent</td><td>Replace every year</td></tr>
+<tr><td>Pump tank water</td><td>Replace every 12 months</td></tr>
+<tr><td>Premixed AFFF, FFFP</td><td>Replace at least every 3 years</td></tr>
+<tr><td>Carbon dioxide</td><td>Vapor at least 99.5% pure</td></tr></tbody></table></div>
+<p>Remove all moisture from non-water types before recharging.</p>
+<h3>Pressurizing</h3>
+<ul><li>Use industrial-grade <b>nitrogen</b> with a dew point of -60°F or lower for dry chemical.</li>
+<li>Plain compressed air is fine only for <b>water and foam</b> hand units.</li>
+<li>Fill only to the pressure on the nameplate.</li>
+<li>Set the regulator no more than <b>25 psi</b> above operating pressure.</li>
+<li>Never use a source with <b>no regulator</b>, and do not leave a unit connected to a high-pressure source.</li>
+<li>Calibrate the gauge that sets the regulator every year.</li></ul>
+<h3>Parts and conversions</h3>
+<ul><li>A new gauge must match the pressure, the agent and the valve body material.</li>
+<li>Never convert a unit to another type or agent, and never use one for anything but fire.</li></ul>`,
+nums:[['Regulator setting above operating pressure','25 psi at most'],['Nitrogen dew point','-60°F or lower'],['Plain compressed air allowed for','Water and foam hand units only'],['CO₂ purity','99.5% at least'],['Wetting agent replaced','Every year'],['Premixed AFFF replaced','Every 3 years'],['Never mix with multipurpose','Alkaline-based dry chemical'],['Regulator gauge calibration','Every year'],['Recharge amount checked by','Weighing']]},
+
+{id:'hydro', std:'Ch. 8', short:'Hydro test intervals', name:'Hydrostatic test intervals and condemned cylinders', ed:'NFPA 10-2018 · 8.1, 8.3, 8.4', lesson:`
+<h3>Test intervals, Table 8.3.1</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Every</th><th>Types</th></tr></thead><tbody>
+<tr><td>5 years</td><td>Water, water mist, loaded stream, antifreeze, wetting agent, AFFF, FFFP, carbon dioxide, wet chemical, dry chemical with a <b>stainless steel</b> shell</td></tr>
+<tr><td>12 years</td><td>Dry chemical with mild steel, brazed brass or aluminum shell; cartridge-operated dry chemical; halogenated agents; dry powder</td></tr></tbody></table></div>
+<div class="tip"><b>Memory aid.</b> Wet agents, CO₂ and stainless steel are 5. Dry agents in mild steel and halogenated agents are 12.</div>
+<ul><li>Do the test within the <b>calendar year</b> it falls due.</li>
+<li>Expellant gas cylinders on wheeled units: every 5 years. Some non-CO₂ cylinders that meet DOT rules may go 10.</li>
+<li>DOT 3E cartridges are exempt.</li>
+<li>A hose with a <b>shutoff nozzle at its end</b> is tested on the same schedule as its extinguisher.</li>
+<li>Cylinders with DOT markings follow DOT rules.</li></ul>
+<h3>Who may test</h3>
+<p>A trained, certified person with the right equipment and manuals. A DOT-certified facility can do the test without extinguisher certification, but a certified technician still handles the valve and parts.</p>
+<h3>Do not test. Condemn it.</h3>
+<ul><li>Repaired by soldering, welding, brazing or patching</li>
+<li>Threads worn, corroded, broken, cracked or nicked</li>
+<li>Corrosion with pitting, including under the nameplate</li>
+<li>Exposed to excessive heat, flame or fire</li>
+<li>Calcium chloride was used in a stainless steel shell</li>
+<li>Copper or brass shell joined by soft solder or rivets</li>
+<li>Dent deeper than <b>1/10</b> of its widest dimension, or over <b>1/4 in.</b> if it includes a weld</li>
+<li>More than <b>10%</b> of the minimum wall thickness gone</li>
+<li>Used for anything other than a fire extinguisher</li></ul>
+<p>Only the owner can have a condemned cylinder destroyed.</p>
+<p>An <b>aluminum</b> cylinder that may have been over <b>350°F</b> is taken out of service and tested.</p>`,
+nums:[['Hydro test: stored-pressure dry chemical, mild steel','12 years'],['Hydro test: dry chemical, stainless steel','5 years'],['Hydro test: carbon dioxide','5 years'],['Hydro test: halogenated agents','12 years'],['Hydro test: water, foam, wet chemical','5 years'],['Dent limit away from a weld','1/10 of its widest dimension'],['Dent limit at a weld','1/4 in.'],['Wall loss that condemns','More than 10%'],['Aluminum heat limit','350°F']]},
+
+{id:'test', std:'Ch. 8', short:'Running the hydro test', name:'Running and recording the hydrostatic test', ed:'NFPA 10-2018 · 8.2, 8.5 to 8.7', lesson:`
+<h3>Before you pump</h3>
+<ul><li>Examine the cylinder inside and out.</li>
+<li>Empty it, then remove valves, internal parts and hose.</li>
+<li>Clean out all traces of agent (except water types).</li>
+<li>Fit a test bonnet or adapter. Plug the cartridge opening on cartridge types.</li>
+<li>Fill with <b>water</b> and <b>vent all air</b>. Trapped air makes a failure violent. Never test with air or gas alone.</li>
+<li>Put it in a protective cage or behind a shield you can see through.</li></ul>
+<h3>Equipment</h3>
+<ul><li>Pump: makes at least <b>150%</b> of the test pressure.</li>
+<li>Gauge: accurate to ±0.5% of full range, calibrated at least every <b>6 months</b>.</li>
+<li>Master gauge or dead weight tester: calibrated every year.</li></ul>
+<h3>Hold time</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Hold at least</th></tr></thead><tbody>
+<tr><td>Cylinder</td><td>30 seconds</td></tr><tr><td>Hose assembly</td><td>1 minute, after reaching pressure in 1 minute</td></tr></tbody></table></div>
+<h3>Test pressures</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Pressure</th></tr></thead><tbody>
+<tr><td>Stored-pressure</td><td>As on the nameplate. If none, factory test pressure, up to 3 times service pressure.</td></tr>
+<tr><td>Cartridge-operated</td><td>Factory test pressure on the nameplate or shell</td></tr>
+<tr><td>CO₂, DOT 3A, 3AA or 3AL</td><td><b>5/3</b> of the stamped service pressure</td></tr>
+<tr><td>CO₂, ICC3</td><td>3,000 psi</td></tr>
+<tr><td>CO₂ hose</td><td>1,250 psi</td></tr>
+<tr><td>Dry chemical, dry powder, water, foam or halogenated hose</td><td>300 psi or service pressure, whichever is higher</td></tr></tbody></table></div>
+<div class="tip"><b>Example.</b> A CO₂ cylinder stamped 3AA-1800 is tested at 1,800 × 5/3 = <b>3,000 psi</b>.</div>
+<h3>Pass or fail</h3>
+<ul><li>Any distortion rejects the cylinder. A pressure drop means a leak, so reject or retest.</li>
+<li>On a hose, leakage, distortion or a coupling that moves is a failure. Mark the couplings first.</li>
+<li>Dry it fully before service. Heat may not exceed <b>150°F</b> inside the shell.</li></ul>
+<h3>Label and records</h3>
+<ul><li>Low-pressure label: month and year by <b>hole punch</b>, test pressure, the person and the agency.</li>
+<li>At least 2 in. × 3 1/2 in., no heat, self-destructs when removed.</li>
+<li>The testing agency keeps the record until the next test or until the test period runs out.</li></ul>`,
+nums:[['Cylinder hold time','30 seconds'],['Hose hold time','1 minute'],['CO₂ hose test pressure','1,250 psi'],['Dry chemical hose test pressure','300 psi or service pressure, whichever is higher'],['DOT 3A, 3AA, 3AL cylinder test pressure','5/3 of service pressure'],['ICC3 CO₂ cylinder test pressure','3,000 psi'],['Pump capacity','150% of test pressure'],['Test gauge calibration','Every 6 months'],['Drying temperature','150°F at most'],['Hydro label size','2 in. × 3 1/2 in. minimum']]}
+];
+
+/* ---------- questions ----------
+   [lesson, question, [right, wrong, wrong, wrong] or T/F, why, reference]. Choices are shuffled on screen.
+   Saved progress is keyed to list position, so add new questions at the end. */
+const TF=['True','False'];const T=0,F=1;
+const Q = [
+["start","Which standard do all TFM02 questions come from?",["NFPA 10","NFPA 17A","NFPA 25","NFPA 2001"],"NFPA 10 is the portable extinguisher standard. Texas uses the 2018 edition.","TDI, TFM02 test content"],
+["start","Which NFPA 10 chapter has hydrostatic testing?",["Chapter 8","Chapter 5","Chapter 6","Chapter 7"],"Chapter 8 is hydrostatic testing. Chapter 7 is inspection, maintenance and recharging.","NFPA 10-2018, Ch. 8"],
+["start","You need the travel distance for a Class A extinguisher. Which chapter has it?",["Chapter 6","Chapter 4","Chapter 7","Chapter 8"],"Chapter 6 covers installation, including number, spacing and height.","NFPA 10-2018, Ch. 6"],
+["start","What is a high-pressure cylinder?",["Over 500 psi at 70°F","Over 195 psi at 70°F","Over 240 psi at 120°F","Over 1,000 psi at 32°F"],"500 psi or less at 70°F is a low-pressure cylinder.","NFPA 10-2018, 3.3.7"],
+["start","What do you call a quick check that an extinguisher is in place, unused and undamaged?",["Inspection","Maintenance","Recharging","Certification"],"Maintenance is the thorough examination done by a certified person.","NFPA 10-2018, 3.3.14"],
+["start","What is the purpose of hydrostatic testing?",["To verify the cylinder's strength","To check the agent's purity","To measure discharge time","To confirm the fire rating"],"It is a pressure test that shows the cylinder will not rupture.","NFPA 10-2018, 3.3.19"],
+["start","A fully sprinklered building does not need portable extinguishers.",F,"They are selected and installed whether or not the building has sprinklers or other fixed protection.","NFPA 10-2018, 5.1.2 and 6.1.1.1"],
+["start","Dry chemical and dry powder are the same agent in NFPA 10.",F,"Dry powder is for Class D metal fires. Dry chemical is for Class A, B and C fires.","NFPA 10-2018, 3.3.4.1 and 3.3.9"],
+["start","In NFPA 10, the word \"should\" marks a recommendation, not a requirement.",T,"Shall is mandatory. Should is advised but not required.","NFPA 10-2018, 3.2.5 and 3.2.6"],
+["start","Portable extinguishers are meant to handle which fires?",["Fires of limited size","Any fire in a sprinklered room","Fully developed room fires","Only electrical fires"],"They are a first line of defense for fires of limited size.","NFPA 10-2018, 5.1.1"],
+["fires","A pallet of cardboard boxes is burning. Which class of fire is it?",["Class A","Class B","Class C","Class D"],"Paper, wood and cloth are ordinary combustibles.","NFPA 10-2018, 5.2.1"],
+["fires","Which class covers a fire in paint thinner?",["Class B","Class A","Class D","Class K"],"Solvents, oils and flammable liquids are Class B.","NFPA 10-2018, 5.2.2"],
+["fires","What makes a fire Class C?",["Energized electrical equipment","Burning copper wire scrap","Any fire in an office","A gas-fueled flame"],"Once the power is off, the fire is Class A or B, depending on what burns.","NFPA 10-2018, 5.2.3"],
+["fires","Magnesium shavings catch fire in a machine shop. Which class is it?",["Class D","Class A","Class B","Class C"],"Combustible metals such as magnesium, titanium and sodium are Class D.","NFPA 10-2018, 5.2.4"],
+["fires","A fire in a deep fryer full of vegetable oil is which class?",["Class K","Class A","Class B","Class D"],"Class K is for cooking appliances with vegetable or animal oils and fats.","NFPA 10-2018, 5.2.5"],
+["fires","Flammable gases fall under which class of fire?",["Class B","Class A","Class C","Class D"],"Class B covers flammable liquids and flammable gases.","NFPA 10-2018, 5.2.2"],
+["fires","In the rating 4-A:60-B:C, what does the 60 show?",["Relative strength on Class B fires","Pounds of agent","Discharge time in seconds","Travel distance in feet"],"The number in front of A or B shows relative extinguishing strength.","NFPA 10-2018, 5.3.1.1"],
+["fires","Which classes have no number in their rating?",["C, D and K","A, B and C","A and B only","B, C and D"],"Only Class A and Class B ratings need a number.","NFPA 10-2018, 5.3.1.2"],
+["fires","A room normally holds 3 gal of flammable liquid. Going by that amount, what hazard level is it?",["Ordinary","Light","Extra","Special"],"1 to 5 gal is ordinary hazard.","NFPA 10-2018, 5.4.1.2"],
+["fires","A shop keeps 20 gal of flammable liquid in one area. What hazard level is it?",["Extra","Light","Ordinary","Moderate"],"More than 5 gal in a room or area is extra hazard.","NFPA 10-2018, 5.4.1.3"],
+["fires","Which space is usually a light hazard?",["A classroom","A vehicle repair shop","A paint spray area","A woodworking shop"],"Offices, classrooms and churches are typical light hazards.","NFPA 10-2018, A.5.4.1.1"],
+["fires","Which space is usually an extra hazard?",["A vehicle repair shop","A church","An auto showroom","A hotel guest room"],"Vehicle repair, woodworking and painting are typical extra hazards.","NFPA 10-2018, A.5.4.1.3"],
+["fires","An extinguisher rated 2-A:20-B:C can count toward Class A, B and C needs at the same time.",T,"One with more than one letter can meet the requirements of each class.","NFPA 10-2018, 5.4.2.5"],
+["fires","Every building needs Class A extinguishers to protect the building itself.",T,"Building protection is Class A. Occupancy hazards add to it.","NFPA 10-2018, 5.4.2.1"],
+["agents","Which dry chemical works on Class A, B and C fires?",["Ammonium phosphate base","Sodium bicarbonate base","Potassium bicarbonate base","Sodium chloride base"],"Multipurpose dry chemical uses ammonium phosphate.","NFPA 10-2018, D.4.5.2"],
+["agents","What is the main agent in an ordinary BC dry chemical extinguisher?",["Sodium or potassium bicarbonate","Ammonium phosphate","Potassium acetate","Graphite"],"Ordinary dry chemical is bicarbonate based and rated for B and C fires.","NFPA 10-2018, D.4.5.1"],
+["agents","In a stored-pressure extinguisher, where is the expellant gas?",["In the same container as the agent","In a small cartridge on the side","In a separate wheeled cylinder","There is none"],"Agent and gas share one container, with a gauge or indicator.","NFPA 10-2018, 3.4.6"],
+["agents","Which extinguisher expels itself by its own vapor pressure?",["Carbon dioxide","Pump tank water","Cartridge-operated dry chemical","Stored-pressure water"],"Carbon dioxide is self-expelling and has no separate expellant gas.","NFPA 10-2018, 3.4.5 and D.4.3"],
+["agents","About how far does a hand portable CO₂ extinguisher reach?",["3 to 8 ft","15 to 20 ft","25 to 30 ft","35 to 40 ft"],"The range is short, so you start close to the fire.","NFPA 10-2018, D.4.3"],
+["agents","Which agent leaves no residue?",["Carbon dioxide","Multipurpose dry chemical","Wet chemical","AFFF"],"Carbon dioxide and halogenated agents leave nothing to clean up.","NFPA 10-2018, D.4.3"],
+["agents","How does AFFF work on a flammable liquid fire?",["It forms a film that holds down the vapors","It cools the liquid below freezing","It turns the liquid to soap","It removes all oxygen from the room"],"The foam shuts out air and the film suppresses fuel vapor.","NFPA 10-2018, A.3.3.16.1"],
+["agents","What does a water mist extinguisher use?",["Distilled or de-ionized water","Tap water with salt","Water and antifreeze","Water and AFFF"],"It discharges as a fine spray and is rated 2-A:C.","NFPA 10-2018, 3.4.7 and D.4.8"],
+["agents","Where should you aim an extinguisher on a burning pile of wood?",["At the base of the flames","At the top of the flames","At the smoke above it","At the ceiling"],"Aim at the base, then soak the smoldering spots.","NFPA 10-2018, D.4.1"],
+["agents","You use a dry chemical extinguisher outdoors. Where should the wind be?",["At your back","In your face","From the left only","It does not matter"],"Wind at your back carries agent to the fire and keeps you clear.","NFPA 10-2018, D.4.5"],
+["agents","How does wet chemical stop a cooking oil fire from lighting again?",["It forms a foam blanket and cools the oil","It drains the oil from the fryer","It freezes the surface","It leaves a layer of powder"],"The blanket seals the oil while the water content cools it.","NFPA 10-2018, D.4.7"],
+["agents","A hand CO₂ extinguisher is a good choice for a deep fryer fire.",F,"Carbon dioxide is not suitable for cooking grease or pressurized fuel fires.","NFPA 10-2018, D.4.3"],
+["agents","After dry powder covers a metal fire, the crust should be left alone until the metal cools.",T,"Breaking the crust can let the metal burn openly again.","NFPA 10-2018, D.4.6"],
+["agents","A dry chemical extinguisher rated 20-B empties in about how long?",["8 to 20 seconds","45 to 60 seconds","2 to 3 minutes","5 minutes"],"There is little time to experiment, so start correctly.","NFPA 10-2018, D.4.5"],
+["listing","Which fire test standard do extinguisher ratings come from?",["UL 711","UL 300","UL 268","UL 1971"],"UL 711 covers rating and fire testing of extinguishers.","NFPA 10-2018, 4.1.1"],
+["listing","A CO₂ extinguisher has a metal horn. What do you do?",["Remove it from service","Paint the horn","Test it every year","Use it on Class A fires only"],"Carbon dioxide extinguishers with metal horns are obsolete.","NFPA 10-2018, 4.4(7)"],
+["listing","Which of these is obsolete?",["Soda acid","Stored-pressure water made in 1995","AFFF","Cartridge-operated dry chemical"],"Soda acid is on the obsolete list.","NFPA 10-2018, 4.4(1)"],
+["listing","Pressurized water extinguishers made before which year must be removed?",["1971","1984","1990","2002"],"Those made before 1971 are obsolete.","NFPA 10-2018, 4.4(9)"],
+["listing","A hand portable stored-pressure dry chemical extinguisher was made in 1982. What happens to it?",["It is removed from service","It gets a hydrostatic test","It gets a 6-year exam","It stays if the gauge is green"],"Those made in 1984 or earlier come out of service. Wheeled types are excepted.","NFPA 10-2018, 4.4.1"],
+["listing","Which rating marks an obsolete extinguisher?",["12-B","5-B","10-B","20-B"],"4-B, 6-B, 8-B, 12-B and 16-B ratings are obsolete.","NFPA 10-2018, 4.4(12)"],
+["listing","Any extinguisher made before which year is obsolete?",["1955","1965","1975","1986"],"Age alone rules out anything made before 1955.","NFPA 10-2018, 4.4(11)"],
+["listing","An extinguisher that must be turned upside down to work is still allowed if it is in good shape.",F,"Any type that needs to be inverted is obsolete.","NFPA 10-2018, 4.4(10)"],
+["listing","An extinguisher listed for Class C may hold an agent that conducts electricity.",F,"Agents that conduct electricity cannot carry a Class C listing.","NFPA 10-2018, 4.1.4"],
+["listing","What must the owner be given with an extinguisher?",["An instruction manual","A spare cylinder","A copy of NFPA 10","A hydrostatic test pump"],"It covers installation, operation, inspection and maintenance.","NFPA 10-2018, 4.3.1"],
+["listing","An extinguisher's maker is out of business, and parts are no longer sold. It now needs parts. What happens?",["It is removed from service","It is refilled with any agent","It moves to a light hazard area","It gets a red collar"],"If it cannot be serviced by the maker's manual, it is obsolete.","NFPA 10-2018, 4.4.2 and A.4.4.2"],
+["listing","Which marking belongs on every extinguisher?",["The listing organization","The building address","The installer's phone number","The purchase price"],"The listing organization, type, classification and standards are marked.","NFPA 10-2018, 4.1.2"],
+["select","What is the smallest dry chemical extinguisher for a pressurized gas fire?",["10 lb","2 1/2 lb","5 lb","30 lb"],"It needs at least 10 lb of agent and a 1 lb/sec discharge rate.","NFPA 10-2018, 5.5.1.1"],
+["select","What is the lowest discharge rate for an extinguisher on a pressurized flammable liquid fire?",["1 lb/sec","1/4 lb/sec","1/2 lb/sec","5 lb/sec"],"The minimum is 10 lb with 1 lb/sec or more.","NFPA 10-2018, 5.5.1.1"],
+["select","Which extinguisher belongs where chlorine pool chemicals are stored?",["Water","Multipurpose dry chemical","Purple K dry chemical","Carbon dioxide"],"Only water or foam types are installed there.","NFPA 10-2018, 5.5.7.1"],
+["select","Why is ammonium phosphate kept away from chlorine pool chemicals?",["They can form an explosive compound","It makes the chlorine freeze","It dissolves the container label","It turns to foam"],"The reaction can form nitrogen trichloride, which is explosive.","NFPA 10-2018, 5.5.7.2 and Annex H"],
+["select","Which extinguisher may not be installed to protect a computer server room's equipment?",["Dry chemical","Carbon dioxide","Halocarbon","Halon 1211"],"Dry chemical may not protect delicate electronics.","NFPA 10-2018, 5.5.6.1"],
+["select","A tank holds acetone. When can an AFFF extinguisher protect it?",["When the nameplate says it suits water-soluble liquids","Always","When the tank is under 55 gal","When it is outdoors"],"Ordinary AFFF breaks down on alcohols and acetone.","NFPA 10-2018, 5.5.4"],
+["select","What does the placard near a Class K extinguisher tell people when a hood system is there?",["Operate the fixed system first","Use the extinguisher first","Call the manager first","Turn on the exhaust fan"],"The fixed system is actuated before the extinguisher is used.","NFPA 10-2018, 5.5.5.3"],
+["select","What decides which Class D agent you choose?",["The specific metal","The room size","The ceiling height","The sprinkler type"],"Class D agents must be compatible with the metal.","NFPA 10-2018, 5.5.8.1"],
+["select","When are wheeled extinguishers worth considering?",["High hazard areas with few people available","Small offices","Any room with carpet","Hotel corridors"],"They give more flow, range and capacity.","NFPA 10-2018, 5.3.2.7"],
+["select","A kitchen fryer is protected only by a 40-B dry chemical extinguisher. What does NFPA 10 call for?",["Remove it and provide Class K","Keep it and add a sign","Add a second 40-B unit","Move it within 30 ft"],"A cooking extinguisher without a Class K rating is removed from service.","NFPA 10-2018, 5.5.5.2"],
+["select","Dry chemical is safe to use on rain-soaked energized switchgear.",F,"Dry chemical mixed with moisture can carry current and make leakage worse.","NFPA 10-2018, A.5.3.2.3"],
+["select","Halon extinguishers are limited to places that need a clean agent or where other agents could harm people.",T,"Use another agent where it can protect the hazard well enough.","NFPA 10-2018, 5.3.2.6"],
+["place","How high may the top of a 20 lb extinguisher be above the floor?",["5 ft","3 1/2 ft","4 ft","6 ft"],"40 lb or less: no more than 5 ft to the top.","NFPA 10-2018, 6.1.3.8.1"],
+["place","A hand portable extinguisher weighs 46 lb. How high may its top be?",["3 1/2 ft","2 ft","5 ft","6 ft"],"Over 40 lb, except wheeled: no more than 3 1/2 ft.","NFPA 10-2018, 6.1.3.8.2"],
+["place","What is the least clearance between the floor and the bottom of a hand portable extinguisher?",["4 in.","1 in.","2 in.","12 in."],"The bottom is never less than 4 in. above the floor.","NFPA 10-2018, 6.1.3.8.3"],
+["place","Where should extinguishers be located?",["Along normal paths of travel","Inside locked closets","Behind doors that stay open","Only next to the fire alarm panel"],"They go along normal paths of travel, including exits.","NFPA 10-2018, 6.1.3.2"],
+["place","Racks block the view of an extinguisher, and it cannot move. What is needed?",["A sign or other means showing its location","A second extinguisher on the same rack","A red stripe on the floor only","A written note on file"],"The sign goes close to it and is visible from the path of travel.","NFPA 10-2018, 6.1.3.3"],
+["place","Which mounting is right for an extinguisher in a truck?",["An approved strap-type bracket","A wall hook","A shelf","A magnetic holder"],"Where it could shake loose, use a strap-type bracket made for it.","NFPA 10-2018, 6.1.3.6"],
+["place","When may an extinguisher cabinet be locked?",["When malicious use is a risk and there is emergency access","Any time after hours","Whenever the owner wants","When it holds a CO₂ unit"],"Both conditions are needed.","NFPA 10-2018, 6.1.3.10.1"],
+["place","A technician may build a hanger in the field if it is strong enough.",F,"Hangers and brackets may not be made in the field.","NFPA 10-2018, 6.1.3.4.1"],
+["place","Where may a hydrostatic test label not go?",["On the front of the extinguisher","On the back","On the side","Near the bottom"],"The front is kept for operating instructions and classification.","NFPA 10-2018, 6.1.3.9.2"],
+["place","A plain water extinguisher will hang in an unheated shed. How is it protected?",["With the antifreeze named on the nameplate","With table salt","With ethylene glycol from a truck","With a thicker shell"],"The right antifreeze protects it down to -40°F.","NFPA 10-2018, 6.1.4.1"],
+["place","What may not be used in a stainless steel extinguisher?",["Calcium chloride solution","Distilled water","Wet chemical","Nitrogen"],"It corrodes stainless steel, and the shell is condemned if it was used.","NFPA 10-2018, 6.1.4.2 and 8.4.2(5)"],
+["place","You are adding a cabinet in a fire-rated wall. Which one is allowed?",["Surface-mounted","Recessed with no fire rating","Recessed with a glass front","Any cabinet with a sign"],"Use a surface-mounted or listed fire-rated cabinet.","NFPA 10-2018, 6.1.3.10.6"],
+["aspace","What is the most travel distance to a Class A extinguisher?",["75 ft","30 ft","50 ft","100 ft"],"It is 75 ft for light, ordinary and extra hazard.","NFPA 10-2018, Table 6.2.1.1"],
+["aspace","What is the most floor area one Class A extinguisher can cover?",["11,250 ft²","3,000 ft²","6,000 ft²","15,000 ft²"],"This is the practical limit, even for very high ratings.","NFPA 10-2018, Table 6.2.1.1"],
+["aspace","What is the smallest single Class A rating for an ordinary hazard area?",["2-A","1-A","4-A","10-A"],"Light and ordinary hazard need at least 2-A.","NFPA 10-2018, Table 6.2.1.1"],
+["aspace","What is the smallest single Class A rating for an extra hazard area?",["4-A","1-A","2-A","6-A"],"Extra hazard needs at least 4-A.","NFPA 10-2018, Table 6.2.1.1"],
+["aspace","How much floor area does each unit of A cover in an ordinary hazard area?",["1,500 ft²","1,000 ft²","2,000 ft²","3,000 ft²"],"Light is 3,000, ordinary is 1,500 and extra is 1,000.","NFPA 10-2018, Table 6.2.1.1"],
+["aspace","How much light hazard area can one 2-A extinguisher cover?",["6,000 ft²","2,000 ft²","3,000 ft²","11,250 ft²"],"2 units of A × 3,000 ft² = 6,000 ft².","NFPA 10-2018, Table E.3.5"],
+["aspace","A 30,000 ft² ordinary hazard floor uses 2-A extinguishers. How many does the area call for?",["10","3","5","20"],"2 × 1,500 = 3,000 ft² each. 30,000 ÷ 3,000 = 10. Then check travel distance.","NFPA 10-2018, 6.2.1.2"],
+["aspace","A 36,000 ft² light hazard floor uses 2-A extinguishers. How many does the area call for?",["6","3","4","12"],"2 × 3,000 = 6,000 ft² each. 36,000 ÷ 6,000 = 6. Then check travel distance.","NFPA 10-2018, 6.2.1.2"],
+["aspace","How much extra hazard area can one 4-A extinguisher cover?",["4,000 ft²","1,000 ft²","6,000 ft²","11,250 ft²"],"4 units of A × 1,000 ft² = 4,000 ft².","NFPA 10-2018, Table E.3.5"],
+["aspace","How much of the Class A extinguishers can 1 1/2 in. hose stations replace?",["Up to half","None","Up to one quarter","All of them"],"Hose stations may not replace more than every other extinguisher.","NFPA 10-2018, 6.2.1.4"],
+["aspace","How is travel distance measured?",["Actual walking distance","Straight line through walls","Along the ceiling grid","From the exit door"],"Walls, doors, aisles and stored goods all add to it.","NFPA 10-2018, 3.3.27 and E.1.4"],
+["aspace","The area calls for 4 extinguishers, but 6 are needed to keep travel within 75 ft. How many do you install?",["6","4","5","10"],"Both rules apply, so the larger number wins.","NFPA 10-2018, 6.2.1.2.3"],
+["aspace","What can two 2 1/2 gal water extinguishers stand in for?",["One 4-A extinguisher","One 6-A extinguisher","One 10-A extinguisher","One 20-B extinguisher"],"NFPA 10 allows two of them to fill one 4-A requirement.","NFPA 10-2018, 6.2.1.3.1.2"],
+["aspace","A small 800 ft² floor still needs at least one extinguisher.",T,"If the floor is smaller than the table area, provide at least one of the minimum size.","NFPA 10-2018, 6.2.1.5"],
+["aspace","For a multistory building, you can add all the floors together and spread the extinguishers any way you like.",F,"The number is worked out floor by floor.","NFPA 10-2018, 6.2.1.2.1 and E.3.7"],
+["bspace","An ordinary hazard area has a 20-B extinguisher for spill fires. What is the most travel distance?",["50 ft","30 ft","75 ft","100 ft"],"Ordinary hazard allows 10-B within 30 ft or 20-B within 50 ft.","NFPA 10-2018, Table 6.3.1.1"],
+["bspace","An extra hazard area has a 40-B extinguisher for spill fires. What is the most travel distance?",["30 ft","50 ft","75 ft","100 ft"],"40-B goes with 30 ft. An 80-B would allow 50 ft.","NFPA 10-2018, Table 6.3.1.1"],
+["bspace","What is the smallest Class B rating for a light hazard at 50 ft?",["10-B","2-B","5-B","20-B"],"Light hazard is 5-B within 30 ft or 10-B within 50 ft.","NFPA 10-2018, Table 6.3.1.1"],
+["bspace","An extra hazard spill area must be covered from 45 ft away. What is the smallest rating?",["80-B","20-B","40-B","60-B"],"Past 30 ft and up to 50 ft, extra hazard needs 80-B.","NFPA 10-2018, Table 6.3.1.1"],
+["bspace","A dip tank has 10 ft² of liquid surface. What is the smallest Class B rating for a dry chemical unit?",["20-B","5-B","10-B","40-B"],"2 units of B per ft²: 10 × 2 = 20-B.","NFPA 10-2018, 6.3.2.3"],
+["bspace","An AFFF extinguisher protects a 10 ft² dip tank. What total Class B rating does it need?",["10-B","5-B","20-B","40-B"],"AFFF and FFFP need only 1 unit of B per ft².","NFPA 10-2018, 6.3.2.4"],
+["bspace","How deep is a flammable liquid \"of appreciable depth\"?",["More than 1/4 in.","More than 1/8 in.","More than 1 in.","More than 6 in."],"Anything shallower is treated as a spill.","NFPA 10-2018, 3.3.17"],
+["bspace","With no trained people on site, extinguishers may be the only protection for a dip tank up to what surface area?",["10 ft²","5 ft²","20 ft²","50 ft²"],"Trained people who can respond at once raise it to 20 ft².","NFPA 10-2018, 6.3.2.1"],
+["bspace","How far may a hand portable extinguisher be from a pressurized fuel fire hazard?",["30 ft","50 ft","75 ft","100 ft"],"Wheeled units of 125 lb or more may be up to 100 ft away.","NFPA 10-2018, 6.3.3.1"],
+["bspace","A 150 lb wheeled extinguisher protects a three-dimensional fire hazard. How far away may it be?",["100 ft","30 ft","50 ft","75 ft"],"Wheeled units of 125 lb or larger get 100 ft.","NFPA 10-2018, 6.3.3.2"],
+["bspace","How are Class C extinguishers sized and spaced?",["By the Class A or B hazard that is there","By the voltage","By the panel's amp rating","One for each electrical panel"],"The fire itself is Class A or B, so use that spacing.","NFPA 10-2018, 6.4.3"],
+["bspace","What is the most travel distance from a Class D hazard?",["75 ft","30 ft","50 ft","100 ft"],"Class D agent or extinguishers must be within 75 ft.","NFPA 10-2018, 6.5.2"],
+["bspace","What is the most travel distance from a fryer to its Class K extinguisher?",["30 ft","10 ft","50 ft","75 ft"],"Class K is 30 ft from the hazard.","NFPA 10-2018, 6.6.2"],
+["bspace","Two 10-B dry chemical extinguishers can take the place of one 20-B for a spill fire hazard.",F,"Smaller units cannot be added up. Only certain AFFF and FFFP units have an exception.","NFPA 10-2018, 6.3.1.1.1"],
+["inspect","What is the longest time allowed between extinguisher inspections?",["31 days","7 days","60 days","90 days"],"Inspect at least once each calendar month, no more than 31 days apart.","NFPA 10-2018, 7.2.1.2"],
+["inspect","Who is responsible for inspection, maintenance and recharging?",["The owner, agent or occupant","The manufacturer","The fire department","The insurance company"],"The owner can hire it out but stays responsible.","NFPA 10-2018, 7.1.1"],
+["inspect","A monthly inspection must be done by a certified technician.",F,"People doing inspections do not have to be certified. Maintenance and recharging need certification.","NFPA 10-2018, 7.1.2.3"],
+["inspect","How is fullness checked at a monthly inspection?",["Weighing or hefting","A short discharge","Opening the valve","A hydrostatic test"],"Weigh it or lift it to judge that it is full.","NFPA 10-2018, 7.2.2(5)"],
+["inspect","How many monthly inspections must the records show?",["The last 12","The last 3","The last 6","The last 24"],"Records must show at least the last 12 monthly inspections.","NFPA 10-2018, 7.2.4.1.4"],
+["inspect","What does the person doing a manual inspection record?",["Month, year and initials","License number only","Gauge reading in psi","Serial number and weight"],"It can go on a tag, a checklist or an electronic record.","NFPA 10-2018, 7.2.4.1.2"],
+["inspect","A nonrechargeable dry chemical extinguisher has a low push-to-test indicator. What happens to it?",["Take it out of use, discharge it and destroy it","Recharge it with nitrogen","Give it a hydrostatic test","Leave it until next month"],"It can also go back to the manufacturer.","NFPA 10-2018, 7.2.3.2"],
+["inspect","A nonrechargeable halon extinguisher is damaged. What must you not do?",["Discharge it","Remove it from service","Return it to a dealer","Return it to the manufacturer"],"It goes back so the halon can be recovered.","NFPA 10-2018, 7.2.3.3"],
+["inspect","An inspection finds a gauge in the red on a rechargeable unit. What comes next?",["Maintenance, right away","A note for the annual visit","A new inspection in 31 days","A hydrostatic test in every case"],"Corrective action is immediate, and the unit gets the maintenance it needs.","NFPA 10-2018, 7.2.3"],
+["inspect","When is the first manual inspection done?",["When it is placed in service","After 31 days","After 6 months","At the first annual maintenance"],"After that it is at least monthly.","NFPA 10-2018, 7.2.1.1"],
+["inspect","Which place calls for the extra inspection checks?",["A corrosive plating room","A quiet office corridor","A classroom","A hotel lobby"],"Corrosive air, abnormal temperatures, damage risk and severe hazards call for them.","NFPA 10-2018, 7.2.2.3"],
+["inspect","Who must approve electronic monitoring in place of manual inspection?",["The AHJ","The manufacturer","The alarm company","No one"],"Any method other than manual needs the AHJ's approval.","NFPA 10-2018, 7.2.2.2"],
+["inspect","Checking that access to the extinguisher is clear is part of every monthly inspection.",T,"Location, visibility, access, gauge and fullness are checked each time.","NFPA 10-2018, 7.2.2"],
+["maint","How often is extinguisher maintenance required?",["At least every year","Every month","Every 2 years","Every 6 years"],"It is also done at a hydrostatic test or when an inspection calls for it.","NFPA 10-2018, 7.3.1.1"],
+["maint","How often is a CO₂ hose assembly given a conductivity test?",["Every year","Every 3 years","Every 5 years","Every 12 years"],"A hose that fails is replaced.","NFPA 10-2018, 7.4"],
+["maint","A CO₂ hose fails its conductivity test. What do you do?",["Replace the hose","Clean it and tag it","Shorten it","Test it again next year"],"A hose that fails must be replaced.","NFPA 10-2018, 7.4.1"],
+["maint","How do you remove the old tamper seal at annual maintenance?",["By operating the pull pin","By cutting it with a torch","You leave it in place","By removing the valve"],"Pulling the pin also shows that it is not stuck.","NFPA 10-2018, 7.3.2.2"],
+["maint","What is done to the tamper seal on a nonrechargeable extinguisher at maintenance?",["It is left in place","It is replaced each year","It is removed for good","It is painted"],"Seals on nonrechargeable units may not be removed.","NFPA 10-2018, 7.3.2.2.2"],
+["maint","You take a 4-A:60-B:C unit to the shop. What do you leave in its place?",["One that suits the hazard with at least an equal rating","Any extinguisher on the truck","A sign only","A 2-A water unit"],"The replacement must suit the hazard and be rated at least as high.","NFPA 10-2018, 7.1.3"],
+["maint","Which item is not on a maintenance tag's required list?",["The purchase date","The month and year","The person doing the work","The agency name"],"The tag shows the month and year, the person and the agency.","NFPA 10-2018, 7.3.4.1.1"],
+["maint","Why are boots and foot rings removed at annual maintenance?",["To see the whole cylinder","To save weight","To fit a new gauge","To drain the agent"],"Corrosion can hide under them.","NFPA 10-2018, 7.3.2.3"],
+["maint","How often is the hose on a wheeled extinguisher fully uncoiled and checked?",["Every year","Every month","Every 3 years","Every 5 years"],"Then it is coiled again so it will not kink.","NFPA 10-2018, 7.7.1"],
+["maint","What is the pressure regulator on a wheeled extinguisher tested for?",["Static pressure and flow rate","Color and weight","Conductivity","Hose length"],"It is tested every year by the maker's instructions.","NFPA 10-2018, 7.7.2"],
+["maint","What share of electronically monitored extinguishers is tested each year after installation?",["20%","5%","10%","50%"],"Rotating 20% a year covers them all within 5 years.","NFPA 10-2018, 7.6.1.2"],
+["maint","Which is one of the basic elements examined during maintenance?",["The expelling means","The building's fire rating","The wall color","The floor area"],"The four are mechanical parts, agent, expelling means and physical condition.","NFPA 10-2018, 7.3.1"],
+["maint","A trainee may do maintenance alone if a certified person checks it the next day.",F,"A trainee needs direct supervision in the immediate presence of a certified person.","NFPA 10-2018, 7.1.2.1.1"],
+["maint","How is a conductivity test label put on a CO₂ hose?",["Without heat","With a heat gun","With solder","With a steel rivet"],"The label is at least 1/2 in. × 3 in. and goes on by a heatless process.","NFPA 10-2018, 7.4.2"],
+["intern","How often is a stored-pressure ABC dry chemical unit with a mild steel shell examined internally?",["Every 6 years","Every year","Every 3 years","Every 12 years"],"The 6-year exam falls halfway to the 12-year hydrostatic test.","NFPA 10-2018, Table 7.3.3.1"],
+["intern","How often is a carbon dioxide extinguisher examined internally?",["Every 5 years","Every year","Every 3 years","Every 6 years"],"It matches the 5-year hydrostatic test.","NFPA 10-2018, Table 7.3.3.1"],
+["intern","How often is an AFFF extinguisher examined internally?",["Every 3 years","Every year","Every 5 years","Every 6 years"],"AFFF and FFFP are 3 years. The hydrostatic test is 5.","NFPA 10-2018, Table 7.3.3.1"],
+["intern","How often is a cartridge-operated dry chemical unit examined internally?",["Every year","Every 3 years","Every 6 years","Every 12 years"],"The agent in cartridge-operated units is examined every year.","NFPA 10-2018, 7.3.3.3"],
+["intern","How often is a stored-pressure water extinguisher examined internally?",["Every 5 years","Every year","Every 3 years","Every 12 years"],"Stored-pressure water is 5 years for both the internal exam and the hydrostatic test.","NFPA 10-2018, Table 7.3.3.1"],
+["intern","How often is a halogenated agent extinguisher examined internally?",["Every 6 years","Every year","Every 3 years","Every 5 years"],"Its hydrostatic test is every 12 years.","NFPA 10-2018, Table 7.3.3.1"],
+["intern","When is a nonrechargeable extinguisher taken out of service?",["12 years from manufacture","5 years from purchase","6 years from manufacture","20 years from installation"],"It gets no 6-year exam and no hydrostatic test.","NFPA 10-2018, 7.3.6.3"],
+["intern","What does a service collar show has been done?",["The valve was removed","The hose was replaced","The gauge was read","The monthly inspection"],"The solid ring can only go on with the valve off.","NFPA 10-2018, 7.11.1"],
+["intern","Which unit does not need a service collar after service?",["Cartridge-operated dry chemical","Stored-pressure dry chemical after a 6-year exam","Stored-pressure water after a hydrostatic test","Wet chemical after an internal exam"],"Cartridge- and cylinder-operated types are exempt.","NFPA 10-2018, 7.11.4.3"],
+["intern","A CO₂ unit is recharged without removing its valve. Does it need a service collar?",["No","Yes, always","Only if it is over 10 lb","Only in a kitchen"],"CO₂ units recharged without valve removal are exempt.","NFPA 10-2018, 7.11.4.2"],
+["intern","What is the smallest size for a 6-year examination label?",["2 in. × 3 1/2 in.","1/2 in. × 3 in.","1 in. × 2 in.","5 1/4 in. × 2 5/8 in."],"It is weatherproof, goes on without heat and destroys itself if removed.","NFPA 10-2018, 7.3.6.5"],
+["intern","Which two items must be on a service collar?",["The date (month and year) and the agency","The owner and the address","The agent and the weight","The rating and the price"],"The collar shows the month and year and the name of the agency.","NFPA 10-2018, 7.11.3"],
+["intern","A recharge included all the 6-year work. When is the next 6-year exam due?",["6 years from that work","On the old date","In 12 years","At the next annual maintenance"],"The 6-year period starts again from that date.","NFPA 10-2018, 7.3.6.1"],
+["intern","The old 6-year label stays on when a new one is added.",F,"Any previous 6-year label is removed.","NFPA 10-2018, 7.3.6.5.1"],
+["charge","How far above operating pressure may the regulator be set when pressurizing?",["25 psi","10 psi","50 psi","100 psi"],"The regulated source is set no higher than 25 psi above operating pressure.","NFPA 10-2018, 7.8.4.5.2"],
+["charge","A customer used an extinguisher for two seconds. What does it need?",["A recharge","Nothing if the gauge is green","A hydrostatic test","A new tag only"],"Rechargeable units are recharged after any use.","NFPA 10-2018, 7.8.1.1"],
+["charge","Why is multipurpose dry chemical never mixed with an alkaline-based one?",["The reaction can burst the cylinder","The colors blend","It turns to liquid water","It lowers the A rating only"],"Pressure from the chemical reaction can rupture the extinguisher.","NFPA 10-2018, 7.8.3.2 and A.7.8.3.2"],
+["charge","Which gas normally pressurizes a stored-pressure dry chemical extinguisher?",["Dry nitrogen","Oxygen","Shop air from any compressor","Acetylene"],"It is industrial-grade nitrogen with a dew point of -60°F or lower.","NFPA 10-2018, 7.8.4.1"],
+["charge","Which unit may be pressurized with compressed air that has no moisture removal?",["Stored-pressure water","Stored-pressure dry chemical","Halon 1211","Dry powder"],"Only water and foam hand extinguishers may be.","NFPA 10-2018, 7.8.4.3.3"],
+["charge","How is the amount of recharge agent verified?",["By weighing","By shaking","By the gauge","By looking in the neck"],"A scale confirms the charge weight.","NFPA 10-2018, 7.8.1.3"],
+["charge","A wet chemical extinguisher was half used. What happens to the rest of the agent?",["It is discarded","It is topped off","It is strained and reused","It is mixed with water"],"Wet chemical is never reused.","NFPA 10-2018, 7.8.3.11"],
+["charge","When may recovered dry chemical be reused?",["When it is the right type, clean and in good condition","Always","Never","Only in Class K units"],"It must also come from a closed recovery system and be kept sealed.","NFPA 10-2018, 7.8.3.4"],
+["charge","What is done after recharging a stored-pressure extinguisher?",["A leak test","A conductivity test","A short test discharge","A fire test"],"Stored-pressure and self-expelling types are leak tested.","NFPA 10-2018, 7.8.1.3.4"],
+["charge","A unit is empty and past its hydrostatic test date. What must happen before it is recharged?",["A hydrostatic test","A new gauge","A new hose","A 6-year label"],"No unit is recharged past its hydrostatic test date.","NFPA 10-2018, 7.8.1.3.5"],
+["charge","How often is the agent in a stored-pressure wetting agent unit replaced?",["Every year","Every 3 years","Every 5 years","Every 6 years"],"Only the agent named on the nameplate may be used.","NFPA 10-2018, 7.8.2.2"],
+["charge","How often is premixed AFFF in a liquid charge extinguisher replaced?",["At least every 3 years","Every year","Every 5 years","Every 12 years"],"It matches the 3-year internal examination.","NFPA 10-2018, 7.8.2.3.1"],
+["charge","A replacement gauge must match which three things?",["Pressure, agent and valve body material","Color, brand and size","Weight, rating and hose","Date, agency and label"],"A gauge with the wrong range or material is not acceptable.","NFPA 10-2018, 7.9"],
+["charge","A nitrogen cylinder with no regulator may be used if you watch the gauge closely.",F,"An unregulated source can overpressurize and rupture the extinguisher.","NFPA 10-2018, 7.8.4.6"],
+["charge","A water extinguisher may be converted to hold AFFF if you change the nozzle.",F,"Units may not be converted to another type or agent.","NFPA 10-2018, 7.10"],
+["charge","What must be removed from a dry chemical cylinder before it is recharged?",["Moisture","The nameplate","The old paint","The foot ring"],"Moisture is removed from all non-water types.","NFPA 10-2018, 7.8.3.6"],
+["hydro","How often is a stored-pressure dry chemical unit with a mild steel shell hydrostatically tested?",["Every 12 years","Every year","Every 5 years","Every 6 years"],"The 6-year mark is the internal examination.","NFPA 10-2018, Table 8.3.1"],
+["hydro","How often is a dry chemical unit with a stainless steel shell hydrostatically tested?",["Every 5 years","Every 3 years","Every 6 years","Every 12 years"],"Stainless steel shells are 5 years. Mild steel is 12.","NFPA 10-2018, Table 8.3.1"],
+["hydro","How often is a carbon dioxide extinguisher hydrostatically tested?",["Every 5 years","Every year","Every 6 years","Every 12 years"],"Carbon dioxide is 5 years.","NFPA 10-2018, Table 8.3.1"],
+["hydro","How often is a halogenated agent extinguisher hydrostatically tested?",["Every 12 years","Every year","Every 5 years","Every 6 years"],"Halogenated agents are 12 years.","NFPA 10-2018, Table 8.3.1"],
+["hydro","How often is an AFFF extinguisher hydrostatically tested?",["Every 5 years","Every year","Every 3 years","Every 12 years"],"The 3-year interval is for its internal exam and agent.","NFPA 10-2018, Table 8.3.1"],
+["hydro","How often is a cartridge-operated dry chemical unit hydrostatically tested?",["Every 12 years","Every year","Every 5 years","Every 6 years"],"Its agent is still examined every year.","NFPA 10-2018, Table 8.3.1"],
+["hydro","You find a brazed repair on a cylinder. What do you do?",["Condemn it","Test it at double pressure","Test it every year","Paint it and return it"],"Soldered, welded, brazed or patched cylinders are not tested.","NFPA 10-2018, 8.4.2(1)"],
+["hydro","A dent includes a weld. How deep can it be before the cylinder is condemned?",["1/4 in.","1/16 in.","1/8 in.","1/2 in."],"Over 1/4 in. at a weld condemns it.","NFPA 10-2018, 8.4.2(7)"],
+["hydro","A dent away from any weld is 4 in. across. At what depth is the cylinder condemned?",["More than 0.4 in.","More than 0.1 in.","More than 1 in.","More than 2 in."],"The limit is 1/10 of the dent's widest dimension: 4 ÷ 10 = 0.4 in.","NFPA 10-2018, 8.4.2(7)"],
+["hydro","How much wall thickness can be lost before a cylinder is condemned?",["10%","1%","25%","50%"],"More than 10% of the minimum wall thickness condemns it.","NFPA 10-2018, 8.4.2(8)"],
+["hydro","A dry chemical unit hung on a wall that burned and was scorched. What happens to it?",["It is condemned","It is recharged","It gets a 6-year exam","It is cleaned and rehung"],"Cylinders exposed to excessive heat, flame or fire are not tested.","NFPA 10-2018, 8.4.2(4)"],
+["hydro","An aluminum cylinder may have been heated past what temperature if it must be pulled and tested?",["350°F","120°F","150°F","212°F"],"Heat weakens aluminum, sometimes with no visible sign.","NFPA 10-2018, 8.1.5"],
+["hydro","Which hose needs a hydrostatic test?",["One with a shutoff nozzle at its end","Every discharge hose","Only a hose over 10 ft","No hose ever"],"It is tested on the same schedule as its extinguisher.","NFPA 10-2018, 8.3.3"],
+["hydro","Who decides to destroy a condemned cylinder?",["The owner","The technician","The manufacturer","The fire marshal"],"It is destroyed by the owner or at the owner's direction.","NFPA 10-2018, 8.4.2"],
+["hydro","DOT 3E cartridges are exempt from periodic hydrostatic testing.",T,"NFPA 10 exempts DOT 3E and TC 3EM cartridges.","NFPA 10-2018, 8.3.2.2.1"],
+["hydro","Corroded cylinder threads can be recut and then tested.",F,"Worn, corroded, broken, cracked or nicked threads condemn the cylinder.","NFPA 10-2018, 8.4.2(2)"],
+["test","How long is pressure held on a cylinder during a hydrostatic test?",["At least 30 seconds","At least 5 seconds","At least 5 minutes","At least 10 minutes"],"Hold it longer if you need to for full expansion and the visual exam.","NFPA 10-2018, 8.5.1.1"],
+["test","How long is test pressure held on a hose assembly?",["At least 1 minute","At least 10 seconds","At least 30 seconds","At least 5 minutes"],"Watch for leakage, distortion and coupling movement.","NFPA 10-2018, 8.5.4.7"],
+["test","What is the hydrostatic test pressure for a CO₂ hose?",["1,250 psi","300 psi","500 psi","3,000 psi"],"Other discharge hoses are tested at 300 psi or service pressure.","NFPA 10-2018, 8.6.3.1"],
+["test","A dry chemical hose has a service pressure of 195 psi. What is its test pressure?",["300 psi","195 psi","325 psi","1,250 psi"],"Use 300 psi or the service pressure, whichever is higher.","NFPA 10-2018, 8.6.3.2"],
+["test","A CO₂ cylinder is stamped 3AA-1800. What is its test pressure?",["3,000 psi","1,800 psi","2,700 psi","5,400 psi"],"5/3 × 1,800 = 3,000 psi.","NFPA 10-2018, 8.6.2.1"],
+["test","A DOT 3AL cylinder is stamped for 1,500 psi service. What is its test pressure?",["2,500 psi","1,500 psi","2,250 psi","3,000 psi"],"5/3 × 1,500 = 2,500 psi.","NFPA 10-2018, 8.6.2.1"],
+["test","Why is all air vented before the test?",["Trapped air can make a failure violent","Air rusts the gauge","Air lowers the reading","Air damages the agent"],"Compressed air stores energy that water does not.","NFPA 10-2018, 8.1.4.2"],
+["test","What fills the cylinder for a hydrostatic test?",["Water","Nitrogen","Compressed air","Carbon dioxide"],"Use water or another compatible fluid that does not compress.","NFPA 10-2018, 8.1.4"],
+["test","How much pressure must the test pump be able to make?",["150% of test pressure","100% of test pressure","110% of test pressure","300% of test pressure"],"The pump needs the right check valves and fittings too.","NFPA 10-2018, 8.2.4.2"],
+["test","How often are the pressure gauges on test equipment calibrated?",["At least every 6 months","Every month","Every 2 years","Every 5 years"],"Master gauges and dead weight testers are calibrated every year.","NFPA 10-2018, 8.2.1.4"],
+["test","What is the highest temperature allowed inside the shell when drying?",["150°F","120°F","212°F","350°F"],"Cylinders other than water types are dried thoroughly.","NFPA 10-2018, 8.2.2.2"],
+["test","A cylinder bulges slightly during the test. What is the result?",["It is rejected","It passes if it holds pressure","It passes at a lower pressure","It is retested next year"],"Any distortion is cause for rejection.","NFPA 10-2018, 8.5.2.5"],
+["test","How is the date shown on a low-pressure hydrostatic test label?",["With a hole punch","In pencil","With a stamp in the metal","It is not shown"],"The month and year are marked by perforation.","NFPA 10-2018, 8.7.2.1"],
+["test","No test pressure is on a stored-pressure nameplate. What is the most you may test to?",["3 times the service pressure","The service pressure","2 times the service pressure","5 times the service pressure"],"Use the factory test pressure, up to 3 times service pressure.","NFPA 10-2018, 8.6.1.1.1"],
+["test","You can stand next to a cylinder under test if you wear safety glasses.",F,"Cylinders go in a protective cage or behind a shield that lets you watch.","NFPA 10-2018, 8.2.4.1"],
+["test","A complete internal and external visual exam is done before every hydrostatic test.",T,"The visual exam finds cylinders that must be condemned, not tested.","NFPA 10-2018, 8.5.1.4"]
+].map((x,i)=>{const tf=!Array.isArray(x[2]);return {id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:tf?TF:x[2],a:tf?x[2]:0,e:x[3],r:x[4]}});
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=m=>/^\d/.test(m.std);
+const std=m=>/^(Ch|Annex)/.test(m.std)?'NFPA 10, '+m.std:isNfpa(m)?'NFPA '+m.std:m.std==='Start'?'General':m.short; /* the standard only, so an exam question gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=h=>{
+ // TODO(human): use this question's history to decide how long it rests. h.c is times right, h.w is times wrong.
+ return 3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+};
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+const startDrill=()=>startQuiz('drill',pickQuestions(Q,15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>{const low=y1>y2;return `<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)" stroke="#fff"/><text class="lbl" x="${x1}" y="${low?y1+22:y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${low?y1+40:y1-6}" text-anchor="${anchor}">${s}</text></a>`};
+ const SS='#c3cad0',SD='#98a2aa',DK='#2b2f33',RD='#c8202a',IV='#f6f4ee',YL='#e3b81f',WD='#8a6a4a'; /* stainless, shaded, black, red, ivory, Class D yellow, wood */
+ /* hand extinguisher: x is its center, y is its top; kind 'co2' swaps the hose for a horn */
+ const ext=(x,y,c,lab,kind)=>`<path d="M${x-12} ${y+26} q0 -12 12 -12 q12 0 12 12 v44 h-24 z" fill="${c}" stroke="${DK}" stroke-width="1.5"/><rect x="${x-4}" y="${y+6}" width="8" height="9" fill="${DK}"/><path d="M${x-12} ${y+3} h20 M${x-12} ${y+9} h14" stroke="${DK}" stroke-width="3.5"/>${kind==='co2'?`<path d="M${x+5} ${y+10} h12" stroke="${DK}" stroke-width="3"/><path d="M${x+15} ${y+8} l14 32 h-13 l-5 -30 z" fill="${DK}"/>`:`<circle cx="${x}" cy="${y+17}" r="4" fill="#fff" stroke="${DK}"/><path d="M${x+5} ${y+10} q16 4 14 26 v18" stroke="${DK}" stroke-width="3" fill="none"/>`}<rect x="${x-9}" y="${y+34}" width="18" height="18" rx="1" fill="#fff" stroke="${DK}" stroke-width=".8"/><text x="${x}" y="${y+47}" text-anchor="middle" style="font:700 ${lab.length>2?9:12}px Barlow,sans-serif;fill:${DK}">${lab}</text>`;
+ return `<svg class="scene" viewBox="0 0 900 510" role="group" aria-label="Cutaway of a building with an office, electrical room, metal shop, paint room and kitchen, each with the right portable extinguisher, beside an extinguisher service shop with a nitrogen cylinder, scale and hydrostatic test cage">
+ <rect x="0" y="430" width="900" height="10" fill="var(--steel)"/>
+ <rect x="16" y="130" width="868" height="300" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="8" y="122" width="884" height="10" fill="var(--steel)"/>
+ <path d="M176 132 V430 M300 132 V430 M436 132 V430 M574 132 V430 M704 132 V430" stroke="var(--ink)" stroke-width="3"/>
+ <!-- office -->
+ <rect x="30" y="366" width="78" height="8" fill="${WD}"/><path d="M37 374 V430 M101 374 V430" stroke="${WD}" stroke-width="5"/><rect x="48" y="332" width="38" height="26" rx="2" fill="${DK}"/><rect x="52" y="336" width="30" height="18" fill="#b9cbd8"/><path d="M67 358 v8" stroke="${DK}" stroke-width="4"/><path d="M90 366 v-12 h14 v12 z" fill="${IV}" stroke="${DK}"/>
+ <rect x="124" y="212" width="36" height="24" rx="2" fill="${RD}"/><path d="M142 217 v12 M136 224 l6 7 6 -7" stroke="#fff" stroke-width="3" fill="none"/>
+ ${ext(140,276,RD,'ABC')}<path d="M162 276 V430 M156 276 h12" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <path d="M128 324 l-9 7 v22 h14 v-22 z" fill="#f4e3a3" stroke="${DK}"/><circle cx="126" cy="333" r="1.6" fill="${DK}"/>
+ <!-- electrical room -->
+ <rect x="192" y="226" width="48" height="120" rx="2" fill="${SD}" stroke="${DK}" stroke-width="2"/><rect x="199" y="236" width="34" height="90" fill="${SS}" stroke="${DK}"/><path d="M204 248 h10 M218 248 h10 M204 262 h10 M218 262 h10 M204 276 h10 M218 276 h10 M204 290 h10 M218 290 h10 M204 304 h10 M218 304 h10" stroke="${DK}" stroke-width="5"/><path d="M208 226 V132 M224 226 V132" stroke="${SD}" stroke-width="6"/>
+ ${ext(262,276,RD,'BC','co2')}
+ <!-- metal shop -->
+ <rect x="312" y="384" width="80" height="46" fill="#5c7f78" stroke="${DK}" stroke-width="2"/><rect x="318" y="344" width="28" height="40" fill="#5c7f78" stroke="${DK}" stroke-width="2"/><path d="M346 364 h14" stroke="${SS}" stroke-width="9"/><path d="M360 364 h18" stroke="${SD}" stroke-width="5"/><path d="M354 384 q6 -9 12 0 q6 -8 12 0 q5 -6 9 0 z" fill="${SS}" stroke="${DK}"/>
+ ${ext(408,276,YL,'D')}
+ <!-- paint room -->
+ <path d="M450 384 h72 v46 h-72 z" fill="${SD}" stroke="${DK}" stroke-width="2"/><rect x="453" y="390" width="66" height="9" fill="#3d6fa3"/><path d="M486 388 V334 M478 334 h16" stroke="${DK}" stroke-width="3"/><rect x="474" y="350" width="24" height="20" fill="${SS}" stroke="${DK}"/>
+ ${ext(546,276,RD,'BC')}
+ <!-- kitchen -->
+ <path d="M590 216 h72 l10 30 h-92 z" fill="${SS}" stroke="${DK}" stroke-width="2"/><path d="M612 216 V132 h28 V216" fill="${SS}" stroke="${DK}" stroke-width="2"/><rect x="590" y="366" width="58" height="64" fill="${SS}" stroke="${DK}" stroke-width="2"/><rect x="596" y="372" width="46" height="9" fill="#c98b2c"/><path d="M606 372 v-14 h-8 M632 372 v-14 h8" stroke="${DK}" stroke-width="3" fill="none"/><circle cx="619" cy="402" r="5" fill="${DK}"/>
+ ${ext(680,276,SS,'K')}
+ <!-- service shop -->
+ <rect x="716" y="352" width="156" height="8" fill="${WD}"/><path d="M724 360 V430 M864 360 V430" stroke="${WD}" stroke-width="6"/>
+ <rect x="806" y="268" width="62" height="84" fill="none" stroke="${DK}" stroke-width="2.5"/><path d="M826 290 q0 -10 11 -10 q11 0 11 10 v56 h-22 z" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><path d="M818 268 V352 M830 268 V352 M843 268 V352 M856 268 V352 M806 289 H868 M806 310 H868 M806 331 H868" stroke="${DK}" stroke-width="1"/><path d="M837 280 V254 h-50 V338" stroke="${SD}" stroke-width="3" fill="none"/><rect x="776" y="334" width="22" height="18" rx="2" fill="#3d6fa3" stroke="${DK}"/><circle cx="787" cy="250" r="9" fill="#fff" stroke="${DK}" stroke-width="2"/><path d="M787 250 l4 -5" stroke="${RD}" stroke-width="2"/>
+ <rect x="722" y="340" width="42" height="12" rx="2" fill="${SD}" stroke="${DK}"/><path d="M734 318 q0 -10 9 -10 q9 0 9 10 v22 h-18 z" fill="${RD}" stroke="${DK}"/><rect x="734" y="302" width="18" height="5" rx="2" fill="${YL}" stroke="${DK}"/><rect x="740" y="294" width="6" height="8" fill="${DK}"/>
+ <path d="M760 384 q0 -14 12 -14 q12 0 12 14 v46 h-24 z" fill="#47515a" stroke="${DK}" stroke-width="1.5"/><path d="M772 370 v-5 h18 v14" stroke="${DK}" stroke-width="3" fill="none"/><circle cx="790" cy="383" r="5" fill="#fff" stroke="${DK}" stroke-width="1.5"/><text x="772" y="412" text-anchor="middle" style="font:700 11px Barlow,sans-serif;fill:#fff">N₂</text>
+ <rect x="812" y="392" width="42" height="38" rx="2" fill="${IV}" stroke="${DK}"/><path d="M812 400 h42" stroke="${DK}" stroke-width="3"/><text x="833" y="419" text-anchor="middle" style="font:700 10px Barlow,sans-serif;fill:${DK}">AGENT</text>
+ ${call('place',30,62,140,276,'Mounting','Height, signs')}
+ ${call('fires',186,62,216,240,'Fire classes','A, B, C, D, K')}
+ ${call('select',322,62,408,276,'Metal fires','Class D')}
+ ${call('bspace',452,62,546,276,'Liquid fires','Class B spacing')}
+ ${call('agents',600,62,680,276,'Agents','Wet chemical, CO₂')}
+ ${call('hydro',888,62,852,276,'Hydro test','When, condemn','end')}
+ ${call('aspace',24,456,97,361,'Class A','Spacing')}
+ ${call('inspect',122,456,126,346,'Inspection','Monthly tag')}
+ ${call('maint',232,456,283,312,'Maintenance','Every year')}
+ ${call('listing',396,456,408,322,'Labels','Obsolete types')}
+ ${call('intern',606,456,743,305,'Collars','6-year exam')}
+ ${call('charge',704,456,772,424,'Recharging','Nitrogen')}
+ ${call('test',888,456,862,340,'Testing','Cage, pump','end')}
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor(h))+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>

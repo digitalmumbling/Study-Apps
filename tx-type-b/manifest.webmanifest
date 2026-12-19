@@ -1,0 +1,16 @@
+{
+ "name": "Texas Type B study",
+ "short_name": "TX Type B",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b3121b",
+ "icons": [
+  {
+   "src": "../icons/tx-type-b.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

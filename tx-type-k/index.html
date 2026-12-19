@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-type-k-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX Type K">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas Type K study</title>
+<meta name="claude:search" content="Study app for the Texas Type K kitchen cooking systems license test (TFM03). Lessons on NFPA 17A wet chemical systems, NFPA 96 hoods, ducts and cooking protection, and NFPA 10 Class K extinguishers, with rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated commercial kitchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas Type K study</h1>
+      <p>TFM03 kitchen cooking systems test: 50 questions, closed book, 70% to pass. Written to the editions Texas adopts in 28 TAC §34.507.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow the Texas-adopted editions: NFPA 10-2018, 17A-2021 and 96-2021. Check anything you doubt in the standard itself before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txTypeK.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'start', std:'Start', short:'Scope and classes', name:'Test scope, fire classes and picking the standard', ed:'TFM03 · 28 TAC Ch. 34', lesson:`
+<p>TFM03 is the technical test for the <b>Type K (kitchen cooking systems)</b> license. It covers wet chemical systems, the hoods and ducts they protect, and the Class K extinguishers that back them up.</p>
+<h3>What the test looks like</h3>
+<ul><li>50 questions, true/false or multiple choice, closed book, 70% to pass (35 correct).</li>
+<li>Questions can refer to a drawing, chart or figure.</li>
+<li>No manufacturer-specific questions, beyond equipment an NFPA standard describes in general.</li>
+<li>TDI lists five subjects: wet chemical systems, pre-engineered systems protecting cooking, <b>testing</b> requirements and how often, <b>maintenance</b> requirements and how often, and fire classification.</li>
+<li>You can schedule each test once a week, and no more than three times in 12 months.</li></ul>
+<h3>Where it fits</h3>
+<p>A Type K license takes three tests: <b>TFM01</b> (statutes and rules), <b>TFM02</b> (Type B portables) and <b>TFM03</b> (Type K). Each test has its own app. This one covers TFM03.</p>
+<h3>Which standard?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Standard</th><th>Covers</th><th>Texas edition</th></tr></thead><tbody>
+<tr><td>NFPA 17A</td><td>Wet chemical extinguishing systems: parts, installation, acceptance, maintenance</td><td>2021</td></tr>
+<tr><td>NFPA 96</td><td>Hoods, filters, ducts, fans and fire protection of commercial cooking</td><td>2021</td></tr>
+<tr><td>NFPA 10</td><td>Portable fire extinguishers, including Class K</td><td>2018</td></tr>
+</tbody></table></div>
+<h3>Fire classes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Fuel</th><th>In a kitchen</th></tr></thead><tbody>
+<tr><td>A</td><td>Ordinary combustibles: wood, paper, cloth, rubber, many plastics</td><td>Boxes, towels, solid fuel</td></tr>
+<tr><td>B</td><td>Flammable and combustible liquids, petroleum greases, solvents, alcohols, flammable gases</td><td>Gas leaks, cleaning solvents</td></tr>
+<tr><td>C</td><td>Energized electrical equipment</td><td>Panels, fan motors, warmers</td></tr>
+<tr><td>D</td><td>Combustible metals: magnesium, titanium, sodium, lithium</td><td>Rare</td></tr>
+<tr><td>K</td><td>Cooking appliances with vegetable or animal oils and fats</td><td>Fryers, griddles, woks</td></tr>
+</tbody></table></div>
+<h3>Why Class K is its own class</h3>
+<p>Vegetable oil burns hotter than animal fat, and insulated fryers hold the heat longer. If the oil stays above its <b>autoignition temperature</b>, it lights again as soon as the cover breaks. Wet chemical reacts with the hot oil to form a soapy foam (<b>saponification</b>) that seals the surface while the water in the agent cools it.</p>
+<h3>Pre-engineered</h3>
+<p>Kitchen systems are <b>pre-engineered</b>. Flow rates, nozzle pressures, agent quantity, pipe sizes, pipe lengths, fittings and nozzle counts are set in advance by fire testing. You install inside the limits in the manufacturer's manual instead of calculating flow.</p>
+<div class="tip">If a question gives you a rule that the manual also covers, the manual is usually part of the right answer. NFPA 17A leans on "the manufacturer's design, installation, and maintenance manual" in almost every chapter.</div>`,
+nums:[['Questions / passing score','50 / 70%'],['Tests needed for Type K','TFM01, TFM02, TFM03'],['NFPA 17A and 96 edition in Texas','2021'],['NFPA 10 edition in Texas','2018'],['Class K fuel','Vegetable or animal oils and fats'],['Wet chemical on hot oil forms','A soapy foam (saponification)'],['Scheduling limit per test','3 times in 12 months']]},
+
+{id:'parts', std:'17A', short:'17A parts', name:'Wet chemical components', ed:'NFPA 17A · 2021 · Ch. 4', lesson:`
+<p>Chapter 4 covers the hardware. Use only parts named in the manufacturer's manual, or alternatives <b>listed for use with that specific system</b>. <b>Used components may not go into a new system.</b> The 2021 edition took away the old option of asking the AHJ to approve them.</p>
+<h3>Nozzles</h3>
+<ul><li>Listed for the use, and <b>permanently marked</b> for identification.</li>
+<li>Brass, stainless steel or another corrosion-resistant material, or protected inside and out.</li>
+<li>Noncombustible, and able to take the fire without deforming.</li>
+<li>An <b>internal strainer</b>, or a separate listed strainer immediately upstream.</li>
+<li><b>Blowoff caps</b> or similar covers keep grease and moisture out. They must blow off, blow open or blow out on discharge.</li></ul>
+<h3>Operating devices and manual pulls</h3>
+<ul><li>Operating devices work from at least <b>32°F to 120°F</b>.</li>
+<li>A manual actuator takes no more than <b>40 lbf</b> of force and no more than <b>14 in.</b> of movement.</li>
+<li>Instructions are required. Lettering is at least <b>1/4 in.</b> high, and pictographs are allowed.</li>
+<li>Pulls that people can readily reach must identify the hazard they protect.</li>
+<li>A placard near each <b>Class K extinguisher</b> says to operate the fixed system first.</li></ul>
+<h3>What shuts off, and what keeps running</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>On system actuation</th></tr></thead><tbody>
+<tr><td>Fuel and electric power that make heat for protected equipment</td><td><b>Shuts off</b> automatically</td></tr>
+<tr><td>Unprotected gas appliances under the same ventilation equipment</td><td><b>Shut off</b> too</td></tr>
+<tr><td>Makeup air supplied inside the hood</td><td><b>Shuts off</b></td></tr>
+<tr><td>Steam from an external source</td><td>May stay on</td></tr>
+<tr><td>Solid fuel cooking</td><td>May stay on</td></tr>
+<tr><td>Hood exhaust fan</td><td><b>Keeps running</b>, unless a listed part or the system design calls for shutdown</td></tr>
+</tbody></table></div>
+<p>Shutoff devices need a <b>manual reset</b> before fuel or power comes back. An electric gas valve needs a manually reset relay, so the gas cannot return by itself after a power failure. If expellant gas operates a shutoff device, take the gas connection <b>before</b> it enters the wet chemical tank.</p>
+<h3>Pipe and agent</h3>
+<ul><li>Pipe and fittings: noncombustible, compatible with the agent, and rated for the highest expected pressure.</li>
+<li><b>No galvanized</b> pipe or fittings unless specifically listed with the system.</li>
+<li>Look inside the piping for debris during assembly. Good practice is to ream and swab the pipe, then blow it out with nitrogen or dry air before the nozzles go on.</li>
+<li>Never mix wet chemicals of different formulas or manufacturers.</li>
+<li>Wet chemical is an alkaline potassium-based solution. It can corrode equipment, so clean up promptly.</li>
+<li>An audible or visual <b>indicator</b> shows whether the system is ready or needs recharging.</li></ul>`,
+nums:[['Manual pull: most force','40 lbf'],['Manual pull: most movement','14 in.'],['Instruction lettering height','1/4 in. minimum'],['Operating device temperature range','32°F to 120°F'],['Galvanized pipe','Not allowed unless listed with the system'],['Steam from outside the kitchen on actuation','May stay on'],['Exhaust fan on actuation','Keeps running'],['Makeup air inside the hood on actuation','Shuts off']]},
+
+{id:'sys', std:'17A', short:'17A system rules', name:'System requirements, detection and manual pulls', ed:'NFPA 17A · 2021 · Ch. 5', lesson:`
+<p>Systems that protect cooking must be <b>listed</b> and meet <b>UL 300</b> and <b>UL 1254</b>. UL 300 is the fire test for commercial cooking. UL 1254 covers the construction and performance of pre-engineered dry and wet chemical units.</p>
+<h3>What gets protected together</h3>
+<ul><li>Each protected appliance, its hood and the branch duct connected to that hood are protected by systems that <b>operate at the same time</b>.</li>
+<li>Two hazards close enough to burn together: use individual systems that operate simultaneously, or one system that covers both.</li>
+<li>Any hazard that lets fire spread from one area to another counts as a <b>single hazard</b>.</li></ul>
+<h3>Actuation</h3>
+<ul><li>Every system needs <b>both automatic and manual</b> actuation.</li>
+<li>Outside the control head, the two must be <b>separate and independent</b>, so one failing does not stop the other. They may share a line only if the manual pull sits <b>between the control head and the first fusible link</b>.</li>
+<li>One pull does everything. No second step is allowed.</li>
+<li>Manual actuation is <b>mechanical</b>. Electric manual actuation is allowed only with supervision and a reserve power supply.</li>
+<li>A system that protects <b>only a common exhaust duct</b> does not need a manual actuator.</li></ul>
+<h3>Where the pull goes</h3>
+<ul><li>At least one readily accessible pull in the <b>path of egress</b>, or where the AHJ accepts.</li>
+<li>Mounted <b>42 in. to 48 in.</b> above the floor.</li>
+<li>Recommended (annex) distance from the hood: <b>10 ft to 20 ft</b>.</li>
+<li>Where someone could hit it by accident, it gets a <b>guard</b> if the AHJ requires one.</li></ul>
+<h3>Detectors</h3>
+<ul><li>At least one fusible link or heat detector in <b>each exhaust duct opening</b>.</li>
+<li>One above <b>each protected appliance</b>, or as the manual allows. One listed device may cover more than one appliance if the listing says so.</li>
+<li>A link at or within <b>12 in.</b> into the duct opening and above the appliance can count for both.</li>
+<li>Most distance between detection devices: <b>36 in.</b>, unless the manual permits more.</li>
+<li>Detector brackets should not shield the link from the heat.</li></ul>
+<h3>Signals and supervision</h3>
+<ul><li>An audible alarm or visual indicator shows that the system has operated.</li>
+<li>If the building has a fire alarm system, system actuation must <b>activate it</b>, under NFPA 72.</li>
+<li>If the system needs electric power to operate, it needs a supervisory alarm and reserve power. Two exceptions: there is mechanical detection as a backup, or a power failure shuts off all fuel and heat under that hood.</li></ul>
+<h3>Tanks, ducts and movable appliances</h3>
+<ul><li>Keep containers inside the manual's temperature range, away from damage and the protected fire, and reachable for service.</li>
+<li><b>Building owner</b> protects a common duct used by more than one tenant. A <b>tenant</b> protects its own duct up to the connection to the owner's common duct.</li>
+<li>A pipe going through a hood or duct needs a liquidtight continuous external weld or a listed sealing device.</li>
+<li>Appliances on casters need a way to land back in the right spot under the nozzles. The annex suggests wheel chocks fastened to the floor.</li></ul>`,
+nums:[['Manual pull height','42 to 48 in. above the floor'],['Recommended pull distance from the hood','10 to 20 ft'],['Most distance between detectors','36 in.'],['Link position that covers duct and appliance','Within 12 in. of the duct opening'],['Fire test standard for cooking systems','UL 300'],['Unit standard added in 2021','UL 1254'],['Common duct with several tenants: protected by','Building owner'],['Actuation methods required','Automatic and manual']]},
+
+{id:'accept', std:'17A', short:'17A acceptance', name:'Plans and acceptance tests', ed:'NFPA 17A · 2021 · Ch. 7', lesson:`
+<p>Before a system goes into service, someone has to prove that it matches the manual and that agent can reach every nozzle. In the 2021 edition these rules are in <b>Chapter 7</b>. They were Chapter 6 in older books.</p>
+<h3>Plans</h3>
+<ul><li>Where plans are required, trained persons prepare them, to scale or fully dimensioned.</li>
+<li>They show pipe sizes, lengths and layout, nozzle descriptions and locations, detectors, operating devices, auxiliary equipment and electrical circuits.</li>
+<li>The AHJ approves them <b>before work starts</b>.</li>
+<li>If the field forces a substantial change, the <b>as-installed plans</b> go back to the AHJ.</li>
+<li>The installer certifies to the AHJ that the job follows the listing and the manufacturer's instructions.</li></ul>
+<h3>Checks in order</h3>
+<ul><li>Appliances, hoods and ducts have the right nozzles in the right places.</li>
+<li>Pipe sizes match the manual, and supports are secure.</li>
+<li>The appliances are the same ones, in the same spots, as the approved design.</li></ul>
+<h3>Piping integrity test</h3>
+<ul><li>First, physically check the pipe for tightness.</li>
+<li>Then test with <b>nitrogen or dry air</b>, at no more than the system's <b>normal operating pressure</b>.</li>
+<li>Confirm that gas comes out of <b>each nozzle</b>, by a method the AHJ accepts.</li>
+<li><b>Do not hydrostatically test the piping.</b> Water left in the pipe can dilute agent or block a nozzle.</li></ul>
+<h3>Operational tests</h3>
+<p>Test the automatic detection, the manual release, the gas shutoff, the shutoff of makeup air supplied inside the hood, and the electrical power shutdown. If the system ties into a building alarm, confirm the alarm devices work. A releasing control panel needs a <b>dedicated circuit</b>, proper labels, and access limited to authorized people.</p>
+<h3>Putting it in service</h3>
+<ul><li>Reconnect every agent container and confirm the system is fully operational.</li>
+<li>Tell the alarm-receiving office and the owner's staff that testing is done.</li>
+<li>The <b>installing contractor</b> completes and signs the acceptance test report.</li>
+<li>The owner gets a copy of the manufacturer's manual or the owner's manual.</li></ul>
+<div class="tip">Three different tests get mixed up. <b>Nitrogen or dry air</b> proves the piping is open. A <b>functional test</b> proves the links, pulls and shutoffs work. A <b>hydrostatic test</b> is for the agent container every 12 years, never for the pipe.</div>`,
+nums:[['Piping test gas','Nitrogen or dry air'],['Most pressure for the piping test','Normal operating pressure'],['Hydrostatic test on system piping','Not allowed'],['Where gas must come out','Every nozzle'],['Acceptance report signed by','Installing contractor'],['Releasing panel power','Dedicated circuit'],['When the AHJ approves plans','Before work starts']]},
+
+{id:'maint', std:'17A', short:'17A maintenance', name:'Owner inspections and semiannual maintenance', ed:'NFPA 17A · 2021 · 8.1 to 8.3', lesson:`
+<p>The <b>owner</b> is responsible for inspection, testing, maintenance and recharging, unless that is transferred <b>in writing</b> to a manager, tenant or other party.</p>
+<h3>Monthly: the owner's quick check</h3>
+<ul><li>System in its proper place, and pulls not blocked.</li>
+<li>Tamper indicators and seals intact.</li>
+<li>Maintenance tag or certificate in place.</li>
+<li>No obvious damage. Pressure gauge, if there is one, in the operable range.</li>
+<li>Nozzle caps intact and undamaged.</li>
+<li>The hazard has not changed: no appliance replaced, modified or moved.</li></ul>
+<p>Record the date and initials each month. Keep those records until the next semiannual maintenance.</p>
+<h3>Every 6 months: your visit</h3>
+<p>Maintenance is due <b>at least semiannually and after any system activation</b>. The technician must be trained, must have passed a written or online test acceptable to the AHJ, and must have the manufacturer's manual and service bulletins.</p>
+<ul><li>Check that the hazard has not changed.</li>
+<li>Examine detectors, expellant gas, agent containers, releasing devices, piping, hoses, nozzles, signals and auxiliary equipment.</li>
+<li>Check the <b>liquid level</b> in nonpressurized containers.</li>
+<li>Run <b>nitrogen or dry air</b> through the piping and confirm it comes out of each nozzle. The 2021 edition added this test. Before that, the standard only asked you to verify that the piping was not obstructed.</li>
+<li>Test the detection system, signals, manual stations, releasing devices and shutoffs. This test normally does <b>not</b> include discharging the agent.</li></ul>
+<h3>Links and heat detectors</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>What to do</th><th>How often</th></tr></thead><tbody>
+<tr><td>Fusible metal alloy links and glass bulbs</td><td><b>Replace</b>, and destroy the old ones</td><td>At least semiannually</td></tr>
+<tr><td>Other fixed-temperature elements</td><td>Inspect, then clean or replace</td><td>Every 12 months</td></tr>
+</tbody></table></div>
+<ul><li>New links must be listed and the <b>same temperature rating</b>, unless temperature readings show a change is needed.</li>
+<li>Mark the link's <b>year of manufacture</b> and <b>date of installation</b> on the tag, and sign or initial it.</li>
+<li>The manufacture date does not limit when a link can go in. The 6 months starts when you install it.</li></ul>
+<h3>When something is wrong</h3>
+<ul><li>Corrosion, pitting, structural or fire damage, or repairs by solder, weld or braze on a container: <b>hydrostatically test or replace</b> it.</li>
+<li>Until an impairment is fixed, <b>tag the system as impaired</b> and notify the owner <b>and the AHJ by the end of the following business day</b>. Tell them again when it is back in service.</li>
+<li>File the maintenance report with the owner, who keeps it for <b>1 year after the next maintenance</b> of that type.</li>
+<li>Only the current tag stays on the system. It shows the month, the year and who did the work.</li></ul>
+<h3>Link temperature ratings</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Most ambient</th><th>Link rating</th></tr></thead><tbody>
+<tr><td>Ordinary</td><td>100°F</td><td>135 to 170°F</td></tr>
+<tr><td>Intermediate</td><td>150°F</td><td>175 to 225°F</td></tr>
+<tr><td>High</td><td>225°F</td><td>250 to 300°F</td></tr>
+<tr><td>Extra high</td><td>300°F</td><td>325 to 375°F</td></tr>
+<tr><td>Very extra high</td><td>375°F</td><td>400 to 475°F</td></tr>
+<tr><td>Ultra high</td><td>475°F</td><td>500 to 575°F</td></tr>
+</tbody></table></div>`,
+nums:[['Owner inspection','Monthly'],['System maintenance','Every 6 months and after any activation'],['Fusible links and glass bulbs','Replace at least every 6 months'],['Other heat detectors','Inspect and clean or replace every 12 months'],['Notify owner and AHJ of an impairment','By the end of the next business day'],['Keep maintenance reports','1 year after the next maintenance'],['Intermediate link rating','175 to 225°F'],['High link rating','250 to 300°F'],['Piping check at maintenance','Nitrogen or dry air out of each nozzle']]},
+
+{id:'hydro', std:'17A', short:'17A recharge, hydro', name:'Recharge, hydrostatic tests and service collars', ed:'NFPA 17A · 2021 · 8.4 to 8.6', lesson:`
+<h3>After a discharge</h3>
+<ul><li>Recharge the system and put it back in normal operating condition, following the manual.</li>
+<li><b>Flush the piping</b>, then blow it out with dry air or nitrogen. Agent left to dry can block pipes and nozzles.</li>
+<li>Use only the agent the system's manufacturer supplies. Never mix brands or formulas.</li>
+<li>Maintenance is also due after any activation, so treat it as a full service visit.</li></ul>
+<h3>Storing agent</h3>
+<ul><li>Keep it in the <b>original closed shipping container</b>, unopened until you recharge.</li>
+<li>Keep it inside the manufacturer's storage temperature range.</li></ul>
+<h3>Hydrostatic tests: every 12 years</h3>
+<ul><li>Wet chemical <b>containers</b>, auxiliary pressure containers and <b>hose assemblies</b> are tested at intervals of no more than <b>12 years</b>.</li>
+<li>Exempt: auxiliary pressure containers no more than <b>2 in. in outside diameter and less than 2 ft long</b>, and those marked <b>DOT 3E</b>.</li>
+<li>Test pressure: the marked factory test pressure, or the pressure in the manual.</li>
+<li>Hold it at least <b>30 seconds</b>, and as long as it takes for the cylinder to expand fully and for you to look it over.</li>
+<li>No leaks, no rupture and no movement of hose couplings.</li>
+<li><b>Discard</b> the agent you took out. It does not go back in.</li>
+<li>While the container is out, the hazard needs a connected reserve or other protection the AHJ accepts.</li>
+<li>Containers marked DOT or TC also follow DOT or TC retest rules.</li></ul>
+<h3>Service collar</h3>
+<ul><li>Required around the neck of a container after an <b>internal examination or a recharge</b>.</li>
+<li>One uninterrupted circle, sized so it cannot pass over the neck unless the valve comes off. That proves the valve was removed.</li>
+<li>Shows the <b>month and year</b> by perforation and the <b>name of the agency</b>.</li>
+<li>Must not interfere with the discharge valve.</li>
+<li><b>Cartridge- or cylinder-operated</b> containers do not need one.</li></ul>
+<h3>Safety</h3>
+<p>Wet chemical can irritate. Flush skin with water. Flush eyes with tap water for <b>15 minutes</b> or longer.</p>
+<div class="tip">Two numbers look alike. The fixed-system <b>agent container</b> is tested every <b>12 years</b> (NFPA 17A). A portable <b>wet chemical extinguisher</b> is tested every <b>5 years</b> (NFPA 10).</div>`,
+nums:[['Wet chemical container hydrostatic test','Every 12 years'],['System hose assembly hydrostatic test','Every 12 years'],['Shortest hold time at test pressure','30 seconds'],['Exempt auxiliary container size','2 in. diameter or less, under 2 ft long'],['Exempt auxiliary container marking','DOT 3E'],['Agent removed for a hydrostatic test','Discard it'],['Collar not needed on','Cartridge- or cylinder-operated containers'],['After a discharge, the piping is','Flushed, then blown out with dry air or nitrogen'],['Eye contact','Flush 15 minutes or longer']]},
+
+{id:'hood', std:'96', short:'96 hoods, filters', name:'Clearances, hoods and grease filters', ed:'NFPA 96 · 2021 · Ch. 4 to 6', lesson:`
+<p>NFPA 96 covers the whole exhaust path, from the cooktop to the roof. Equipment that makes <b>smoke or grease-laden vapor</b> needs an exhaust system. The exception is equipment listed to UL 197 for reduced emissions.</p>
+<h3>Who is responsible</h3>
+<p>The <b>owner of the system</b> is responsible for inspection, testing, maintenance and cleanliness, unless that is transferred in writing. All interior surfaces must be reachable for cleaning and inspection.</p>
+<h3>Clearance: 18, 3, 0</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>From the hood, duct, fan or filter to</th><th>Clearance</th></tr></thead><tbody>
+<tr><td>Combustible material</td><td><b>18 in.</b></td></tr>
+<tr><td>Limited-combustible material</td><td><b>3 in.</b></td></tr>
+<tr><td>Noncombustible material</td><td><b>0 in.</b></td></tr>
+</tbody></table></div>
+<p>Two ways to reduce the 18 in.: 28-gauge sheet metal spaced out 1 in. brings it to <b>9 in.</b> A 22-gauge sheet over 1 in. mineral wool or ceramic blanket, spaced out 1 in., brings it to <b>3 in.</b> A listed product follows its listing. The protection goes on the <b>building construction</b>, not on the duct.</p>
+<h3>Hoods</h3>
+<ul><li>Steel at least <b>18 gauge</b> (0.048 in.) or stainless at least <b>20 gauge</b> (0.036 in.).</li>
+<li>Seams, joints and penetrations that direct grease vapor get a <b>liquidtight continuous external weld</b>. An internal weld is allowed if it is smooth and cleanable.</li>
+<li>Penetrations, such as your agent pipe and conduit, use listed sealing devices.</li>
+<li>A fire damper in a supply air plenum has an actuation rating of no more than <b>286°F</b>.</li></ul>
+<h3>Grease filters</h3>
+<ul><li>Listed (UL 1046), noncombustible, rigid and easy to remove.</li>
+<li><b>No mesh filters</b>, unless evaluated as part of a listed hood or listed together with a primary filter.</li>
+<li>Installed at least <b>45 degrees</b> from horizontal so grease drains.</li>
+<li>A drip tray under the lower edge drains to a metal container of no more than <b>1 gal</b>.</li>
+<li>All exhaust air passes through the filters.</li></ul>
+<h3>Distance from the cooking surface to the filter</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Cooking equipment</th><th>Least distance</th></tr></thead><tbody>
+<tr><td>Typical equipment</td><td><b>18 in.</b></td></tr>
+<tr><td>Solid fuel and charbroilers, including gas and electric charbroilers</td><td><b>4 ft</b></td></tr>
+<tr><td>No exposed flame, and flue gases bypass the filter</td><td><b>6 in.</b></td></tr>
+</tbody></table></div>
+<p>If a flue outlet is closer than 18 in. to the filter, a steel <b>baffle plate</b> makes the gases travel at least 18 in. Keep the baffle at least 6 in. from the filter.</p>`,
+nums:[['Clearance to combustible','18 in.'],['Clearance to limited-combustible','3 in.'],['Clearance to noncombustible','0 in.'],['Hood steel','18 gauge (0.048 in.)'],['Hood stainless steel','20 gauge (0.036 in.)'],['Filter angle','At least 45 degrees from horizontal'],['Filter to cooking surface','18 in.'],['Filter to a charbroiler','4 ft'],['Grease container size','1 gal or less'],['Supply plenum fire damper rating','286°F or less']]},
+
+{id:'duct', std:'96', short:'96 ducts, fans', name:'Exhaust ducts, fans and makeup air', ed:'NFPA 96 · 2021 · Ch. 7 to 9', lesson:`
+<h3>Ducts</h3>
+<ul><li>Go directly to the <b>outside</b>. They may not pass through fire walls or connect to any other building exhaust.</li>
+<li>Carbon steel at least <b>16 gauge</b> (0.060 in.) or stainless at least <b>18 gauge</b> (0.048 in.). That is one step heavier than the hood.</li>
+<li>Seams and joints: <b>liquidtight continuous external weld</b>. A leakage test comes before the duct is used or concealed.</li>
+<li>Slope: <b>1/4 in. per foot</b> (about 2%) on horizontal runs up to 75 ft, and <b>1 in. per foot</b> (about 8%) on longer runs. No dips or traps.</li></ul>
+<h3>Access openings</h3>
+<ul><li>At the sides or top of the duct, and at <b>changes of direction</b>.</li>
+<li>Horizontal duct: at least one <b>20 in. x 20 in.</b> opening for a person. If that will not fit, openings every <b>12 ft</b>.</li>
+<li>Vertical duct where a person cannot enter: access on <b>each floor</b>.</li>
+<li>Within <b>3 ft</b> of each side of an in-line fan.</li>
+<li>Panels: same material and thickness as the duct, greasetight, with a gasket rated <b>1500°F</b>. Fasteners may not go through the duct wall.</li>
+<li>Sign on each panel: <b>ACCESS PANEL - DO NOT OBSTRUCT</b>.</li>
+<li>Common ducts need openings so you can install and service the extinguishing system.</li></ul>
+<h3>Fans</h3>
+<ul><li>Listed to <b>UL 762</b>.</li>
+<li>Upblast fans are <b>hinged</b>, with flexible weatherproof cable and a hold-open retainer, so the duct can be cleaned.</li>
+<li>A drain leads to a visible grease receptacle of no more than <b>1 gal</b>.</li>
+<li>The fan comes on when <b>any appliance</b> under the hood is turned on.</li></ul>
+<h3>When the extinguishing system operates</h3>
+<ul><li>The exhaust fan <b>keeps running</b>, unless a listed component or the system's design calls for shutdown.</li>
+<li>If the fan and the cooking equipment were off, the 2021 edition says the fan <b>shall start</b>, with the same exceptions. Older editions said it did not have to. The annex says an existing approved system should not have to be changed for this.</li>
+<li>Makeup air supplied inside the hood <b>shuts off</b>.</li></ul>
+<p>Replacement air must keep negative pressure in the kitchen from going past <b>0.02 in. of water</b>.</p>
+<h3>Inside the duct</h3>
+<ul><li><b>No dampers</b>, unless specifically listed for the use or required as part of a listed device.</li>
+<li><b>No wiring</b> in ducts.</li>
+<li>Pollution control units and similar devices in the exhaust path need their own <b>automatic extinguishing system</b>. It also protects the duct downstream of the unit.</li></ul>`,
+nums:[['Duct carbon steel','16 gauge (0.060 in.)'],['Duct stainless steel','18 gauge (0.048 in.)'],['Duct slope up to 75 ft','1/4 in. per foot'],['Duct slope over 75 ft','1 in. per foot'],['Personnel opening in a horizontal duct','20 in. x 20 in.'],['Opening spacing if that will not fit','12 ft'],['Access panel gasket rating','1500°F'],['Exhaust fan listing','UL 762'],['Most negative pressure in the kitchen','0.02 in. of water'],['Access near an in-line fan','Within 3 ft of each side']]},
+
+{id:'fire', std:'96', short:'96 fire systems', name:'Fire-extinguishing equipment', ed:'NFPA 96 · 2021 · Ch. 10', lesson:`
+<p>Filters, hood plenums and exhaust ducts need fire-extinguishing equipment. So does cooking equipment that makes grease-laden vapor and could light the grease above it. The automatic system is the <b>primary</b> protection. Portable extinguishers are the <b>backup</b>.</p>
+<h3>UL 300</h3>
+<p>Systems must comply with <b>UL 300</b> or an equivalent standard. An old dry or wet chemical system that does not comply must be brought up to it when:</p>
+<ul><li>the cooking medium changes from <b>animal fat to vegetable oil</b>,</li>
+<li>the cooking equipment is <b>repositioned</b>,</li>
+<li>cooking equipment is <b>replaced</b>, or</li>
+<li>the manufacturer <b>no longer supports</b> the equipment.</li></ul>
+<p>The standard also says <b>all</b> existing systems shall meet it.</p>
+<h3>Which standard the system follows</h3>
+<p>The listing, the manufacturer's instructions, and NFPA 12 (CO₂), 13 (sprinklers), 17 (dry chemical), <b>17A (wet chemical)</b> or 750 (water mist), whichever applies.</p>
+<h3>Changing an existing hood</h3>
+<ul><li>Remove <b>abandoned pipe and conduit</b> from the hood, plenum and duct. Seal the holes with listed liquidtight devices.</li>
+<li>Do not add shelves or baffles that block the <b>spray pattern</b>.</li>
+<li>Any change to the hazard means a trained, qualified and certified person <b>re-evaluates the system design</b>.</li></ul>
+<h3>Simultaneous operation</h3>
+<ul><li>Hoods end to end, back to back or sharing ductwork, up to <b>75 ft</b> from the farthest hood, are a <b>single hazard area</b>. All hoods and ducts in it discharge together.</li>
+<li>Shared ductwork past 75 ft gets its own system, or one that operates with the hood systems.</li>
+<li>Hoods with separate ducts and a wall between them can be independent.</li>
+<li>Not required where one of the systems is an automatic sprinkler system.</li></ul>
+<h3>Shutoff, pulls and alarms</h3>
+<ul><li>Fuel and heat-producing power shut off automatically, with a <b>manual reset</b>. Steam from an external source and solid fuel are exempt.</li>
+<li>Both automatic and manual actuation are required. An <b>automatic sprinkler system</b> does not need a manual method.</li>
+<li>At least one pull in a means of egress, or where the AHJ accepts, marked with the hazard and instructions.</li>
+<li>Actuation sets off an audible alarm or visual indicator, and the building fire alarm if there is one.</li></ul>
+<h3>Water-wash hoods</h3>
+<p>If a wet chemical system protects a hood that also has water wash, the water is blocked or <b>delayed at least 60 seconds</b> when the system operates, so it does not wash the agent away.</p>
+<h3>Portables in the kitchen</h3>
+<ul><li><b>Class K</b> for appliances with combustible cooking media.</li>
+<li>Other extinguishers for other kitchen hazards, under NFPA 10.</li>
+<li><b>No carbon dioxide extinguishers</b> in kitchen cooking areas.</li></ul>`,
+nums:[['Single hazard area: farthest hood','75 ft'],['Water-wash delay','60 seconds minimum'],['System test standard','UL 300'],['Primary protection','Automatic extinguishing system'],['Secondary backup','Portable extinguishers'],['CO₂ extinguishers in the kitchen','Not permitted'],['Gas valve after a discharge','Manual reset'],['Wet chemical standard named in NFPA 96','NFPA 17A'],['Manual pull on a sprinkler system','Not required']]},
+
+{id:'clean', std:'96', short:'96 cleaning, cooking', name:'Inspection, cleaning and cooking equipment', ed:'NFPA 96 · 2021 · Ch. 12 and 13', lesson:`
+<p>In the 2021 edition, inspection and cleaning moved to <b>Chapter 12</b>, and cooking equipment safety moved to <b>Chapter 13</b>.</p>
+<h3>Operating rules</h3>
+<ul><li>The exhaust system runs whenever cooking equipment is on.</li>
+<li>Never run it with the filters removed.</li>
+<li><b>No cooking while the extinguishing or exhaust system is impaired.</b> Tag the system as noncompliant and notify the owner in writing, and the AHJ where required.</li>
+<li>Post instructions for manually operating the system where the kitchen staff can see them.</li></ul>
+<h3>Extinguishing system maintenance</h3>
+<ul><li>At least every <b>6 months</b>, by a trained, qualified and certified person.</li>
+<li>Test all actuation and control components, including remote pulls.</li>
+<li>Replace metal alloy links, and sprinklers of the metal alloy type, at least <b>semiannually</b>.</li>
+<li>Bulb-type sprinklers used as detectors are examined, and cleaned or replaced, <b>annually</b>.</li>
+<li>Links on <b>fire dampers</b>: also replaced at least semiannually.</li></ul>
+<h3>How often to inspect for grease</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Cooking</th><th>Inspect</th></tr></thead><tbody>
+<tr><td>Solid fuel</td><td><b>Monthly</b></td></tr>
+<tr><td>High volume: 24-hour cooking, charbroiling, wok cooking</td><td><b>Quarterly</b></td></tr>
+<tr><td>Moderate volume</td><td><b>Semiannually</b></td></tr>
+<tr><td>Low volume: churches, day camps, seasonal businesses, senior centers</td><td><b>Annually</b></td></tr>
+</tbody></table></div>
+<p>The schedule is for <b>inspection</b>. Cleaning is required when the inspection finds grease deposits.</p>
+<h3>Cleaning</h3>
+<ul><li>Lock out electrical switches that could start by accident.</li>
+<li>Do not disable the fire system, unless trained and qualified persons service it.</li>
+<li><b>No flammable solvents.</b> No cleaning chemicals on fusible links or other detectors.</li>
+<li>Do not coat the cleaned system with powder or anything else.</li>
+<li>Put the access panels back. Leave a label with the company name and date near any panel that was opened.</li>
+<li>A certificate with the company, the person and the date stays on the premises. The owner gets a written report of areas not cleaned.</li></ul>
+<h3>Cooking equipment</h3>
+<ul><li>Inspected and serviced at least <b>annually</b>.</li>
+<li>Appliances that need protection are not moved, changed or rearranged until the system is <b>re-evaluated</b>.</li>
+<li>Moving one for cleaning is fine, if it goes back to its approved spot and any appliance nozzles are reconnected.</li>
+<li>Fryers: <b>16 in.</b> from surface flames of the next appliance, or a steel or tempered glass baffle at least <b>8 in.</b> high.</li>
+<li>Fryers also need a separate high-limit control that shuts off the heat at <b>475°F</b>, measured 1 in. below the surface.</li></ul>`,
+nums:[['Extinguishing system maintenance','Every 6 months'],['Grease inspection: solid fuel','Monthly'],['Grease inspection: high volume','Quarterly'],['Grease inspection: moderate volume','Semiannually'],['Grease inspection: low volume','Annually'],['Fryer to open flame','16 in.'],['Baffle height instead of that gap','8 in.'],['Fryer high-limit','475°F'],['Cooking equipment service','Annually'],['Fire damper links','Replace semiannually']]},
+
+{id:'special', std:'96', short:'96 solid fuel, mobile', name:'Solid fuel, recirculating and mobile cooking', ed:'NFPA 96 · 2021 · Ch. 11, 14 to 17 · NFPA 17A Ch. 6', lesson:`
+<h3>Solid fuel cooking (Ch. 15)</h3>
+<ul><li>Its exhaust is <b>separate</b> from all other exhaust systems. Gas equipment that burns a little wood for flavor can be exempt if it meets a list of conditions.</li>
+<li><b>Spark arresters</b> keep embers out of the plenum and duct.</li>
+<li>Filters sit at least <b>4 ft</b> above the cooking surface.</li>
+<li>Extinguishing equipment for the appliance uses <b>water-based agents</b>.</li>
+<li>Firebox of <b>5 ft³ or less</b>: a 2-A water-type extinguisher or a <b>1.6 gal Class K</b> wet chemical extinguisher.</li>
+<li>Firebox <b>over 5 ft³</b>: a fixed water pipe with a hose that reaches the firebox, at least <b>40 psi and 5 gpm</b>. The nozzle must not be able to make a straight stream.</li>
+<li>Fuel stored in the same room: no more than a <b>1-day supply</b>. Ash comes out at least <b>once a day</b>.</li>
+<li>Scrape the combustion chamber clean, and inspect the flue, <b>once a week</b>.</li></ul>
+<h3>Recirculating systems (Ch. 14)</h3>
+<ul><li>Only <b>gas or electric</b> appliances, never solid fuel.</li>
+<li>Listed to <b>UL 710B</b>, with fire protection built into the listing.</li></ul>
+<h3>Downdraft systems (Ch. 16)</h3>
+<p>The cooking surface, the duct and the plenum all need protection. Detection goes in the plenum area for each protected appliance, or where the extinguishing system's manual says.</p>
+<h3>Mobile and temporary cooking (Ch. 11 and 17)</h3>
+<p>Both chapters were new in 2021. Food trucks, trailers and tents are covered.</p>
+<ul><li>Systems meet <b>UL 300</b> and are installed to their listing and <b>NFPA 17A</b>.</li>
+<li>At least one listed audible and visual appliance goes on the <b>outside of the vehicle</b>.</li>
+<li>Keep <b>10 ft</b> clear from building exits, combustibles, vehicles and other cooking operations.</li>
+<li>Generators that are not mounted on the vehicle sit at least <b>12 ft</b> away. Where there is an engine power source, add a <b>20-B:C</b> extinguisher.</li>
+<li>Class K extinguishers where there is cooking oil. <b>No CO₂ extinguishers.</b></li>
+<li>LP-gas follows NFPA 58. The propane leak detection system is tested <b>monthly</b>.</li>
+<li>Nonelectric heat with open flames: at least one listed carbon monoxide detector.</li>
+<li>One trained worker present during cooking, with refresher training <b>every year</b>.</li></ul>
+<h3>Mobile equipment is something else (NFPA 17A Ch. 6)</h3>
+<p>NFPA 17A added a chapter in 2021 for <b>mobile equipment</b>, such as vehicles, loaders and mining equipment. It does not apply to food trucks. There the AHJ may accept <b>manual-only</b> actuation, and a <b>time delay</b> is allowed so the operator can stop safely, with audible and visual warnings. After a discharge, the equipment stays out of service until the system is recharged.</p>`,
+nums:[['Firebox size that needs a hose','Over 5 ft³'],['Solid fuel hose: least pressure and flow','40 psi and 5 gpm'],['Solid fuel in the cooking room','1-day supply'],['Ash removal','At least once a day'],['Mobile cooking clear space','10 ft'],['Generator not on the vehicle','12 ft away'],['Extinguisher for engine power sources','20-B:C'],['Recirculating system listing','UL 710B'],['Mobile worker refresher training','Every year'],['Propane leak detection test','Monthly']]},
+
+{id:'ext', std:'10', short:'10 Class K', name:'Class K extinguishers: selection and placement', ed:'NFPA 10 · 2018 · Ch. 4 to 6', lesson:`
+<h3>Class K rules</h3>
+<ul><li>Required where there is a potential for fires in <b>combustible cooking media</b>: vegetable or animal oils and fats.</li>
+<li>Most travel distance from the hazard to the extinguisher: <b>30 ft</b>.</li>
+<li>Must be <b>listed and labeled</b> for Class K. An extinguisher installed for cooking oil without a Class K rating is <b>removed from service</b>.</li>
+<li>Made after <b>January 1, 2002</b>: no extended wand-type discharge device. Injecting agent below the surface of hot oil can cause a violent, explosion-like reaction.</li>
+<li>Where a fixed system protects the hazard, a <b>placard</b> near the extinguisher says to operate the system <b>first</b>.</li></ul>
+<h3>Why the system goes first</h3>
+<p>The fixed system shuts off the gas or power, and the extinguisher does not. If you knock the fire down but leave the fryer heating, the oil stays above autoignition and lights again.</p>
+<h3>Reading the rating</h3>
+<p>Class A and B ratings have a <b>number</b> in front that shows relative strength, such as 2-A or 20-B. Classes <b>C, D and K have no number</b>.</p>
+<h3>Travel distance</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Most travel distance</th></tr></thead><tbody>
+<tr><td>A</td><td>75 ft</td></tr>
+<tr><td>B</td><td>30 ft or 50 ft, depending on the rating</td></tr>
+<tr><td>D</td><td>75 ft</td></tr>
+<tr><td>K</td><td><b>30 ft</b></td></tr>
+</tbody></table></div>
+<p>Class C follows the Class A or B hazard that is also there.</p>
+<h3>Mounting height</h3>
+<ul><li>40 lb or less: top no more than <b>5 ft</b> above the floor.</li>
+<li>Over 40 lb, except wheeled: top no more than <b>3 1/2 ft</b>.</li></ul>
+<h3>Other selection points</h3>
+<ul><li>Cabinets may not be locked, unless extinguishers are subject to malicious use and there is emergency access.</li>
+<li>Solid fuel appliances with fireboxes of 5 ft³ or less: a 2-A water type or a 1.6 gal Class K wet chemical extinguisher.</li>
+<li>Extinguishers are required whether or not the building has sprinklers.</li>
+<li>Obsolete, so remove from service: soda-acid, any type that must be <b>inverted</b> to operate, cartridge-operated water, anything made before 1955, and stored-pressure dry chemical made in <b>1984 or earlier</b>.</li></ul>`,
+nums:[['Class K travel distance','30 ft'],['Class A travel distance','75 ft'],['Class D travel distance','75 ft'],['No extended wands on Class K made after','January 1, 2002'],['Top of extinguisher, 40 lb or less','5 ft'],['Top of extinguisher, over 40 lb','3 1/2 ft'],['Classes with no rating number','C, D and K'],['Stored-pressure dry chemical: remove if made','1984 or earlier']]},
+
+{id:'port', std:'10', short:'10 service', name:'Extinguisher inspection, maintenance and testing', ed:'NFPA 10 · 2018 · Ch. 7 and 8', lesson:`
+<h3>Inspection, maintenance, test</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>How often</th><th>Who</th></tr></thead><tbody>
+<tr><td>Inspection</td><td>When placed in service, then monthly (no more than <b>31 days</b>)</td><td>Anyone. No certification needed</td></tr>
+<tr><td>Maintenance</td><td>No more than <b>1 year</b></td><td>Certified person</td></tr>
+<tr><td>Internal examination</td><td>By type (see below)</td><td>Certified person</td></tr>
+<tr><td>Hydrostatic test</td><td><b>5 or 12 years</b> by type</td><td>Certified person or DOT facility</td></tr>
+</tbody></table></div>
+<p>Keep records that show at least the last <b>12 monthly inspections</b>.</p>
+<h3>Intervals to know</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Internal examination</th><th>Hydrostatic test</th></tr></thead><tbody>
+<tr><td><b>Wet chemical (Class K)</b></td><td><b>5 years</b></td><td><b>5 years</b></td></tr>
+<tr><td>Carbon dioxide</td><td>5 years</td><td>5 years</td></tr>
+<tr><td>Stored-pressure water</td><td>5 years</td><td>5 years</td></tr>
+<tr><td>AFFF and FFFP</td><td>3 years</td><td>5 years</td></tr>
+<tr><td>Dry chemical, stored-pressure, mild steel</td><td>6 years</td><td>12 years</td></tr>
+<tr><td>Dry chemical, cartridge-operated</td><td>1 year</td><td>12 years</td></tr>
+<tr><td>Halogenated agents</td><td>6 years</td><td>12 years</td></tr>
+</tbody></table></div>
+<h3>Annual maintenance</h3>
+<ul><li>Look at mechanical parts, agent, expelling means and physical condition.</li>
+<li>Pull the pin to remove the old tamper seal, then fit a <b>new listed seal</b>.</li>
+<li>Attach a tag with the month and year, the person and the agency.</li>
+<li>CO₂ hose: <b>conductivity test</b> every year.</li></ul>
+<h3>Wet chemical recharge</h3>
+<ul><li>Wet chemical is <b>never reused</b>. After a partial discharge, throw out the rest.</li>
+<li>Replace the agent at the hydrostatic test.</li>
+<li>Use only the agent on the nameplate, and only the expellant gas on the label.</li>
+<li>Leak test stored-pressure types after recharging.</li>
+<li>Set the regulated source no more than <b>25 psi</b> above operating pressure. Never use an unregulated source.</li>
+<li>Never convert an extinguisher to another type or agent.</li></ul>
+<h3>Service collar</h3>
+<p>Needed after an internal examination, or a recharge that removes the valve. <b>Cartridge-operated</b> extinguishers are exempt, and so is a new wet chemical extinguisher getting its first charge in the field.</p>
+<h3>Hydrostatic test</h3>
+<ul><li>Use water or another noncompressible fluid, never air or gas alone. Vent all the air first.</li>
+<li>Hold pressure at least <b>30 seconds</b>.</li>
+<li>Do not test, <b>condemn</b>: cylinders that were soldered, welded or brazed, exposed to fire, pitted by corrosion, or with damaged threads.</li>
+<li>Drying heat: no more than <b>150°F</b> inside the shell.</li>
+<li>Low-pressure cylinder label: month and year, test pressure, the person and the agency.</li></ul>`,
+nums:[['Inspection interval','Monthly, no more than 31 days'],['Maintenance interval','1 year'],['Wet chemical extinguisher: internal exam','5 years'],['Wet chemical extinguisher: hydrostatic test','5 years'],['Stored-pressure dry chemical (mild steel): internal / hydro','6 / 12 years'],['Regulator setting above operating pressure','25 psi at most'],['Drying temperature','150°F at most'],['Inspection records kept','Last 12 months'],['Leftover wet chemical','Discard it']]}
+];
+
+const TF=['True','False'];
+/* [lesson, question, choices (right one first, shuffled on screen) or T/F, why, reference] */
+const T=0,F=1;
+const Q = [
+/* start */
+['start','A fire in a deep-fat fryer full of vegetable oil is which class?',['Class K','Class A','Class B','Class D'],'Class K is cooking appliances with vegetable or animal oils and fats.','NFPA 10-2018, 5.2.5'],
+['start','A fire in cardboard boxes stacked beside the cook line is which class?',['Class A','Class B','Class C','Class K'],'Cardboard is an ordinary combustible, even in a kitchen.','NFPA 10-2018, 5.2.1'],
+['start','A fire in an energized exhaust fan motor is which class?',['Class C','Class A','Class D','Class K'],'Energized electrical equipment is Class C. With the power off, it is classed by what is burning.','NFPA 10-2018, 5.2.3'],
+['start','A spill of flammable cleaning solvent catches fire in the dish room. Which class is it?',['Class B','Class A','Class C','Class K'],'Solvents are flammable liquids, so Class B. Class K is only for cooking media in cooking appliances.','NFPA 10-2018, 5.2.2'],
+['start','Burning magnesium is which class of fire?',['Class D','Class A','Class B','Class C'],'Combustible metals are Class D.','NFPA 10-2018, 5.2.4'],
+['start','Petroleum grease is a Class B fuel, even in a kitchen.',T,'Petroleum grease is Class B. Class K covers vegetable and animal oils and fats in cooking appliances.','NFPA 10-2018, 5.2.2 and 5.2.5'],
+['start','Which standard covers the installation and maintenance of wet chemical extinguishing systems?',['NFPA 17A','NFPA 17','NFPA 13','NFPA 2001'],'NFPA 17A is wet chemical. NFPA 17, without the A, is dry chemical.','Selecting the standard'],
+['start','Which standard covers hoods, grease ducts and exhaust fans for commercial cooking?',['NFPA 96','NFPA 10','NFPA 17A','NFPA 72'],'NFPA 96 covers ventilation control and fire protection of commercial cooking.','Selecting the standard'],
+['start','Which standard sets the travel distance to a Class K extinguisher?',['NFPA 10','NFPA 17A','NFPA 17','NFPA 72'],'Extinguisher selection and placement are in NFPA 10.','Selecting the standard'],
+['start','What does wet chemical form when it reacts with hot cooking oil?',['A soapy foam that seals the surface','A dry crust that absorbs the oil','An inert gas that displaces the air','A thin film that floats on water'],'The reaction is saponification. The foam cuts off oxygen and traps the vapor while the agent cools the oil.','NFPA 17A-2021, A.4.6.1'],
+['start','Why can a fryer fire light again after the flames are knocked down?',['The oil is still above its autoignition temperature','The oil has turned into a Class B flammable liquid','The wet chemical has raised the oil temperature','The exhaust hood has drawn in extra nitrogen'],'Oil above its autoignition temperature needs no flame to light. That is why the heat source has to shut off.','NFPA 17A-2021, A.5.2.1.10.2'],
+['start','In a pre-engineered system, where do the pipe size and nozzle limits come from?',['The manufacturer\'s tested and listed limits','Hydraulic calculations made for each job','The local water department','A professional engineer\'s sealed drawings'],'Pre-engineered systems have flow rates, pipe limits and nozzle counts set in advance by testing. The manual publishes them.','NFPA 17A-2021, 3.3 and A.4.5.1'],
+['start','A pre-engineered wet chemical system needs individual flow and pressure-drop calculations for each installation.',F,'The limits were verified by testing and published in the manual, so separate calculations are not needed.','NFPA 17A-2021, A.4.5.1'],
+/* parts */
+['parts','What is the most force a manual actuator may require?',['40 lbf','20 lbf','25 lbf','60 lbf'],'40 lbf and 14 in. of movement are the two limits.','NFPA 17A-2021, 4.4.3.1'],
+['parts','What is the most movement a manual actuator may require?',['14 in.','6 in.','10 in.','12 in.'],'No more than 14 in. of movement, with no more than 40 lbf of force.','NFPA 17A-2021, 4.4.3.2'],
+['parts','Operating instructions at a manual pull must have lettering at least how high?',['1/4 in.','1/8 in.','1/2 in.','1 in.'],'At least 1/4 in. Pictographs are also allowed.','NFPA 17A-2021, 4.4.3.4'],
+['parts','Operating devices must work over at least which temperature range?',['32°F to 120°F','0°F to 100°F','40°F to 100°F','32°F to 212°F'],'Operating devices must function from at least 32°F to 120°F.','NFPA 17A-2021, 4.4.2'],
+['parts','Where may a separate nozzle strainer be located?',['Immediately upstream of the nozzle','At the outlet of the agent tank','Downstream of the nozzle orifice','At the first elbow in the piping'],'A nozzle has an internal strainer or a separate listed one immediately upstream.','NFPA 17A-2021, 4.3.1.1'],
+['parts','What is the job of a nozzle blowoff cap?',['Keep grease and moisture out of the piping','Hold pressure in the piping at all times','Aim the spray at the appliance','Show that the system was recharged'],'Caps keep grease vapor, moisture and debris out, then blow off or open on discharge.','NFPA 17A-2021, 4.3.2'],
+['parts','A nozzle cap must be removed by hand before the system can discharge.',F,'The cap must blow off, blow open or blow out when agent discharges.','NFPA 17A-2021, 4.3.2.2'],
+['parts','When may galvanized pipe be used on a wet chemical system?',['Only if it is specifically listed with the system','On any run that stays outside the exhaust hood','Whenever black steel pipe is not available','Only on branch lines that are shorter than 10 ft'],'Galvanized pipe and fittings are not allowed unless specifically listed with the system.','NFPA 17A-2021, 4.5.2'],
+['parts','The system discharges. Which of these must shut off automatically?',['A protected gas fryer','The hood exhaust fan','Steam supplied from a central plant','A wood-fired grill'],'Fuel and heat-producing power to protected equipment shut off. External steam and solid fuel are exempt, and the fan keeps running.','NFPA 17A-2021, 4.4.4'],
+['parts','An unprotected gas oven sits under the same hood as a protected fryer. What happens to the oven on discharge?',['It shuts off automatically','It may stay on because it has no nozzle','It switches to pilot only','It shuts off only if the fryer is burning'],'Gas appliances that need no protection still shut off if they are under the same ventilation equipment.','NFPA 17A-2021, 4.4.4.2'],
+['parts','Steam supplied from an external source may stay on when the system operates.',T,'Steam from an external source is not required to shut off.','NFPA 17A-2021, 4.4.4.3'],
+['parts','What normally happens to the hood exhaust fan when the system operates?',['It keeps running','It shuts off at once','It shuts off after 60 seconds','It reverses direction'],'The fan keeps running unless a listed component or the system design calls for shutdown.','NFPA 17A-2021, 4.4.4.7'],
+['parts','What happens to makeup air supplied inside the hood when the system operates?',['It shuts off','It keeps running','It doubles in volume','It switches to outside air'],'Makeup air supplied internally to the hood shuts off so that it does not disturb the agent or feed the fire.','NFPA 17A-2021, 4.4.4.7.1'],
+['parts','After a discharge, how does gas service come back on?',['By a manual reset','By itself after 60 seconds','When the links cool down','When power returns to the panel'],'Shutoff devices require manual resetting before fuel or power is restored.','NFPA 17A-2021, 4.4.4.6'],
+['parts','What does an electric gas valve need so that gas cannot come back by itself after a power failure?',['A manually reset relay','A larger pilot light','A second fusible link','A dedicated gas meter'],'The 2021 edition requires a manually reset relay to restore power to the gas valve.','NFPA 17A-2021, 4.4.4.6.1'],
+['parts','Expellant gas operates a pneumatic gas valve. Where does its gas connection go?',['Before the gas enters the wet chemical tank','After the last nozzle','At the bottom of the wet chemical tank','Between the first and second nozzles'],'The connection is made before the gas enters the agent tank, so agent cannot get into the shutoff line.','NFPA 17A-2021, 4.4.4.5'],
+['parts','Wet chemicals from two manufacturers may never be mixed, even if both are potassium based.',T,'Solutions of different formulas or manufacturers may never be mixed.','NFPA 17A-2021, 4.6.2'],
+['parts','Under the 2021 edition, used components may go into a new system if the AHJ approves.',F,'The 2021 edition removed that option. Used components may not be installed in new systems.','NFPA 17A-2021, 4.1.1'],
+['parts','What does the indicator on a wet chemical system show?',['Whether it is ready or needs recharging','The temperature of the cooking oil','The airflow through the filters','The date of the last duct cleaning'],'An audible or visual indicator shows the system is ready or needs recharging.','NFPA 17A-2021, 4.8'],
+['parts','What does NFPA 17A require on each discharge nozzle?',['A permanent identification marking','A red enamel finish on the body','A dated paper inspection tag','The name of the system owner'],'Nozzles are permanently marked. A part number stamped into the body is acceptable.','NFPA 17A-2021, 4.3.1.4'],
+/* sys */
+['sys','How high above the floor is a manual actuator mounted?',['42 to 48 in.','30 to 36 in.','36 to 40 in.','54 to 60 in.'],'No less than 42 in. and no more than 48 in. above the floor.','NFPA 17A-2021, 5.2.1.10.1'],
+['sys','What distance from the hood is recommended for the manual pull?',['10 to 20 ft','2 to 5 ft','5 to 10 ft','30 to 50 ft'],'The annex recommends at least 10 ft and no more than 20 ft, so a person can reach it while leaving.','NFPA 17A-2021, A.5.2.1.10'],
+['sys','Where must at least one manual actuator be located?',['In the path of egress or where the AHJ accepts','Inside the hood next to the filters','Within reach of the fryer operator','On the roof next to the exhaust fan'],'A person should be able to operate it on the way out.','NFPA 17A-2021, 5.2.1.10'],
+['sys','How must a cooking system be able to operate?',['Automatically and manually','Automatically only','Manually only','Automatically, or manually if the AHJ agrees'],'Both methods are required on every system protecting cooking.','NFPA 17A-2021, 5.2.1'],
+['sys','Where may the manual pull share a line with the automatic detection?',['Between the control head and the first fusible link','After the last fusible link, at the end of the line','Between any two fusible links in the hood','Only inside the exhaust duct, above the filters'],'In that spot, a failure farther down the link line cannot disable the pull.','NFPA 17A-2021, 5.2.1.2'],
+['sys','An operator pulls the manual station. What else must they do to get full system operation?',['Nothing else','Shut off the gas by hand','Turn off the exhaust fan','Open the agent tank valve'],'Operating any one manual actuator must bring about full operation.','NFPA 17A-2021, 5.2.1.5'],
+['sys','Which system does not need a manual actuator?',['One protecting only a common exhaust duct','One protecting a single deep-fat fryer','One protecting two hoods back to back','One protecting the hood in a food truck'],'Automatic systems that protect only common exhaust ducts are exempt.','NFPA 17A-2021, 5.2.1 (common ducts)'],
+['sys','When may manual actuation rely on electric power?',['With supervision and a reserve power supply','Whenever a licensed electrician wires it','Never','Only in buildings with sprinklers'],'Manual actuation is mechanical, unless the electrical version is supervised and has reserve power.','NFPA 17A-2021, 5.2.1 and 5.3.1'],
+['sys','What is the most distance allowed between detection devices, unless the manual permits more?',['36 in.','12 in.','18 in.','24 in.'],'36 in., unless the manufacturer\'s manual allows more.','NFPA 17A-2021, 5.6.1.5.3'],
+['sys','A link is within how far of the duct opening to count for both the duct and the appliance below it?',['12 in.','6 in.','18 in.','36 in.'],'At or within 12 in. into the duct opening and above the protected appliance.','NFPA 17A-2021, 5.6.1.5.2'],
+['sys','A hood has two exhaust duct openings. What is the least number of detectors at the duct openings?',['2','1','3','4'],'At least one fusible link or heat detector goes in each exhaust duct opening.','NFPA 17A-2021, 5.6.1.4'],
+['sys','One listed detector may serve more than one appliance if its listing allows it.',T,'A single listed device may cover more than one appliance if it is installed in accordance with the listing.','NFPA 17A-2021, 5.6.1.5.4'],
+['sys','Who protects an exhaust duct shared by three restaurant tenants?',['The building owner','The tenant closest to the fan','The tenants, in equal shares','The exhaust cleaning company'],'The building owner is responsible for common ducts used by more than one tenant.','NFPA 17A-2021, 5.6.1.1'],
+['sys','A tenant\'s duct protection ends at which point?',['The connection to the owner\'s common duct','The duct collar on top of the tenant\'s hood','The curb where the duct leaves the roof','The inlet of the rooftop exhaust fan'],'The tenant protects its own ductwork up to the connection with the building owner\'s common duct.','NFPA 17A-2021, 5.6.1.2'],
+['sys','A building has a fire alarm system. What must the kitchen system do when it operates?',['Activate the building fire alarm','Silence the building fire alarm','Send a trouble signal only','Shut down the building fire alarm'],'Where a fire alarm system serves the occupancy, system actuation must activate it under NFPA 72.','NFPA 17A-2021, 5.2.1.9'],
+['sys','Systems that protect cooking operations must meet which fire test standard?',['UL 300','UL 762','UL 1046','UL 710'],'UL 300 is the fire test for cooking systems. UL 762 is fans, UL 1046 is filters and UL 710 is hoods.','NFPA 17A-2021, 5.1'],
+['sys','Besides UL 300, which standard did the 2021 edition add for listing cooking systems?',['UL 1254','UL 197','UL 762','UL 1978'],'UL 1254 covers construction and performance of pre-engineered dry and wet chemical units.','NFPA 17A-2021, 5.1'],
+['sys','A fryer is on casters. What does NFPA 17A require?',['A way to ensure it is back under its nozzle','A second nozzle mounted behind it','A permanent weld between it and the floor','A separate agent tank for that fryer'],'Movable equipment needs a means to ensure it is correctly positioned. Wheel chocks fastened to the floor are the annex example.','NFPA 17A-2021, 5.6.4'],
+['sys','How is an agent pipe sealed where it goes through the hood?',['A listed seal or a liquidtight external weld','High-temperature tape on both sides','Any silicone caulk rated for kitchens','A metal escutcheon held by friction'],'Penetrations need a liquidtight continuous external weld or a listed sealing device.','NFPA 17A-2021, 5.6.1.6'],
+['sys','An electrically operated system has mechanical detection as a backup. Must the electrical power be monitored?',['No','Yes, by a central station','Yes, by the local utility','Yes, by a weekly log'],'With automatic mechanical detection and actuation as a backup, monitoring and reserve power are not required.','NFPA 17A-2021, 5.3.2'],
+['sys','When is a guard required on a manual actuator?',['Where the AHJ requires one to prevent accidental operation','On every manual actuator in a commercial kitchen','Only on actuators that were made before 2002','Only where the actuator is electrically operated'],'A guard is required where accidental operation could occur and the AHJ requires one.','NFPA 17A-2021, 5.2.1.10.3'],
+['sys','A fryer and a griddle are close enough to burn together. Which arrangement is allowed?',['Two systems that operate simultaneously','Two systems that operate one after the other','One system on the larger appliance only','Two systems with separate manual pulls and no link between them'],'Use individual systems that operate simultaneously, or one system that protects both.','NFPA 17A-2021, 5.1.2.2'],
+/* accept */
+['accept','Which gas is used for the piping integrity test?',['Nitrogen or dry air','Oxygen','Carbon dioxide only','Natural gas'],'Nitrogen or dry air is blown through the piping to prove it is open.','NFPA 17A-2021, 7.4.4'],
+['accept','What is the highest pressure allowed for the piping integrity test?',['The system\'s normal operating pressure','Twice the normal operating pressure','The tank\'s hydrostatic test pressure','200 psi'],'The test pressure may not exceed the normal operating pressure of the system.','NFPA 17A-2021, 7.4.4'],
+['accept','New wet chemical system piping must be hydrostatically tested.',F,'The piping shall not be hydrostatically tested. It is tested with nitrogen or dry air.','NFPA 17A-2021, 7.4.4'],
+['accept','What must the piping integrity test prove?',['Gas comes out of every nozzle','Gas comes out of the farthest nozzle only','The pipe holds pressure for 2 hours','The agent tank is full'],'The test verifies discharge at each nozzle, by a method acceptable to the AHJ.','NFPA 17A-2021, 7.4.4'],
+['accept','What comes before the nitrogen or dry air test?',['Checking the pipe for tightness by hand','Filling the pipe with water for an hour','Discharging the agent into a bucket','Signing the acceptance test report'],'Piping is physically checked for tightness first.','NFPA 17A-2021, 7.4.4'],
+['accept','Who completes and signs the acceptance test report?',['The installing contractor','The building owner','The exhaust fan supplier','The gas utility'],'The installing contractor completes and signs a report acceptable to the AHJ.','NFPA 17A-2021, 7.4.10'],
+['accept','Where plans are required, when does the AHJ approve them?',['Before work starts','At the final test','Within 30 days after the final test','At the first semiannual service'],'Plans are submitted for approval before work starts.','NFPA 17A-2021, 7.3'],
+['accept','Field conditions force a substantial change from the approved plans. What is submitted to the AHJ?',['As-installed plans','Nothing, if the owner agrees','A new product listing','Photos of the kitchen staff'],'As-installed plans go to the AHJ for approval.','NFPA 17A-2021, 7.3'],
+['accept','How is a releasing control panel powered?',['From a dedicated circuit','From the fryer\'s circuit','From the hood light circuit','From any nearby receptacle'],'The panel is connected to a dedicated circuit, labeled, and kept from unauthorized people.','NFPA 17A-2021, 7.4.9'],
+['accept','Which item is part of the system operational test?',['Shutoff of makeup air supplied inside the hood','Temperature of the oil in each deep fryer','Weight of the grease filters when clean','Thickness of the steel in the exhaust duct'],'Operational tests cover detection, manual release, gas shutoff, internal makeup air shutoff and power shutdown.','NFPA 17A-2021, 7.4.8'],
+['accept','What document must the owner receive?',['The manufacturer\'s manual or the owner\'s manual','A copy of NFPA 17A','The UL test report','The technician\'s training certificate'],'The owner gets the design, installation and maintenance manual or the owner\'s manual.','NFPA 17A-2021, 7.4.10'],
+['accept','The system is connected to an alarm-receiving office. What happens when testing is complete?',['The office is told that the system is back in service','The connection is removed until the next service','The office signs the contractor\'s acceptance report','The office resets the gas valve from its location'],'The office and the end user\'s personnel are told that testing is complete and the system is back in service.','NFPA 17A-2021, 7.4.10'],
+['accept','At acceptance, the appliances must be the same ones, in the same locations, as the approved design.',T,'Nozzle selection depends on the appliance and its position, so both are verified.','NFPA 17A-2021, 7.4.3'],
+['accept','In the 2021 edition of NFPA 17A, plans and acceptance tests are in which chapter?',['Chapter 7','Chapter 5','Chapter 6','Chapter 8'],'A new Chapter 6 for mobile equipment pushed acceptance tests to Chapter 7 and maintenance to Chapter 8.','NFPA 17A-2021, Ch. 7'],
+/* maint */
+['maint','How often does the owner inspect a wet chemical system?',['Monthly','Weekly','Quarterly','Semiannually'],'The owner\'s inspection is monthly. Semiannual is the technician\'s maintenance.','NFPA 17A-2021, 8.2.1'],
+['maint','How often is maintenance required on a wet chemical system?',['At least every 6 months','At least every 3 months','At least every 12 months','At least every 18 months'],'At least semiannually, and after any system activation.','NFPA 17A-2021, 8.3.3'],
+['maint','Besides the regular interval, when else is maintenance required?',['After any system activation','After each health inspection','After each menu change','After each filter cleaning'],'Maintenance is due at least semiannually and after any system activation.','NFPA 17A-2021, 8.3.3'],
+['maint','How often are fusible metal alloy links replaced?',['At least every 6 months','At least every 12 months','At least every 3 years','Only when they are dirty'],'At least semiannually from the date of installation, or more often if needed.','NFPA 17A-2021, 8.3.4'],
+['maint','Glass bulb detectors may stay in service if they are cleaned every 12 months.',F,'Under NFPA 17A, glass bulb elements are replaced at least semiannually, the same as metal alloy links.','NFPA 17A-2021, 8.3.4'],
+['maint','What is done with fusible links after they are removed?',['Destroy them','Clean and reuse them','Keep them for one year','Return them to the owner as spares'],'Removed elements are destroyed so they cannot go back into service.','NFPA 17A-2021, 8.3.4'],
+['maint','What goes on the system tag for a new fusible link?',['Year of manufacture and date of installation','Serial number and purchase price','Length and weight of the new link','Melting point and alloy supplier'],'Both dates are marked, and the installer signs or initials the tag.','NFPA 17A-2021, 8.3.4.2'],
+['maint','Under NFPA 17A, what does the 6-month limit on a fusible link count from?',['The day it was installed','The day it was made','The day it was purchased','The day the hood was cleaned'],'The limit is about grease buildup in service, so it counts from installation.','NFPA 17A-2021, 8.3.4 and A.8.3.4'],
+['maint','A 360°F link is removed. Temperature readings show no change. What replaces it?',['A listed 360°F link','A listed 165°F link','A listed 450°F link','Any listed link in stock'],'Replacements have the same temperature rating unless readings show a need for a change.','NFPA 17A-2021, 8.3.4.1'],
+['maint','What did the 2021 edition add to semiannual maintenance?',['A nitrogen or dry air test of the piping','A full agent discharge','A hydrostatic test of the piping','A duct leakage test'],'Nitrogen or dry air must be shown coming out of each nozzle. The piping is never hydrostatically tested.','NFPA 17A-2021, 8.3.3.1.1'],
+['maint','How soon must the AHJ be told about an impaired system under NFPA 17A?',['By the end of the following business day','Within 1 hour of finding the problem','By the end of the following week','At the next semiannual maintenance visit'],'The owner and the AHJ are both notified by the end of the following business day.','NFPA 17A-2021, 8.3.3.5.1'],
+['maint','Under the 2021 edition, who is notified when a system is impaired?',['The owner and the AHJ','The owner only','The AHJ only','The manufacturer only'],'The words "where required" were removed, so notice to the AHJ is now mandatory.','NFPA 17A-2021, 8.3.3.5.1'],
+['maint','Semiannual maintenance normally includes a full discharge of the agent.',F,'The detection, releasing and shutoff functions are tested, but discharging the agent is normally not part of it.','NFPA 17A-2021, A.8.3.3.4'],
+['maint','A nonpressurized agent tank is examined at maintenance. What is checked inside it?',['The liquid level','The pH of the water','The color of the agent','The number of welds'],'The liquid level of all nonpressurized containers is part of maintenance.','NFPA 17A-2021, 8.3.3.1'],
+['maint','An agent container has a brazed repair. What does NFPA 17A require?',['Hydrostatically test it or replace it','Repaint it and return it to service','Reduce its operating pressure','Add a second container'],'Repairs by soldering, welding or brazing are grounds for a hydrostatic test or replacement.','NFPA 17A-2021, 8.3.3.2'],
+['maint','How long does the owner keep a semiannual maintenance report?',['1 year after the next one','30 days after the next one','5 years after the next one','12 years after the next one'],'Reports are kept for 1 year after the next maintenance of that type.','NFPA 17A-2021, 8.3.3.6.1'],
+['maint','How long are the owner\'s monthly inspection records kept?',['Until the next semiannual maintenance','Until the next hydrostatic test','Until the next exhaust cleaning','Until the next change of owner'],'They are kept for the period between semiannual maintenance inspections.','NFPA 17A-2021, 8.2.6'],
+['maint','Which item is part of the owner\'s monthly inspection?',['Nozzle caps are intact','Fusible links are replaced','Piping is blown out','The container is hydrostatically tested'],'The owner looks and records. Replacing, blowing out and testing belong to a service technician.','NFPA 17A-2021, 8.2.2'],
+['maint','Who is responsible for system inspection and maintenance if nothing is in writing?',['The owner of the system','The service technician','The manufacturer','The fire marshal'],'The owner is responsible unless that is transferred in written form.','NFPA 17A-2021, 8.1'],
+['maint','Heat detectors that are not fusible alloy or glass bulb are inspected and cleaned how often?',['Every 12 months','Every month','Every 3 years','Every 5 years'],'They may stay in service if inspected and cleaned or replaced every 12 months or more often.','NFPA 17A-2021, 8.3.5'],
+['maint','The highest normal temperature at a link location is 215°F. Which link class fits?',['High, 250 to 300°F','Ordinary, 135 to 170°F','Intermediate, 175 to 225°F','Extra high, 325 to 375°F'],'High is for ambient temperatures up to 225°F. Intermediate stops at 150°F.','NFPA 17A-2021, Table A.8.3.4.1'],
+['maint','May a panel in the duct be opened for service while the appliances below are cooking?',['No','Yes, if the fan is on','Yes, if a fire watch is posted','Yes, for less than 10 minutes'],'Access that needs panels opened is not permitted while protected equipment is in operation.','NFPA 17A-2021, 8.3.7'],
+['maint','Only the current maintenance tag stays on the system.',T,'Older tags come off, so nobody reads the wrong date. The history is in the reports the owner keeps.','NFPA 17A-2021, 8.3.3.7'],
+/* hydro */
+['hydro','How often are wet chemical system containers hydrostatically tested?',['Every 12 years','Every 5 years','Every 6 years','Every 10 years'],'Containers, auxiliary pressure containers and hose assemblies are tested at intervals of no more than 12 years.','NFPA 17A-2021, 8.5.1'],
+['hydro','How often are hose assemblies on a wet chemical system hydrostatically tested?',['Every 12 years','Every 3 years','Every 5 years','Every 15 years'],'Hose assemblies are on the same 12-year interval as the containers.','NFPA 17A-2021, 8.5.1'],
+['hydro','Which marking exempts an auxiliary pressure container from the hydrostatic test?',['DOT 3E','DOT 3A','DOT 3AA','DOT 4B'],'Containers marked DOT 3E are exempt, and so are those no more than 2 in. in diameter and less than 2 ft long.','NFPA 17A-2021, 8.5.1.1'],
+['hydro','An unmarked auxiliary cylinder is 2 in. in diameter and 18 in. long. Does NFPA 17A require a hydrostatic test?',['No, it is small enough to be exempt','Yes, every 5 years','Yes, every 12 years','Yes, every year'],'Exempt: no more than 2 in. outside diameter and less than 2 ft long.','NFPA 17A-2021, 8.5.1.1'],
+['hydro','What is the shortest time a cylinder is held at hydrostatic test pressure?',['30 seconds','10 seconds','15 seconds','5 minutes'],'At least 30 seconds, and as long as needed for full expansion and the visual examination.','NFPA 17A-2021, 8.5.2.2'],
+['hydro','What is done with agent removed for a hydrostatic test?',['Discard it','Filter it and put it back','Mix it with new agent','Store it as a spare charge'],'Agent removed before a hydrostatic test is discarded.','NFPA 17A-2021, 8.5.3'],
+['hydro','The agent container is out for its hydrostatic test and there is no reserve. What is needed?',['Other protection acceptable to the AHJ','Nothing for up to 30 days','A second fusible link','A written waiver from the cook'],'Alternative protection acceptable to the AHJ is provided if there is no connected reserve.','NFPA 17A-2021, 8.5.4'],
+['hydro','What is done to the piping after a discharge?',['Flush it, then blow it out with dry air or nitrogen','Leave it alone if all the nozzle caps are replaced','Fill it with fresh agent, then cap the nozzles','Test it hydrostatically, then let it drain'],'Dried agent can block pipes and nozzles, so the piping is flushed and blown out.','NFPA 17A-2021, 8.4.1'],
+['hydro','How is spare wet chemical stored?',['In its original closed shipping container','In any clean plastic drum with a lid','In an open pail kept near the hood','In a spare agent tank on the truck'],'It stays in the original closed container, unopened until the system is recharged.','NFPA 17A-2021, 8.4'],
+['hydro','What does a service collar prove?',['The valve was removed from the container','The fusible links were replaced','The duct was cleaned','The owner inspected the system'],'The collar cannot pass over the neck unless the valve is completely removed.','NFPA 17A-2021, 8.6.5'],
+['hydro','Which container does not need a service collar after a recharge?',['A cartridge-operated container','A stored-pressure container','A container over 10 years old','A container with a brass valve'],'Cartridge- or cylinder-operated containers are exempt.','NFPA 17A-2021, 8.6.4'],
+['hydro','What information goes on the service collar?',['Month, year and agency name','Month, year and owner name','Agent type and weight','Test pressure and tank serial number'],'Month and year by perforation, and the name of the agency that did the work.','NFPA 17A-2021, 8.6.3'],
+['hydro','Slight movement of a hose coupling is acceptable during a hydrostatic test.',F,'No leakage, rupture or movement of hose couplings is permitted.','NFPA 17A-2021, 8.5.2.1'],
+['hydro','A technician gets wet chemical in the eyes. How long should they flush with tap water?',['15 minutes or longer','30 seconds or longer','2 minutes or longer','5 minutes or longer'],'The annex recommends flushing the eyes for 15 minutes or longer.','NFPA 17A-2021, A.8.4.1'],
+['hydro','What test pressure is used for a system container?',['The marked factory test pressure or the manual\'s pressure','Twice the gas supply pressure in the kitchen','The normal operating pressure of the system','3000 psi for every container, whatever its type'],'Use the factory test pressure marked on the container, or the pressure in the manufacturer\'s manual.','NFPA 17A-2021, 8.5.2'],
+/* hood */
+['hood','What clearance does an unlisted grease duct need from combustible material?',['18 in.','3 in.','6 in.','9 in.'],'18 in. to combustible, 3 in. to limited-combustible and 0 in. to noncombustible.','NFPA 96-2021, 4.2.1'],
+['hood','What clearance does a hood need from limited-combustible material?',['3 in.','0 in.','9 in.','18 in.'],'The set is 18, 3 and 0 in.','NFPA 96-2021, 4.2.1'],
+['hood','What clearance does a hood need from a noncombustible concrete wall?',['0 in.','3 in.','6 in.','9 in.'],'No clearance is required to noncombustible material.','NFPA 96-2021, 4.2.1'],
+['hood','28-gauge sheet metal is spaced out 1 in. on noncombustible spacers. What clearance to combustibles is now allowed?',['9 in.','3 in.','6 in.','12 in.'],'This reduction system brings 18 in. down to 9 in.','NFPA 96-2021, 4.2.3.1'],
+['hood','What is the least distance from a typical cooking surface to the grease filter?',['18 in.','6 in.','12 in.','48 in.'],'As great as possible, but not less than 18 in.','NFPA 96-2021, 6.2.1.1'],
+['hood','What is the least distance from a gas charbroiler to the grease filter?',['4 ft','2 ft','3 ft','6 ft'],'Charbroilers, including gas and electric ones, need 4 ft.','NFPA 96-2021, 6.2.1.2'],
+['hood','Grease filters are installed at no less than what angle from horizontal?',['45 degrees','15 degrees','30 degrees','60 degrees'],'At 45 degrees or steeper, grease runs to the drip tray instead of dripping on the cook line.','NFPA 96-2021, 6.2.3.6'],
+['hood','What is the largest container allowed for a filter drip tray to drain into?',['1 gal','1 qt','2 gal','5 gal'],'An enclosed metal container of no more than 1 gal.','NFPA 96-2021, 6.2.4.3'],
+['hood','Mesh filters may be used alone as the only grease filter in an unlisted hood.',F,'Mesh filters are not allowed unless evaluated as part of a listed hood or listed together with a primary filter.','NFPA 96-2021, 6.1.3'],
+['hood','What is the thinnest carbon steel allowed for a hood?',['18 gauge','16 gauge','20 gauge','22 gauge'],'Hood: 18 gauge steel or 20 gauge stainless. The duct is heavier.','NFPA 96-2021, 5.1.1'],
+['hood','What is the thinnest stainless steel allowed for a hood?',['20 gauge','16 gauge','18 gauge','24 gauge'],'Stainless may be 20 gauge, one size thinner than carbon steel.','NFPA 96-2021, 5.1.1'],
+['hood','How are hood seams that direct and capture grease vapor joined?',['Liquidtight continuous external weld','Sheet metal screws and sealant','Pop rivets','Spot welds 6 in. apart'],'A liquidtight continuous external weld extends to the hood\'s lower outermost perimeter.','NFPA 96-2021, 5.1.2'],
+['hood','Who is responsible for cleaning the exhaust system if nothing is in writing?',['The owner of the system','The extinguishing system contractor','The building inspector','The hood manufacturer'],'The owner is responsible unless that is transferred in written form.','NFPA 96-2021, 4.1.5'],
+['hood','What is the highest actuation rating for a fire damper in a hood\'s supply air plenum?',['286°F','165°F','212°F','360°F'],'The actuation device has a maximum temperature rating of 286°F.','NFPA 96-2021, 5.3.4.3'],
+['hood','Clearance-reduction material is installed on which surface?',['The combustible construction','The inside of the duct','The outside of the duct','The grease filters'],'It is applied to the combustible or limited-combustible construction, not to the duct itself.','NFPA 96-2021, 4.2.4.4'],
+['hood','A baffle plate protects a filter from a fryer flue. How close to the filter may the baffle be?',['6 in.','2 in.','4 in.','18 in.'],'The baffle is at least 6 in. from the filter, and gases must travel at least 18 in. to reach the filter.','NFPA 96-2021, 6.2.2'],
+/* duct */
+['duct','What is the thinnest carbon steel allowed for a grease duct?',['16 gauge','14 gauge','18 gauge','20 gauge'],'Duct: 16 gauge carbon steel or 18 gauge stainless.','NFPA 96-2021, 7.5.1.1'],
+['duct','What is the thinnest stainless steel allowed for a grease duct?',['18 gauge','16 gauge','20 gauge','22 gauge'],'Stainless duct may be 18 gauge.','NFPA 96-2021, 7.5.1.1'],
+['duct','What is the least slope for a 40 ft horizontal grease duct?',['1/4 in. per foot','1/16 in. per foot','1/8 in. per foot','1 in. per foot'],'1/4 in. per foot, about 2%, applies to runs up to 75 ft.','NFPA 96-2021, 7.1.4'],
+['duct','What is the least slope for a 90 ft horizontal grease duct?',['1 in. per foot','1/4 in. per foot','1/2 in. per foot','2 in. per foot'],'Past 75 ft the slope goes up to 1 in. per foot, about 8%.','NFPA 96-2021, 7.1.4'],
+['duct','What size personnel opening does a horizontal duct need where one will fit?',['20 in. x 20 in.','12 in. x 12 in.','16 in. x 16 in.','18 in. x 18 in.'],'At least one 20 in. x 20 in. opening.','NFPA 96-2021, 7.4.1'],
+['duct','A personnel opening will not fit in a horizontal duct. How far apart may cleaning openings be?',['12 ft','6 ft','10 ft','20 ft'],'Openings large enough for thorough cleaning at 12 ft intervals.','NFPA 96-2021, 7.4.1'],
+['duct','The gasket on a grease duct access panel is rated for what temperature?',['1500°F','500°F','800°F','1000°F'],'The gasket or sealant is rated 1500°F and greasetight.','NFPA 96-2021, 7.4.3'],
+['duct','A grease duct may tie into the restroom exhaust if it has a backdraft damper.',F,'Grease ducts may not connect to any other building ventilation or exhaust system.','NFPA 96-2021, 7.1.3'],
+['duct','A grease duct may not pass through a fire wall.',T,'Ducts shall not pass through fire walls.','NFPA 96-2021, 7.1.1'],
+['duct','Exhaust fans for commercial cooking are listed to which standard?',['UL 762','UL 300','UL 710','UL 1046'],'UL 762 covers power roof ventilators for restaurant exhaust.','NFPA 96-2021, 8.1.1'],
+['duct','Why are upblast exhaust fans hinged?',['So the fan and duct can be cleaned and inspected','So the fan can aim away from the wind','So the fan falls clear during a fire','So the fan can reverse'],'The hinge, flexible cable and hold-open retainer let a worker tip the fan back safely.','NFPA 96-2021, 8.1.2'],
+['duct','Under the 2021 edition, the fan and appliances are off when the system discharges. What normally happens to the fan?',['It starts','It stays off','It starts after the gas is reset','It starts only if the duct is burning'],'The 2021 edition says the fan shall start, unless a listed component or the system listing requires shutdown.','NFPA 96-2021, 8.2.3.2'],
+['duct','When must the exhaust fan come on?',['When any appliance under the hood is turned on','When the grease filters reach a set temperature','When the kitchen opens for the day','When smoke is visible under the hood'],'A means is provided so the fan runs when any appliance under the hood is on.','NFPA 96-2021, 8.2.3.3'],
+['duct','How much negative pressure may replacement air allow in the kitchen?',['0.02 in. of water','0.10 in. of water','0.20 in. of water','0.50 in. of water'],'Replacement air must keep negative pressure from going past 0.02 in. of water.','NFPA 96-2021, 8.3.1'],
+['duct','When is a damper allowed in a grease duct?',['When it is specifically listed for that use','When it is painted red','When the duct is longer than 75 ft','Whenever the owner asks for one'],'Dampers are not installed unless specifically listed for the use or required as part of a listed device.','NFPA 96-2021, 9.1'],
+['duct','May general electrical wiring run inside a grease duct?',['No','Yes, in steel conduit','Yes, below 120 volts','Yes, if the fan is off during service'],'Wiring systems of any type are not installed in ducts.','NFPA 96-2021, 9.2.1'],
+['duct','A pollution control unit is installed in the exhaust path. What fire protection does it need?',['An automatic extinguishing system','A portable extinguisher beside it','A smoke detector only','None, if it is listed'],'It needs an approved automatic system that also protects the ductwork downstream.','NFPA 96-2021, 9.3.3'],
+['duct','What is the largest grease receptacle allowed at an upblast fan drain?',['1 gal','2 gal','3 gal','5 gal'],'Fan drains lead to an accessible, visible receptacle of no more than 1 gal.','NFPA 96-2021, 8.1.2'],
+['duct','What test is done before a grease duct is used or concealed?',['A leakage test','A hydrostatic test at 200 psi','A 2-hour fire test','A grease-loading test'],'A leakage test shows that welded joints and seams are liquidtight.','NFPA 96-2021, 7.5.2'],
+/* fire */
+['fire','Which protection is primary in a commercial kitchen?',['The automatic extinguishing system','Class K portable extinguishers','Sprinklers at the kitchen ceiling','Fire blankets beside each fryer'],'Automatic systems are primary. Portable extinguishers are the secondary backup.','NFPA 96-2021, 10.2.1'],
+['fire','Which change forces an older non-UL 300 system to be brought up to UL 300?',['Switching from animal fat to vegetable oil','Switching from LED to fluorescent hood lights','Cleaning the duct before it is due','Changing the company that cleans the hood'],'The triggers are a change to vegetable oil, moved equipment, replaced equipment, or a system the manufacturer no longer supports.','NFPA 96-2021, 10.2.3.1'],
+['fire','Hoods that share ductwork are one hazard area up to what distance from the farthest hood?',['75 ft','20 ft','30 ft','50 ft'],'Up to 75 ft, all hoods and ducts are protected simultaneously.','NFPA 96-2021, 10.3.1.1'],
+['fire','How long is water wash delayed when a wet chemical system in the same hood operates?',['At least 60 seconds','At least 10 seconds','At least 30 seconds','At least 5 minutes'],'The water wash is made inoperable or delayed at least 60 seconds, so it does not rinse the agent away.','NFPA 96-2021, 10.2.8.7'],
+['fire','Which extinguisher is not permitted in a commercial cooking area?',['Carbon dioxide','Class K wet chemical','Multipurpose dry chemical for other hazards','2-A water type for solid fuel'],'NFPA 96 does not permit carbon dioxide extinguishers. Others are selected by hazard under NFPA 10.','NFPA 96-2021, 10.9.4'],
+['fire','You find capped pipe from an old system inside the plenum. What does NFPA 96 require?',['Remove it and seal the holes','Leave it if it is capped','Paint it to match the hood','Connect it to the new system'],'Abandoned pipe and conduit come out of the hood, plenum and duct, and the holes get listed liquidtight seals.','NFPA 96-2021, 10.2.7'],
+['fire','The owner wants a shelf between the nozzles and the griddle. Is it allowed?',['No, it would block the spray pattern','Yes, if it is stainless steel','Yes, if it is removable','Yes, if it is under 12 in. wide'],'Adding obstructions to nozzle spray patterns is not permitted.','NFPA 96-2021, 10.2.7.3'],
+['fire','The owner swaps a griddle for a charbroiler. What happens to the extinguishing system?',['A qualified person re-evaluates its design','Nothing until the next semiannual visit','The owner moves the nozzles','Its agent is replaced with dry chemical'],'A hazard change requires re-evaluation by a trained, qualified and certified person.','NFPA 96-2021, 10.2.7.4'],
+['fire','An automatic sprinkler system protecting a hood does not need a manual pull station.',T,'Automatic sprinkler systems are not required to have a method of manual actuation.','NFPA 96-2021, 10.5.2'],
+['fire','Two hoods have separate ducts and a wall between them, so vapor cannot spread. Must their systems discharge together?',['No','Yes, always','Yes, if they are within 75 ft','Yes, if one has a fryer'],'Without a shared duct, and with separation that stops vapor spread, the systems can be independent.','NFPA 96-2021, 10.3.1.2'],
+['fire','Which cooking fuel may keep burning when the system operates?',['Wood in a solid fuel oven','Natural gas at a protected range','Propane at a protected wok','Electric power at a protected fryer'],'Solid fuel cooking is not required to shut down. Gas and electric heat are.','NFPA 96-2021, 10.4'],
+['fire','What does the placard near a Class K extinguisher say?',['Operate the fire protection system first','Use this extinguisher before anything else','Call the owner before using this unit','Do not use this unit on cooking oil'],'The fixed system goes first because it also shuts off the heat source.','NFPA 96-2021, 10.2.2'],
+['fire','Which standard applies to a dry chemical system protecting a hood?',['NFPA 17','NFPA 12','NFPA 13','NFPA 750'],'NFPA 12 is CO₂, 13 is sprinklers, 17 is dry chemical, 17A is wet chemical and 750 is water mist.','NFPA 96-2021, 10.2.6'],
+['fire','What must show that the extinguishing system has operated?',['An audible alarm or a visual indicator','A printed report at the cash register','A change in the color of the hood lights','An automatic call to the manufacturer'],'An audible alarm or visual indicator is provided to show that the system has actuated.','NFPA 96-2021, 10.6.1'],
+['fire','Must ceiling sprinklers be added underneath a hood that has an automatic extinguishing system?',['No','Yes, one per appliance','Yes, one per 100 ft²','Yes, if the hood is over 4 ft wide'],'A hood with an automatic system is a protected area, so it is not treated as an obstruction.','NFPA 96-2021, 10.7.1'],
+['fire','Who may install a kitchen extinguishing system?',['A person trained and qualified on that system','Any plumber licensed in that state','The kitchen manager, with the manual','The sheet metal crew that hung the hood'],'Installers must be properly trained and qualified for the specific system being provided.','NFPA 96-2021, 10.8.2'],
+/* clean */
+['clean','How often is a solid fuel exhaust system inspected for grease?',['Monthly','Quarterly','Semiannually','Annually'],'Solid fuel is monthly, the most frequent on the table.','NFPA 96-2021, Table 12.4'],
+['clean','How often is a 24-hour restaurant\'s exhaust system inspected for grease?',['Quarterly','Monthly','Semiannually','Annually'],'24-hour cooking, charbroiling and wok cooking are high volume, so quarterly.','NFPA 96-2021, Table 12.4'],
+['clean','How often is a moderate-volume exhaust system inspected for grease?',['Semiannually','Monthly','Quarterly','Annually'],'Monthly, quarterly, semiannually, annually: moderate volume is third.','NFPA 96-2021, Table 12.4'],
+['clean','How often is a small church kitchen\'s exhaust system inspected for grease?',['Annually','Monthly','Quarterly','Semiannually'],'Churches, day camps, seasonal businesses and senior centers are examples of low volume.','NFPA 96-2021, Table 12.4'],
+['clean','How often are fusible links on fire dampers replaced?',['At least semiannually','At least annually','At least every 3 years','Only after a fire'],'Damper links follow the same semiannual rule as extinguishing system links.','NFPA 96-2021, 12.3'],
+['clean','How far must a fryer be from the surface flames of the next appliance?',['16 in.','8 in.','12 in.','24 in.'],'16 in., or a baffle at least 8 in. high between them.','NFPA 96-2021, 13.1.2.4'],
+['clean','A fryer is 4 in. from an open-burner range. How high must the baffle between them be?',['8 in.','4 in.','6 in.','16 in.'],'A steel or tempered glass baffle at least 8 in. high replaces the 16 in. space.','NFPA 96-2021, 13.1.2.5'],
+['clean','At what oil temperature does a fryer\'s high-limit control shut off the heat?',['475°F','350°F','375°F','400°F'],'475°F, measured 1 in. below the surface. It is separate from the thermostat.','NFPA 96-2021, 13.2'],
+['clean','A fryer needs a high-limit control in addition to its adjustable thermostat.',T,'If the thermostat fails, the separate high-limit control still shuts off the heat.','NFPA 96-2021, 13.2'],
+['clean','How often is cooking equipment inspected and serviced?',['At least annually','At least monthly','At least every 2 years','At least every 5 years'],'At least annually, by trained and qualified persons.','NFPA 96-2021, 12.7.1'],
+['clean','The extinguishing system is red-tagged on a Friday afternoon. May the kitchen cook that night?',['No','Yes, with an extra extinguisher','Yes, if the hood fan is on','Yes, until Monday'],'Cooking equipment is not operated while its extinguishing or exhaust system is impaired.','NFPA 96-2021, 12.1'],
+['clean','May the exhaust fan run while the filters are out for washing?',['No','Yes, for up to 1 hour','Yes, if cooking is light','Yes, at low speed'],'Filter-equipped exhaust systems are not operated with the filters removed.','NFPA 96-2021, 12.1'],
+['clean','Where must the cleaning crew keep chemicals away from?',['Fusible links and detectors','Drip trays and grease cups','The exhaust fan housing','The inside of the duct'],'Cleaning chemicals are not applied on fusible links or other detection devices.','NFPA 96-2021, 12.6'],
+['clean','A flammable solvent may be used to clean ducts if the fan is running.',F,'Flammable solvents and other flammable cleaning aids may not be used.','NFPA 96-2021, 12.6'],
+['clean','A cleaning crew opened a duct access panel. What do they leave near it?',['A label with the company name and date','A new fusible link in a sealed bag','A spare gasket for the next crew','A copy of the owner\'s contract'],'A label or tag with the service company\'s name and the date goes near the panel.','NFPA 96-2021, 12.6'],
+['clean','An appliance is moved for cleaning and put back in its approved spot. Is a system re-evaluation needed?',['No','Yes, every time','Yes, if it has casters','Yes, if it was out over 1 hour'],'No re-evaluation is needed if it returns to its approved location and disconnected nozzles are reconnected.','NFPA 96-2021, 13.1.2.3'],
+['clean','What happens when an inspection finds grease deposits in the exhaust system?',['The contaminated portions are cleaned','The duct is replaced','The fan speed is raised','The inspection interval is doubled'],'The table sets inspection intervals. Finding deposits is what triggers cleaning.','NFPA 96-2021, 12.6.1'],
+/* special */
+['special','Which appliances may be used with a recirculating system?',['Gas or electric','Solid fuel only','Gas or solid fuel','Any listed appliance'],'Only gas-fueled or electric appliances are allowed.','NFPA 96-2021, Ch. 14'],
+['special','Recirculating systems are listed to which standard?',['UL 710B','UL 197','UL 762','UL 1046'],'UL 710B. The listing includes integral fire protection.','NFPA 96-2021, 14.2.4'],
+['special','A wood-fired grill may normally share an exhaust system with gas fryers.',F,'Solid fuel exhaust is separate from all other exhaust systems, except listed gas equipment that uses solid fuel for flavoring and meets every condition.','NFPA 96-2021, 15.3'],
+['special','What keeps embers from a solid fuel grill out of the duct?',['Spark arresters','Nozzle caps','Fire dampers','Mesh filters'],'Spark arresters minimize sparks and embers passing into plenums and ducts.','NFPA 96-2021, Ch. 15'],
+['special','A solid fuel appliance needs a fixed water hose when its firebox is larger than what size?',['5 ft³','1 ft³','3 ft³','10 ft³'],'Over 5 ft³ it needs a fixed water pipe system with a hose that reaches the firebox.','NFPA 96-2021, 15.7'],
+['special','What is the least flow for the hose protecting a large solid fuel firebox?',['5 gpm','1 gpm','2 gpm','3 gpm'],'At least 40 psi and 5 gpm, with a nozzle that cannot make a straight stream.','NFPA 96-2021, 15.7'],
+['special','What type of agent does a solid fuel appliance\'s extinguishing system use?',['Water based','Carbon dioxide','Dry chemical','Clean agent'],'Solid fuel is a deep-burning Class A material that has to be cooled, so water-based agents are required.','NFPA 96-2021, 15.7'],
+['special','How much solid fuel may be stored in the same room as the appliance?',['A 1-day supply','A 3-day supply','A 1-week supply','A 1-month supply'],'No more than a 1-day supply.','NFPA 96-2021, 15.9'],
+['special','How often is ash removed from a solid fuel appliance?',['At least once a day','At least every 2 days','At least once a week','At least once a month'],'At least once a day. The ash is wetted first.','NFPA 96-2021, 15.9'],
+['special','How far is a food truck kept from building exits and other cooking operations?',['10 ft','3 ft','5 ft','6 ft'],'A clear space of 10 ft from building exits, combustibles, vehicles and other cooking operations.','NFPA 96-2021, 17.2'],
+['special','A food truck\'s wet chemical system is installed to its listing and which standard?',['NFPA 17A','NFPA 12','NFPA 17','NFPA 2001'],'Systems comply with UL 300 and are installed to their listing and NFPA 17A.','NFPA 96-2021, 11.2.2'],
+['special','What must be on the outside of a mobile cooking vehicle?',['A listed audible and visual appliance','A second manual pull for the public','A spare agent tank in a cabinet','A fire department connection'],'It warns the public when the extinguishing system has operated.','NFPA 96-2021, 11.5.2'],
+['special','A mobile cooking unit has a generator. What extra extinguisher is required for it?',['At least one rated 20-B:C','At least one rated 2-A','At least one rated Class D','At least one carbon dioxide type'],'Engine power sources call for at least one 20-B:C. CO₂ extinguishers are not permitted.','NFPA 96-2021, 11.7'],
+['special','How far is a portable generator kept from a temporary cooking operation?',['12 ft','3 ft','6 ft','10 ft'],'Engine power sources not mounted on the vehicle are at least 12 ft away.','NFPA 96-2021, 17.5'],
+['special','How often do mobile cooking workers get refresher training?',['Every year','Every month','Every 2 years','Every 5 years'],'Refresher training is annual and documented in the unit.','NFPA 96-2021, 17.10'],
+['special','NFPA 17A Chapter 6, on mobile equipment, does not cover cooking in food trucks.',T,'Chapter 6 covers mobile equipment such as vehicles and machinery. Mobile cooking is covered by NFPA 96.','NFPA 17A-2021, 6.1.2'],
+['special','On mobile equipment, when may manual actuation be the only method?',['Where acceptable to the AHJ','Never','On any equipment with a cab','Where the operator prefers it'],'Both methods are normally required, but manual only is allowed where the AHJ accepts it.','NFPA 17A-2021, 6.3.5.2'],
+['special','A vehicle system has a discharge delay. What must it also have?',['Audible and visual warnings','A second agent tank','A red beacon on the roof','A timer set for 5 minutes'],'Both audible and visual alarms warn of the coming discharge.','NFPA 17A-2021, 6.3.5.11'],
+/* ext */
+['ext','What is the most travel distance to a Class K extinguisher?',['30 ft','20 ft','50 ft','75 ft'],'30 ft from the hazard to the extinguisher.','NFPA 10-2018, 6.6.2'],
+['ext','What is the most travel distance to a Class A extinguisher?',['75 ft','30 ft','50 ft','100 ft'],'75 ft for Class A, compared with 30 ft for Class K.','NFPA 10-2018, 6.2.1'],
+['ext','A kitchen has only a BC dry chemical extinguisher for its fryers. What does NFPA 10 require?',['Remove it and provide a Class K extinguisher','Keep it until its next hydrostatic test','Add a second BC extinguisher','Move it closer to the fryers'],'An extinguisher installed for cooking oil without a Class K rating is removed from service.','NFPA 10-2018, 5.5.5.2'],
+['ext','Class K extinguishers made after January 1, 2002 may not have which feature?',['An extended wand','A flexible hose','A pressure gauge','A stainless steel shell'],'Injecting agent below the surface of hot oil with a wand can cause an explosion-like reaction.','NFPA 10-2018, 5.5.5.1'],
+['ext','Which rating has a number in front of the letter?',['Class A','Class C','Class D','Class K'],'Only Class A and B ratings carry a number for relative effectiveness.','NFPA 10-2018, 5.3.1'],
+['ext','A Class K extinguisher must show a number such as 2-K.',F,'Classes C, D and K do not need a rating number.','NFPA 10-2018, 5.3.1.2'],
+['ext','How high may the top of a 25 lb extinguisher be above the floor?',['5 ft','3 ft','3 1/2 ft','4 ft'],'40 lb gross weight or less: top no more than 5 ft above the floor.','NFPA 10-2018, 6.1.3.8.1'],
+['ext','How high may the top of a 50 lb hand-portable extinguisher be above the floor?',['3 1/2 ft','2 ft','4 ft','5 ft'],'Over 40 lb, the top is no more than 3 1/2 ft above the floor.','NFPA 10-2018, 6.1.3.8.2'],
+['ext','In a hood fire, why is the fixed system operated before the extinguisher?',['It also shuts off the heat source','It costs less to recharge afterward','It uses a stronger extinguishing agent','It is always closer to the exit'],'An extinguisher does not shut off gas or power, so the oil can light again.','NFPA 17A-2021, A.5.2.1.10.2'],
+['ext','Which extinguisher is obsolete and must be removed from service?',['One that must be inverted to operate','One with a stainless steel shell','One with a Class K rating','One with a cartridge of dry chemical'],'Any extinguisher that has to be turned upside down to work is obsolete.','NFPA 10-2018, 4.4'],
+['ext','Stored-pressure dry chemical extinguishers made in which year or earlier are removed from service?',['1984','1974','1990','2002'],'A manufacturing date of 1984 or prior means it comes out of service.','NFPA 10-2018, 4.4.1'],
+['ext','A fully sprinklered building still needs the portable extinguishers NFPA 10 calls for.',T,'The requirement for extinguishers does not depend on sprinklers or other fixed protection.','NFPA 10-2018, 6.1.1'],
+['ext','A pizza oven burns wood in a 4 ft³ firebox. Which extinguisher meets the NFPA 10 minimum?',['A 1.6 gal Class K wet chemical','A 5 lb carbon dioxide','A 10 lb Class D','A 2.5 lb BC dry chemical'],'A 2-A water type or a 1.6 gal Class K wet chemical, for fireboxes of 5 ft³ or less.','NFPA 10-2018, 6.6.3'],
+['ext','A fryer sits 45 ft from the nearest Class K extinguisher. What is wrong?',['It is farther than 30 ft','It is farther than 40 ft','It is closer than 50 ft','Nothing is wrong'],'The limit is 30 ft of travel distance.','NFPA 10-2018, 6.6.2'],
+/* port */
+['port','How often is a Class K wet chemical extinguisher hydrostatically tested?',['Every 5 years','Every 3 years','Every 6 years','Every 12 years'],'Portable wet chemical is 5 years. The 12-year interval is for fixed-system containers.','NFPA 10-2018, Table 8.3.1'],
+['port','How often does a wet chemical extinguisher get an internal examination?',['Every 5 years','Every year','Every 6 years','Every 12 years'],'Wet chemical: internal examination and hydrostatic test are both at 5 years.','NFPA 10-2018, Table 7.3.3.1'],
+['port','How often is a stored-pressure dry chemical extinguisher with a mild steel shell hydrostatically tested?',['Every 12 years','Every 3 years','Every 5 years','Every 6 years'],'6-year internal examination and 12-year hydrostatic test.','NFPA 10-2018, Table 8.3.1'],
+['port','How often is a stored-pressure dry chemical extinguisher with a mild steel shell internally examined?',['Every 6 years','Every year','Every 5 years','Every 12 years'],'Types that need a 12-year hydrostatic test are emptied and examined every 6 years.','NFPA 10-2018, 7.3.6'],
+['port','How often is a carbon dioxide extinguisher hydrostatically tested?',['Every 5 years','Every 6 years','Every 10 years','Every 12 years'],'CO₂ extinguishers are on the 5-year interval.','NFPA 10-2018, Table 8.3.1'],
+['port','What is the longest interval between extinguisher inspections?',['31 days','14 days','60 days','90 days'],'At least once per calendar month, at intervals of no more than 31 days.','NFPA 10-2018, 7.2.1.2'],
+['port','How often is extinguisher maintenance required?',['At least every year','At least every 6 months','At least every 2 years','At least every 3 years'],'At intervals of no more than 1 year, at hydrostatic test, or when an inspection calls for it.','NFPA 10-2018, 7.3.1.1'],
+['port','The person doing a monthly extinguisher inspection does not have to be certified.',T,'Inspection needs no certification. Maintenance and recharging do.','NFPA 10-2018, 7.1.2'],
+['port','A Class K extinguisher was partly discharged. What happens to the agent left inside?',['Discard it','Top it off','Filter and reuse it','Use it in a fixed system'],'Wet chemical is never reused. All remaining agent is discarded.','NFPA 10-2018, 7.8.3.11'],
+['port','When else must the agent in a Class K extinguisher be replaced?',['At the hydrostatic test interval','At each monthly inspection','Every 12 years','When the mount is moved'],'Wet chemical is discarded and replaced at the hydrostatic test interval, every 5 years.','NFPA 10-2018, 7.8.3.11.3'],
+['port','How far above operating pressure may the regulated source be set when pressurizing?',['25 psi','5 psi','50 psi','100 psi'],'No higher than 25 psi above the operating pressure.','NFPA 10-2018, 7.8.4.5.2'],
+['port','Which extinguisher does not need a service collar?',['Cartridge-operated dry chemical','Stored-pressure dry chemical after a 6-year examination','Wet chemical after a 5-year test','Stored-pressure water after its valve was removed'],'Cartridge- and cylinder-operated extinguishers are exempt.','NFPA 10-2018, 7.11.4'],
+['port','Which cylinder is condemned instead of hydrostatically tested?',['One repaired by brazing','One with a faded label','One that is 5 years old','One with a missing seal'],'Soldered, welded or brazed repairs, fire exposure, pitting and damaged threads all mean condemn.','NFPA 10-2018, 8.4.2'],
+['port','Why is all air vented before a hydrostatic test?',['Compressed air could make a failure violent','Air makes the pressure gauge read too low','Air can freeze the water in the test hose','Air dissolves the lining of the cylinder'],'Trapped gas stores energy. Water does not compress, so a failure releases very little.','NFPA 10-2018, 8.1.4'],
+['port','What is the highest temperature allowed inside the shell when drying a cylinder?',['150°F','100°F','212°F','300°F'],'Drying temperature may not exceed 150°F inside the shell.','NFPA 10-2018, 8.5.2.8'],
+['port','How often is a conductivity test done on a carbon dioxide hose?',['Every year','Every month','Every 5 years','Every 12 years'],'Annually on all carbon dioxide hose assemblies. A hose that fails is replaced.','NFPA 10-2018, 7.4'],
+['port','May a water extinguisher be converted to hold wet chemical?',['No','Yes, with a new label','Yes, after a hydrostatic test','Yes, if the shell is stainless steel'],'Extinguishers may not be converted to another type or to a different agent.','NFPA 10-2018, 7.10'],
+['port','What is done to the tamper seal during annual maintenance?',['Remove it and fit a new listed seal','Leave it in place','Cover it with tape','Replace it only if it is broken'],'The old seal comes off by operating the pull pin, and a new listed seal goes on after maintenance.','NFPA 10-2018, 7.3.2.2'],
+/* tx */
+].map((x,i)=>{const tf=!Array.isArray(x[2]);return {id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:tf?TF:x[2],a:tf?x[2]:0,e:x[3],r:x[4]}});
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=m=>/^\d/.test(m.std);
+const std=m=>isNfpa(m)?'NFPA '+m.std:m.std==='Start'?'General':m.short; /* the standard only, so an exam question gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=()=>3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+const startDrill=()=>startQuiz('drill',pickQuestions(Q,15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>{const low=y1>y2;return `<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)" stroke="#fff"/><text class="lbl" x="${x1}" y="${low?y1+22:y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${low?y1+40:y1-6}" text-anchor="${anchor}">${s}</text></a>`};
+ const SS='#c3cad0',SD='#98a2aa',DK='#2b2f33',BR='#c9a24a'; /* stainless, shaded stainless, black iron, brass */
+ const nozzle=x=>`<path d="M${x} 276 l-24 58 h48 z" fill="#5aa9e6" opacity=".28"/><path d="M${x} 214 V266" stroke="${SD}" stroke-width="4"/><rect x="${x-5}" y="264" width="10" height="12" rx="2" fill="${BR}"/>`;
+ const flame=x=>`<path d="M${x} 344 q-7 -8 0 -18 q7 10 0 18z" fill="#f28c28"/>`;
+ const feet=(a,b)=>[a,b].map(x=>`<circle cx="${x}" cy="425" r="5" fill="${DK}"/>`).join('');
+ return `<svg class="scene" viewBox="0 0 900 510" role="group" aria-label="Commercial kitchen: agent tank and manual pull on the wall, hood with filters, nozzles and fusible links over a fryer, range and griddle, grease duct with a rooftop fan, a Class K extinguisher, and a food truck outside">
+ <rect x="20" y="130" width="620" height="300" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="12" y="122" width="636" height="10" fill="var(--steel)"/>
+ <rect x="0" y="430" width="900" height="10" fill="var(--steel)"/>
+ <rect x="34" y="300" width="52" height="130" fill="#8a6a4a" stroke="${DK}"/><circle cx="78" cy="368" r="3" fill="${BR}"/><rect x="38" y="280" width="44" height="15" rx="2" fill="#1d7a3a"/><text x="60" y="292" text-anchor="middle" style="font:700 12px Barlow,sans-serif;fill:#fff">EXIT</text>
+ <rect x="96" y="340" width="18" height="24" rx="2" fill="#c8202a"/><path d="M100 355 h10" stroke="#fff" stroke-width="3"/><path d="M105 340 V212 H134" stroke="${SD}" stroke-width="3" fill="none"/>
+ <rect x="134" y="196" width="46" height="32" rx="3" fill="#c8202a"/><circle cx="148" cy="212" r="5" fill="#fff"/><rect x="149" y="228" width="16" height="14" fill="${BR}"/>
+ <rect x="136" y="240" width="42" height="104" rx="16" fill="${SS}" stroke="${SD}"/><rect x="142" y="252" width="6" height="80" rx="3" fill="#fff" opacity=".6"/><rect x="132" y="318" width="50" height="6" fill="${DK}"/><rect x="154" y="268" width="17" height="30" fill="#f5c518"/><path d="M157 275 h11 M157 281 h11 M157 287 h7" stroke="${DK}"/>
+ <path d="M165 235 H230 V184 H545 M310 184 V214 M405 184 V214 M545 184 V214" stroke="${SD}" stroke-width="5" fill="none"/>
+ <rect x="395" y="96" width="46" height="114" fill="${SD}"/><rect x="400" y="96" width="6" height="114" fill="#fff" opacity=".3"/>
+ <rect x="408" y="142" width="24" height="30" fill="${SS}" stroke="${DK}"/><circle cx="412" cy="146" r="1.5" fill="${DK}"/><circle cx="428" cy="146" r="1.5" fill="${DK}"/><circle cx="412" cy="168" r="1.5" fill="${DK}"/><circle cx="428" cy="168" r="1.5" fill="${DK}"/>
+ <rect x="384" y="104" width="68" height="18" fill="${SS}" stroke="${SD}"/><path d="M372 78 h92 l-12 26 h-68 z" fill="${SS}" stroke="${SD}"/><ellipse cx="418" cy="78" rx="46" ry="7" fill="${SD}"/>
+ <path d="M278 206 H582 L606 270 H254 Z" fill="${SS}" stroke="${SD}" stroke-width="2"/>
+ ${[330,378,426,474,522].map(x=>`<rect x="${x-21}" y="218" width="42" height="34" fill="${SD}" stroke="${DK}"/>${[0,1,2,3].map(i=>`<path d="M${x-14+i*9} 221 v28" stroke="${SS}" stroke-width="3"/>`).join('')}`).join('')}
+ ${[310,405,545].map(nozzle).join('')}
+ <path d="M278 260 H582" stroke="${DK}" stroke-width="1.5"/>${[345,456,505].map(x=>`<rect x="${x-7}" y="256" width="14" height="8" rx="2" fill="${BR}" stroke="${DK}"/>`).join('')}
+ <path d="M232 412 H590" stroke="#e0b21c" stroke-width="5"/><rect x="246" y="402" width="20" height="20" rx="3" fill="#c8202a"/><rect x="253" y="394" width="6" height="8" fill="${DK}"/>
+ <rect x="280" y="344" width="62" height="78" fill="${SS}" stroke="${SD}"/><rect x="286" y="344" width="50" height="9" fill="#d9a036"/><rect x="290" y="366" width="42" height="44" fill="${SD}"/>${feet(290,332)}
+ <rect x="356" y="346" width="92" height="76" fill="${SS}" stroke="${SD}"/><rect x="356" y="342" width="92" height="6" fill="${DK}"/><rect x="366" y="366" width="72" height="42" rx="3" fill="${DK}"/>${[374,402,430].map(flame).join('')}${feet(368,436)}
+ <rect x="464" y="346" width="120" height="76" fill="${SS}" stroke="${SD}"/><rect x="464" y="338" width="120" height="9" fill="#55595d"/>${[482,506,530,554].map(x=>`<circle cx="${x}" cy="360" r="4" fill="${DK}"/>`).join('')}${feet(478,570)}
+ <rect x="196" y="296" width="34" height="24" fill="#fff" stroke="${DK}"/><text x="213" y="315" text-anchor="middle" style="font:700 17px Barlow,sans-serif;fill:#111">K</text>
+ <rect x="202" y="346" width="22" height="58" rx="9" fill="#d8dde1" stroke="${SD}"/><rect x="209" y="336" width="8" height="11" fill="${DK}"/><path d="M204 334 h18" stroke="${DK}" stroke-width="4"/><path d="M220 338 q14 12 8 44" stroke="${DK}" stroke-width="3" fill="none"/>
+ <path d="M690 306 H836 V418 H690 Z" fill="#f3efe8" stroke="${DK}" stroke-width="2"/><path d="M836 344 h28 l20 34 v40 h-48 z" fill="#f3efe8" stroke="${DK}" stroke-width="2"/><path d="M844 352 h17 l14 25 h-31 z" fill="#9cc3dc"/>
+ <rect x="712" y="332" width="84" height="38" fill="${DK}"/><path d="M704 332 h100 l10 -13 h-120 z" fill="#c8202a"/><rect x="706" y="370" width="96" height="5" fill="${SD}"/>
+ <rect x="744" y="286" width="22" height="20" fill="${SD}"/><rect x="738" y="280" width="34" height="7" fill="${SS}" stroke="${SD}"/>
+ <rect x="816" y="322" width="12" height="15" fill="#c8202a"/><circle cx="822" cy="327" r="3" fill="#fff"/>
+ <circle cx="724" cy="418" r="14" fill="${DK}"/><circle cx="724" cy="418" r="5" fill="${SS}"/><circle cx="856" cy="418" r="14" fill="${DK}"/><circle cx="856" cy="418" r="5" fill="${SS}"/>
+ ${call('parts',20,62,157,196,'Components','NFPA 17A')}
+ ${call('fire',150,62,310,268,'Nozzles','NFPA 96')}
+ ${call('duct',366,62,384,92,'Ducts, fans','NFPA 96','end')}
+ ${call('clean',480,62,432,156,'Cleaning','NFPA 96')}
+ ${call('hood',600,62,522,232,'Hoods, filters','NFPA 96')}
+ ${call('special',770,240,762,318,'Mobile','NFPA 96','middle')}
+ ${call('sys',40,456,104,356,'Manual pull','NFPA 17A')}
+ ${call('hydro',160,456,157,334,'Recharge','NFPA 17A')}
+ ${call('ext',262,456,213,398,'Class K','NFPA 10')}
+ ${call('accept',350,456,262,414,'Gas shutoff','NFPA 17A')}
+ ${call('maint',480,456,456,262,'Fusible links','NFPA 17A')}
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor())+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>

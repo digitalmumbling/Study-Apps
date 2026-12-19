@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-type-a-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX Type A">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas Type A study</title>
+<meta name="claude:search" content="Study app for the Texas Type A fixed fire extinguishing system license test (TFM04). Lessons on NFPA 11, 12, 12A, 15, 16, 18, 25 and 2001, rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated plant scene of suppression systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas Type A study</h1>
+      <p>TFM04 fixed systems test: 50 questions, closed book, 70% to pass. Written to the editions Texas adopts in 28 TAC §34.507.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow the Texas-adopted editions: NFPA 11-2016, 12-2018, 12A-2018, 15-2017, 16-2019, 18-2021, 25-2020 and 2001-2018. Check anything you doubt in the standard itself before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txTypeA.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'basics', std:'Start', name:'Test scope, fire classes and picking the standard', ed:'TFM04 · 28 TAC Ch. 34', lesson:`
+<p>You already passed the statutes and rules test and the Type B and Type K technical tests. TFM04 is the last one. It moves from portables and kitchen hoods to <b>engineered and industrial fixed systems</b>: gas, foam and water-based.</p>
+<h3>What the test looks like</h3>
+<ul><li>50 questions, true/false or multiple choice, closed book, 70% to pass (35 correct).</li>
+<li>Questions can refer to a drawing, chart or figure.</li>
+<li>No manufacturer-specific questions, beyond equipment an NFPA standard describes in general.</li>
+<li>TDI lists six subject areas: pipe and fitting selection, testing requirements and how often, maintenance requirements and how often, general knowledge of system types, <b>identifying which NFPA standard applies</b>, and fire classification.</li></ul>
+<h3>What a Type A license lets you do</h3>
+<ul><li>Install, certify and service <b>all pre-engineered</b> fixed systems.</li>
+<li>Certify and service the installation of <b>engineered</b> fixed systems. The plans for those come from an EPL (Type PL) licensee or a professional engineer.</li>
+<li>Certify and service portable extinguishers.</li>
+<li>Prerequisite: six months on a Type B license or an apprentice permit. Your Type B or K license is inactivated when the Type A is issued.</li></ul>
+<h3>Engineered vs. pre-engineered</h3>
+<p><b>Pre-engineered</b> systems have flow rates, nozzle pressures and agent quantities set in advance by testing. The listing fixes pipe sizes, the minimum and maximum pipe lengths, the number of fittings and the nozzle types. <b>Engineered</b> systems are designed for each hazard and need individual calculations, such as flow, pressure loss and nozzle sizing.</p>
+<h3>Fire classes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Fuel</th><th>Typical fixed system</th></tr></thead><tbody>
+<tr><td>A</td><td>Ordinary combustibles: wood, paper, cloth, rubber, many plastics</td><td>Water spray, wetting agents, clean agent, CO₂ (deep-seated)</td></tr>
+<tr><td>B</td><td>Flammable and combustible liquids, greases, oil-based paints, solvents, alcohols, flammable gases</td><td>Foam, foam-water, CO₂, clean agent</td></tr>
+<tr><td>C</td><td>Energized electrical equipment</td><td>CO₂, clean agent, Halon 1301 (non-conductive agents)</td></tr>
+<tr><td>D</td><td>Combustible metals: magnesium, titanium, zirconium, sodium, lithium, potassium</td><td>Special dry powders, not water or ordinary agents</td></tr>
+<tr><td>K</td><td>Cooking appliances using vegetable or animal oils and fats</td><td>Wet chemical (your Type K material)</td></tr>
+</tbody></table></div>
+<h3>Surface vs. deep-seated fires</h3>
+<p>A <b>surface fire</b> burns at the surface and goes out quickly once the agent reaches the design concentration, as with flammable liquids. A <b>deep-seated fire</b> smolders inside a solid fuel, such as baled cotton, paper or electrical insulation. The agent has to be held at concentration much longer so the fuel can cool and does not re-ignite.</p>
+<h3>Which standard?</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Standard</th><th>Covers</th><th>Texas edition</th></tr></thead><tbody>
+<tr><td>NFPA 11</td><td>Low-, medium- and high-expansion foam</td><td>2016</td></tr>
+<tr><td>NFPA 12</td><td>Carbon dioxide systems</td><td>2018</td></tr>
+<tr><td>NFPA 12A</td><td>Halon 1301 systems</td><td>2018</td></tr>
+<tr><td>NFPA 15</td><td>Water spray fixed systems</td><td>2017</td></tr>
+<tr><td>NFPA 16</td><td>Foam-water sprinkler and foam-water spray systems</td><td>2019</td></tr>
+<tr><td>NFPA 18</td><td>Wetting agents</td><td>2021</td></tr>
+<tr><td>NFPA 25</td><td>Inspection, testing and maintenance of water-based systems</td><td>2020</td></tr>
+<tr><td>NFPA 2001</td><td>Clean agent systems (halocarbon and inert gas)</td><td>2018</td></tr>
+</tbody></table></div>
+<div class="tip">NFPA 17 (dry chemical) and 2010 (aerosol) are also adopted in Texas, but TDI does not list them as TFM04 study material. Spend your time on the eight above.</div>`,
+nums:[['Questions / passing score','50 / 70%'],['Format','Closed book, T/F or multiple choice'],['Engineered system plans by','EPL or professional engineer'],['Type A prerequisite','6 months Type B or apprentice'],['Class C','Energized electrical'],['Class D','Combustible metals']]},
+
+{id:'n12', std:'12', name:'Carbon dioxide systems', ed:'NFPA 12 · 2018', lesson:`
+<p>CO₂ puts fires out mostly by <b>diluting oxygen</b>, with some cooling. It leaves no residue and does not conduct electricity, so it is used on electrical equipment, flammable liquids, printing presses and similar hazards. At the concentrations that put out fires, <b>CO₂ kills people</b>. Most of NFPA 12's safety rules follow from that.</p>
+<h3>System types</h3>
+<ul><li><b>Total flooding:</b> fills an enclosure to a design concentration.</li>
+<li><b>Local application:</b> discharges directly onto a hazard that has no enclosure, such as a dip tank or a printing press.</li>
+<li><b>Hand hose lines</b> and standpipe systems supplied from fixed storage.</li></ul>
+<h3>Storage</h3>
+<ul><li><b>High-pressure:</b> cylinders at room temperature, about <b>850 psi at 70°F</b>.</li>
+<li><b>Low-pressure:</b> a refrigerated insulated tank held at about <b>0°F and 300 psi</b>.</li></ul>
+<h3>Total flooding design</h3>
+<ul><li>The design concentration is never less than <b>34%</b>, even when the theoretical minimum for the fuel is lower.</li>
+<li><b>Surface fires:</b> reach design concentration within <b>1 minute</b>.</li>
+<li><b>Deep-seated fires:</b> reach design concentration within <b>7 minutes</b>. The rate must still reach <b>30% within 2 minutes</b>.</li>
+<li><b>Deep-seated fires:</b> hold design concentration for at least <b>20 minutes</b>.</li></ul>
+<h3>Local application</h3>
+<ul><li>Minimum effective liquid discharge time: <b>30 seconds</b>.</li>
+<li>Fuels whose auto-ignition point is below their boiling point need <b>3 minutes</b>.</li></ul>
+<h3>Personnel safety</h3>
+<ul><li>New total flooding systems <b>shall not be installed in normally occupied enclosures</b>, with limited exceptions. Existing systems may stay if they have a lockout and a pneumatic alarm and time delay.</li>
+<li>Above <b>4%</b> CO₂, no entry without self-contained breathing apparatus (SCBA).</li>
+<li>Warning signs at entrances to protected spaces and inside them.</li>
+<li>Pre-discharge alarms, and a <b>pneumatic time delay</b> long enough for people to evacuate. A fixed 20-second minimum applies only to marine systems.</li>
+<li>A <b>lockout valve</b> on all systems (unless the space is too small to enter), <b>supervised</b> unless the AHJ waives it.</li>
+<li>The annex recommends a wintergreen odorizer. That is guidance, not a requirement.</li></ul>
+<h3>Piping</h3>
+<ul><li>Ordinary <b>cast-iron pipe</b> and ASTM A120 pipe are not permitted, and neither are <b>Class 150 lb</b> or cast-iron fittings.</li>
+<li>Furnace butt-welded ASTM A53 pipe is not permitted on high-pressure systems. It is allowed on low-pressure systems.</li>
+<li>Closed sections of pipe, such as between valves, need <b>pressure relief devices</b> (or valves that prevent liquid from being trapped). High-pressure relief is set at <b>2,400–3,000 psi</b>. Low-pressure relief is set no higher than <b>450 psi</b>.</li></ul>
+<h3>Inspection, testing and maintenance</h3>
+<ul><li><b>Monthly</b> inspection, and a thorough inspection and test by competent personnel at least <b>annually</b>.</li>
+<li>Weigh high-pressure cylinders at least <b>semiannually</b>. Refill or replace any that lost more than <b>10%</b> of net content.</li>
+<li>Cylinders are not recharged without a hydrostatic test if more than <b>5 years</b> have passed since the last one. Cylinders kept in service without discharging may stay up to <b>12 years</b> from the last test.</li>
+<li>System hoses: examined annually and hydrostatically tested every <b>5 years</b>.</li></ul>
+<div class="tip">Watch for traps on the time limits: 1 minute (surface), 7 minutes and 30% in 2 minutes (deep-seated), 20 minutes held (deep-seated), 30 seconds (local application).</div>`,
+nums:[['Minimum total flooding design concentration','34%'],['Surface fire: reach design concentration','1 minute'],['Deep-seated: reach design concentration','7 minutes'],['Deep-seated: minimum early rate','30% in 2 minutes'],['Deep-seated: hold concentration','20 minutes'],['Local application discharge','30 seconds minimum'],['High-pressure storage','≈850 psi at 70°F'],['Low-pressure storage','0°F, ≈300 psi'],['Weigh cylinders','Semiannually, >10% loss'],['Cylinder hydro before recharge','If >5 years since last test'],['Pneumatic time delay','Long enough to evacuate'],['No entry without SCBA above','4% CO₂'],['Local application, auto-ignition < boiling point','3 minutes'],['Hose hydrostatic test','Every 5 years']]},
+
+{id:'n12a', std:'12A', name:'Halon 1301 systems', ed:'NFPA 12A · 2018', lesson:`
+<p>Halon 1301 (bromotrifluoromethane) puts fires out mainly by <b>interrupting the combustion chain reaction</b>. It works at low concentrations and leaves no residue. Under the Montreal Protocol, US production stopped in <b>1994</b>, so new systems are rare. Existing systems are still maintained with recycled halon, and the test still asks about them.</p>
+<h3>Design and discharge</h3>
+<ul><li>Total flooding minimum design concentration: <b>5%</b>.</li>
+<li>Discharge time: <b>10 seconds</b> or less.</li>
+<li>Agent is <b>super-pressurized with nitrogen</b> to <b>360 psi</b> or <b>600 psi</b> at 70°F.</li></ul>
+<h3>Occupied spaces</h3>
+<ul><li>Up to <b>10%</b>: allowed in normally occupied areas when people can leave within 1 minute. If leaving takes longer, the limit is <b>7%</b>.</li>
+<li>10% to 15%: only in areas not normally occupied, where people can leave within <b>30 seconds</b>.</li>
+<li>Above 15%: breathing the agent must be prevented.</li>
+<li>5% is a floor. Many fuels need a higher design concentration.</li></ul>
+<h3>Maintenance</h3>
+<ul><li>Check containers at least <b>semiannually</b>. Refill or replace any that lost more than <b>5% of agent weight</b> or more than <b>10% of pressure</b>, adjusted for temperature.</li>
+<li>A thorough inspection and test at least <b>annually</b>.</li></ul>
+<div class="tip">Halon and halocarbon clean agents share the "5% weight / 10% pressure" rule. CO₂ uses "10% weight" because it is not super-pressurized.</div>`,
+nums:[['Minimum design concentration','5%'],['Discharge time','10 seconds'],['Nitrogen super-pressurization','360 or 600 psi at 70°F'],['Normally occupied limit','10%'],['Container check','Semiannual: >5% weight or >10% pressure'],['US production ended','1994']]},
+
+{id:'n2001', std:'2001', name:'Clean agent systems', ed:'NFPA 2001 · 2018', lesson:`
+<p>Clean agents are electrically non-conductive and leave no residue when they evaporate. NFPA 2001 covers two families:</p>
+<ul><li><b>Halocarbon agents</b>, stored as liquids. Examples: <b>HFC-227ea</b> and <b>FK-5-1-12</b>. They put fires out mainly by absorbing heat, with some chemical action.</li>
+<li><b>Inert gas agents</b>, stored as compressed gas. Examples: <b>IG-541</b> (52% nitrogen, 40% argon, 8% CO₂), <b>IG-55</b> (50% argon, 50% nitrogen), <b>IG-01</b> (argon) and <b>IG-100</b> (nitrogen). They put fires out by lowering oxygen.</li></ul>
+<h3>Design concentration safety factors</h3>
+<p>The minimum design concentration is the extinguishing concentration times a safety factor:</p>
+<ul><li>Class A surface fires: <b>1.2</b></li><li>Class B: <b>1.3</b></li><li>Class C: <b>1.35</b></li></ul>
+<h3>Discharge time</h3>
+<ul><li>Halocarbon: 95% of minimum design concentration within <b>10 seconds</b>.</li>
+<li>Inert gas: within <b>60 seconds</b>. For Class A surface fires and Class C hazards, up to <b>120 seconds</b> is allowed.</li></ul>
+<h3>Holding the concentration</h3>
+<ul><li>The enclosure must hold at least <b>85% of the design concentration</b> at the highest combustible for <b>10 minutes</b>, or long enough for emergency personnel to respond.</li>
+<li>That is why enclosure integrity matters. Inspect the enclosure at least every <b>12 months</b> for penetrations or changes that could let agent leak out. A documented administrative program can take the place of that inspection.</li></ul>
+<h3>People</h3>
+<ul><li>Halocarbon concentrations in normally occupied spaces are limited by <b>NOAEL</b> (no observed adverse effect level).</li>
+<li>Inert gas exposure limits by design concentration: below <b>43%</b>, up to 5 minutes. <b>43–52%</b>, up to <b>3 minutes</b>. <b>52–62%</b>, only in spaces not normally occupied, under 30 seconds. Above <b>62%</b>, unoccupied spaces only.</li></ul>
+<h3>Piping</h3>
+<ul><li>Cast-iron pipe and ASTM A120 pipe are not permitted, and neither are Class 150 lb or cast-iron fittings. Flexible nonmetallic pipe, tubing or hose is allowed only if approved.</li>
+<li>Pipe design pressure is the greater of the charging pressure at 70°F or <b>80% of the maximum pressure at 130°F (55°C)</b>.</li></ul>
+<h3>Inspection, testing and maintenance</h3>
+<ul><li>A thorough inspection and test by <b>qualified</b> personnel at least <b>annually</b>.</li>
+<li><b>Semiannual</b> container checks. Halocarbon: refill or replace if agent loss is over <b>5%</b> or pressure loss (temperature-adjusted) is over <b>10%</b>. Inert gas: if pressure loss is over <b>5%</b>.</li>
+<li>Hoses: examined annually and hydrostatically tested every <b>5 years</b>.</li>
+<li>DOT containers are not recharged without a retest if more than <b>5 years</b> have passed since the last test.</li></ul>`,
+nums:[['Halocarbon discharge','10 seconds'],['Inert gas discharge','60 s (120 s Class A/C)'],['Safety factor Class A','1.2'],['Safety factor Class B','1.3'],['Safety factor Class C','1.35'],['Retention','85% of design for 10 minutes'],['Enclosure inspection','Every 12 months'],['Halocarbon container check','Semiannual: >5% agent or >10% pressure'],['Inert gas container check','Semiannual: >5% pressure'],['IG-541','52% N₂ / 40% Ar / 8% CO₂'],['Pipe design basis','80% of max pressure at 130°F'],['Inert gas 43–52% exposure','3 minutes max'],['Hose hydro','Every 5 years']]},
+
+{id:'n11', std:'11', name:'Low-, medium- and high-expansion foam', ed:'NFPA 11 · 2016', lesson:`
+<p>Foam floats on a burning liquid and puts it out by <b>smothering</b> it (cutting off air), <b>suppressing vapors</b>, separating the flames from the fuel surface, and <b>cooling</b>. NFPA 11 covers foam systems from storage tank protection to high-expansion total flooding.</p>
+<h3>Expansion ratios</h3>
+<p>Expansion ratio = volume of finished foam ÷ volume of foam solution.</p>
+<ul><li><b>Low:</b> up to 20:1. Used on flammable liquids and storage tanks.</li>
+<li><b>Medium:</b> 20:1 to 200:1.</li>
+<li><b>High:</b> 200:1 to 1000:1. Used for total flooding of large volumes such as hangars, warehouses, basements and mine shafts.</li></ul>
+<h3>Concentrates</h3>
+<ul><li>Protein, fluoroprotein, <b>AFFF</b> (aqueous film-forming foam), FFFP, and synthetic concentrates for medium and high expansion.</li>
+<li><b>Alcohol-resistant (AR) concentrates</b> are needed for <b>polar solvents</b>, which are liquids that mix with water, such as alcohols and ketones. Ordinary foam breaks down on them.</li>
+<li>"3%" concentrate means 3 parts concentrate to 97 parts water. 1% and 6% concentrates work the same way.</li></ul>
+<h3>Proportioning</h3>
+<ul><li><b>In-line eductor:</b> water flowing through a venturi draws in concentrate. Sensitive to inlet pressure and back pressure.</li>
+<li><b>Pressure proportioning (bladder) tank:</b> water pressure squeezes a bladder that holds the concentrate.</li>
+<li><b>Balanced pressure:</b> a concentrate pump keeps concentrate pressure matched to water pressure.</li>
+<li><b>Around-the-pump:</b> an eductor on a bypass around the fire pump.</li></ul>
+<h3>Fixed-roof storage tanks</h3>
+<ul><li>Hydrocarbons with Type II surface outlets: minimum <b>0.10 gpm/ft²</b> of foam solution.</li>
+<li>Discharge time depends on the product: crude oil and liquids with flash points below 100°F need <b>55 minutes</b>. Flash points of 100–140°F need <b>30 minutes</b>.</li></ul>
+<div class="tip">The expansion-ratio ranges above come from the NFPA 11 annex. The mandatory definitions do not give numbers, but the ranges are what tests use.</div>
+<h3>Piping and maintenance</h3>
+<ul><li>Pipe that carries foam concentrate must not be <b>galvanized</b>, because concentrates attack zinc.</li>
+<li>Send a <b>foam concentrate sample</b> to the manufacturer or a qualified lab for quality testing at least <b>annually</b>.</li>
+<li>A thorough inspection and operating check of the system at least <b>annually</b>.</li></ul>`,
+nums:[['Low expansion','Up to 20:1'],['Medium expansion','20:1 to 200:1'],['High expansion','200:1 to 1000:1'],['3% concentrate','3 parts concentrate : 97 water'],['Fixed-roof tank rate (Type II)','0.10 gpm/ft²'],['Crude / flash point <100°F','55 minutes'],['Polar solvents need','Alcohol-resistant concentrate'],['Concentrate sample test','Annually'],['Concentrate piping','Not galvanized']]},
+
+{id:'n16', std:'16', name:'Foam-water sprinkler and spray systems', ed:'NFPA 16 · 2019', lesson:`
+<p>A foam-water system is a sprinkler or spray system that is <b>connected to a foam concentrate supply</b>. It discharges foam and water from the same sprinklers or nozzles, foam first and then water, or the reverse. These systems protect flammable-liquid hazards such as aircraft hangars, truck loading racks and flammable liquid storage rooms.</p>
+<h3>System types</h3>
+<ul><li><b>Foam-water deluge:</b> open sprinklers or nozzles, a deluge valve and a separate detection system.</li>
+<li><b>Closed-head foam-water:</b> wet pipe, dry pipe or preaction.</li>
+<li>Film-forming concentrates such as AFFF and FFFP work through standard non-air-aspirating sprinklers. Protein-based foams need air-aspirating discharge devices.</li></ul>
+<h3>Design</h3>
+<ul><li>Foam-water sprinkler systems: in no case less than <b>0.16 gpm/ft²</b> of foam solution.</li>
+<li>Foam concentrate for at least <b>10 minutes</b> of discharge. For deluge and spray systems, that covers the entire system area. For wet, dry and preaction systems, it covers the design area. It may drop to <b>7 minutes</b> where actual discharge is higher than the minimum.</li>
+<li>After the foam runs out, the system keeps discharging water.</li></ul>
+<h3>Inspection, testing and maintenance</h3>
+<ul><li>NFPA 25's chapter on foam-water sprinkler systems covers ITM. The foam-water solution concentration test is <b>annual</b>. Concentrate samples are tested as often as the <b>manufacturer recommends</b>.</li></ul>`,
+nums:[['Foam-water sprinkler density','0.16 gpm/ft² minimum'],['Foam concentrate supply','10 minutes (7 if discharge exceeds minimum)'],['Deluge: concentrate covers','Entire system area'],['ITM covered by','NFPA 25'],['Deluge type uses','Open heads + separate detection']]},
+
+{id:'n15', std:'15', name:'Water spray fixed systems', ed:'NFPA 15 · 2017', lesson:`
+<p>Water spray systems use <b>open directional nozzles</b> that discharge a set pattern, droplet size, velocity and density onto a specific hazard. They are usually supplied through an automatic <b>deluge valve</b> that a separate detection system opens. They are <b>hydraulically designed</b> for each hazard.</p>
+<h3>Four design objectives</h3>
+<ul><li><b>Extinguishment</b> of the fire</li><li><b>Control of burning</b></li><li><b>Exposure protection</b>: cooling equipment so a nearby fire does not damage it</li><li><b>Prevention of fire</b>, for example by diluting or dispersing flammable vapors</li></ul>
+<h3>Typical exposure protection densities</h3>
+<ul><li>Vessels and tanks: <b>0.25 gpm/ft²</b> over the exposed surface.</li>
+<li>Transformers: <b>0.25 gpm/ft²</b> over the projected rectangular prism.</li>
+<li>Transformers also get <b>0.15 gpm/ft²</b> on nonabsorbing ground around them.</li>
+<li>Cable trays: <b>0.30 gpm/ft²</b> for exposure protection (0.15 for extinguishment).</li></ul>
+<h3>Hardware</h3>
+<ul><li>Minimum nozzle operating pressure for <b>outdoor</b> hazards: <b>20 psi</b>. Indoor hazards use the nozzle's listed minimum.</li>
+<li><b>Main pipeline strainers</b> are required when nozzles have waterways smaller than <b>3/8 in.</b>, or when the water is likely to carry obstructive material.</li>
+<li><b>Individual nozzle strainers</b> are required when waterways are smaller than <b>3/16 in.</b></li></ul>
+<h3>Acceptance</h3>
+<ul><li>The standard says water must be applied "without delay." The annex suggests effective discharge within about 30 seconds of detection.</li>
+<li>Acceptance test: detection must operate the deluge valve within <b>40 seconds</b>. The time for water to reach the most remote nozzle is recorded.</li>
+<li>Full-flow tests confirm the spray patterns hit the hazard and the nozzles are not plugged.</li></ul>
+<div class="tip">NFPA 25 covers ITM for water spray: an annual full-flow test, flushing mainline strainers after every operation, and removing and inspecting them every 5 years.</div>`,
+nums:[['Vessel exposure density','0.25 gpm/ft²'],['Transformer density','0.25 gpm/ft²'],['Cable tray density','0.30 gpm/ft²'],['Minimum nozzle pressure (outdoor)','20 psi'],['Main strainer required below','3/8 in. waterway'],['Individual nozzle strainer below','3/16 in. waterway'],['Detection operates valve (acceptance)','Within 40 seconds']]},
+
+{id:'n18', std:'18', name:'Wetting agents', ed:'NFPA 18 · 2021', lesson:`
+<p>A wetting agent is a chemical that <b>lowers the surface tension of water</b>. The treated water spreads across surfaces and soaks into porous fuels instead of running off them. Water treated this way is called <b>wet water</b>.</p>
+<h3>Where it helps</h3>
+<ul><li><b>Deep-seated Class A</b> fires in dense or porous fuel, such as baled cotton, baled paper, coal piles, peat and sawdust.</li>
+<li>Wet water reaches the burning material faster and with less water than plain water.</li></ul>
+<h3>Rules of use</h3>
+<ul><li>Wetting agents must be <b>listed</b> and mixed at the concentration in the listing.</li>
+<li>They must be compatible with the system's materials and any other agents used with them.</li>
+<li>Systems that use wetting agents follow the matching water-based standard for design, and NFPA 25 for ITM.</li></ul>`,
+nums:[['Effect on water','Lowers surface tension'],['Treated water is called','Wet water'],['Best use','Deep-seated Class A'],['Concentration','Per the listing']]},
+
+{id:'n25', std:'25', name:'Inspection, testing and maintenance of water-based systems', ed:'NFPA 25 · 2020', lesson:`
+<p>NFPA 25 covers ITM for sprinklers, standpipes, private fire service mains, fire pumps, water tanks, <b>water spray systems</b> and <b>foam-water sprinkler systems</b>. Expect many "how often" questions.</p>
+<h3>Responsibility</h3>
+<ul><li>The <b>owner</b> (or their designated representative) is responsible for ITM.</li>
+<li>The owner assigns an <b>impairment coordinator</b> to manage impairments.</li></ul>
+<h3>Valves and gauges</h3>
+<ul><li>Control valves: <b>sealed</b> valves inspected <b>weekly</b>. <b>Locked</b> valves inspected <b>monthly</b>. <b>Electrically supervised</b> valves may be inspected <b>quarterly</b>.</li>
+<li>Main drain test: <b>annually</b>.</li>
+<li>Gauges: replace or test every <b>5 years</b> against a calibrated gauge. They must read within <b>3% of full scale</b>.</li>
+<li>Dry pipe valve: trip test <b>annually</b>, full-flow trip test every <b>3 years</b>. Deluge valve: full-flow trip test <b>annually</b>.</li></ul>
+<h3>Alarms</h3>
+<ul><li>Vane-type and pressure-switch waterflow devices: <b>semiannually</b>.</li>
+<li>Mechanical devices such as a water motor gong: <b>quarterly</b>.</li></ul>
+<h3>Sprinkler testing</h3>
+<ul><li>Standard response: test at <b>50 years</b>, then every 10 years.</li>
+<li>Fast response: at <b>20 years</b>, then every 10 years.</li>
+<li>Solder-type sprinklers rated <b>325°F or higher</b> and exposed to continuous high ambient temperatures: every <b>5 years</b>.</li>
+<li>Dry sprinklers: at <b>15 years</b>, then every 10 years. The 2020 edition changed this from 10 years.</li></ul>
+<h3>Fire pumps</h3>
+<ul><li>Diesel: no-flow test <b>weekly</b> for at least <b>30 minutes</b>.</li>
+<li>Electric: no-flow test <b>monthly</b> for at least <b>10 minutes</b> (weekly in some cases, such as high-rise buildings).</li>
+<li>Full-flow test <b>annually</b>.</li></ul>
+<h3>Piping</h3>
+<ul><li>Assess the inside of the pipe for obstructions and corrosion every <b>5 years</b>.</li></ul>
+<h3>Water spray (NFPA 15 systems)</h3>
+<ul><li>Full-flow operational test <b>annually</b>, checking spray patterns and looking for plugged nozzles.</li>
+<li>Mainline strainers: flush after every operation or flow test, and remove and inspect every <b>5 years</b>.</li></ul>
+<h3>Foam-water (NFPA 16 systems)</h3>
+<ul><li>Foam-water <b>solution concentration</b> tested <b>annually</b>.</li>
+<li>Foam <b>concentrate samples</b> tested as often as the <b>manufacturer recommends</b>.</li>
+<li>Annual operational test of the system and the proportioning equipment.</li></ul>
+<h3>Spare sprinklers</h3>
+<ul><li>At least <b>6</b> spares for under 300 sprinklers, <b>12</b> for 300 to 1,000, and <b>24</b> for over 1,000.</li></ul>
+<div class="tip">Many NFPA 25 frequencies can be changed by a documented risk analysis. The test asks for the standard's default frequencies.</div>`,
+nums:[['Sealed control valves','Weekly'],['Locked valves','Monthly'],['Electrically supervised valves','Quarterly'],['Main drain test','Annually'],['Gauges','Replace or test every 5 years, ±3%'],['Vane / pressure-switch alarm','Semiannually'],['Water motor gong','Quarterly'],['Standard-response sprinklers','50 years, then every 10'],['Fast-response sprinklers','20 years, then every 10'],['Solder-type ≥325°F, high ambient','Every 5 years'],['Dry sprinklers','15 years, then every 10'],['Foam-water solution test','Annually'],['Spare sprinklers','6 / 12 / 24'],['Diesel pump churn','Weekly, 30 minutes'],['Electric pump churn','Monthly, 10 minutes'],['Internal pipe assessment','Every 5 years'],['Dry pipe full-flow trip','Every 3 years'],['Water spray full-flow test','Annually'],['Mainline strainer removal','Every 5 years']]}
+];
+
+const TF=['True','False'];
+const Q = [
+/* basics */
+['basics','Class C fires involve:',['Combustible metals','Energized electrical equipment','Flammable liquids','Cooking oils and fats'],1,'Class C is energized electrical equipment. Once the power is off, the fire is treated by the class of the fuel that is burning.','Fire classification'],
+['basics','Magnesium, titanium and sodium fires are which class?',['Class A','Class B','Class D','Class K'],2,'Combustible metals are Class D and need special agents.','Fire classification'],
+['basics','Burning alcohols, solvents and flammable gases are Class B fires.',TF,0,'Class B covers flammable and combustible liquids, greases, solvents, alcohols and flammable gases.','Fire classification'],
+['basics','Baled paper smoldering inside the bale is an example of:',['A surface fire','A deep-seated fire','A Class D fire','A Class K fire'],1,'Smoldering inside a solid fuel is deep-seated. The agent must be held at concentration much longer.','Fire behavior'],
+['basics','Which standard covers carbon dioxide extinguishing systems?',['NFPA 11','NFPA 12','NFPA 12A','NFPA 2001'],1,'NFPA 12 covers CO₂ systems.','Selecting the standard'],
+['basics','A system using HFC-227ea or FK-5-1-12 is designed to:',['NFPA 12A','NFPA 17','NFPA 2001','NFPA 18'],2,'Halocarbon and inert gas clean agents are covered by NFPA 2001.','Selecting the standard'],
+['basics','Halon 1301 systems are covered by:',['NFPA 12','NFPA 12A','NFPA 2001','NFPA 11'],1,'NFPA 12A covers Halon 1301.','Selecting the standard'],
+['basics','Open directional nozzles protecting a propane tank from radiant heat belong under:',['NFPA 13','NFPA 15','NFPA 16','NFPA 11'],1,'Water spray fixed systems for exposure protection are covered by NFPA 15.','Selecting the standard'],
+['basics','A deluge system over a truck loading rack that discharges AFFF solution through sprinklers is covered by:',['NFPA 11','NFPA 15','NFPA 16','NFPA 18'],2,'Foam-water sprinkler and foam-water spray systems are covered by NFPA 16.','Selecting the standard'],
+['basics','High-expansion foam total flooding of an aircraft hangar is covered by:',['NFPA 11','NFPA 16','NFPA 15','NFPA 2001'],0,'Low-, medium- and high-expansion foam systems are covered by NFPA 11.','Selecting the standard'],
+['basics','Which standard covers chemicals added to water to lower its surface tension?',['NFPA 11','NFPA 15','NFPA 18','NFPA 25'],2,'Wetting agents are covered by NFPA 18.','Selecting the standard'],
+['basics','The annual full-flow test of a water spray system is required by:',['NFPA 15','NFPA 25','NFPA 72','NFPA 2001'],1,'NFPA 15 covers design and installation. NFPA 25 covers ITM of water-based systems, water spray included.','Selecting the standard'],
+['basics','The TFM04 test is open book.',TF,1,'All SFMO tests are closed book: 50 questions, 70% to pass.','TDI test information'],
+['basics','Under a Type A license, the plans for an engineered (not pre-engineered) fixed system must come from:',['Any Type A licensee','A Type B licensee','An EPL (Type PL) licensee or a professional engineer','The equipment manufacturer only'],2,'Fixed systems other than pre-engineered systems must be planned by an EPL or a PE. A Type A licensee may install, certify and service them.','28 TAC §34.511 / TDI'],
+['basics','A system with flow rates, nozzle pressures and agent quantities set by testing, and pipe limits fixed by its listing, is:',['Engineered','Pre-engineered','Local application only','Hydraulically calculated'],1,'That is the definition of a pre-engineered system. Engineered systems need individual calculations.','Definitions'],
+['basics','CO₂ and inert gas agents put fires out mainly by:',['Interrupting the chain reaction','Reducing oxygen concentration','Forming a film on the fuel','Lowering surface tension'],1,'Both work mainly by oxygen dilution. Halon works mainly by chain-breaking.','Extinguishing mechanisms'],
+
+/* NFPA 12 */
+['n12','The minimum design concentration for a CO₂ total flooding system is never less than:',['20%','30%','34%','50%'],2,'NFPA 12 sets 34% as the floor, even when the theoretical minimum for the fuel is lower.','NFPA 12-2018, total flooding'],
+['n12','For surface fires, a CO₂ total flooding system must reach design concentration within:',['30 seconds','1 minute','2 minutes','7 minutes'],1,'Surface fires: 1 minute.','NFPA 12-2018, total flooding'],
+['n12','For deep-seated fires, design concentration must be reached within:',['1 minute','2 minutes','7 minutes','20 minutes'],2,'7 minutes, at a rate that still develops 30% within 2 minutes.','NFPA 12-2018, total flooding'],
+['n12','For deep-seated fires, the CO₂ discharge rate must develop at least 30% concentration within:',['1 minute','2 minutes','5 minutes','7 minutes'],1,'30% in 2 minutes, and full design concentration in 7 minutes.','NFPA 12-2018, total flooding'],
+['n12','For deep-seated fires, the design concentration must be maintained for at least:',['5 minutes','10 minutes','20 minutes','60 minutes'],2,'At least 20 minutes, so smoldering material cools.','NFPA 12-2018, total flooding'],
+['n12','The minimum effective liquid discharge time for a CO₂ local application system is:',['10 seconds','30 seconds','1 minute','2 minutes'],1,'Local application: 30 seconds minimum.','NFPA 12-2018, local application'],
+['n12','High-pressure CO₂ cylinders should be weighed at least:',['Monthly','Quarterly','Semiannually','Every 5 years'],2,'Weigh at least semiannually.','NFPA 12-2018, ITM'],
+['n12','A high-pressure CO₂ cylinder must be refilled or replaced when net content loss exceeds:',['5%','10%','15%','20%'],1,'More than 10% loss of net content.','NFPA 12-2018, ITM'],
+['n12','A CO₂ cylinder cannot be recharged without a hydrostatic test if the last test was more than this long ago:',['3 years','5 years','10 years','12 years'],1,'More than 5 years since the last test means it needs a hydrostatic test before recharging.','NFPA 12-2018, ITM'],
+['n12','High-pressure CO₂ is stored at about:',['300 psi at 0°F','360 psi at 70°F','850 psi at 70°F','2,400 psi at 70°F'],2,'High-pressure cylinders hold about 850 psi at 70°F.','NFPA 12-2018, storage'],
+['n12','Low-pressure CO₂ storage is held at about:',['0°F and 300 psi','32°F and 600 psi','70°F and 850 psi','−20°F and 150 psi'],0,'Low-pressure storage is a refrigerated tank at about 0°F and 300 psi.','NFPA 12-2018, storage'],
+['n12','Ordinary cast-iron pipe is permitted in CO₂ systems if it is Schedule 80.',TF,1,'Cast-iron pipe is not permitted, and neither are Class 150 lb or cast-iron fittings.','NFPA 12-2018, piping'],
+['n12','Closed sections of CO₂ piping, such as between valves, must have pressure relief devices.',TF,0,'Trapped CO₂ can build dangerous pressure, so closed sections need relief.','NFPA 12-2018, piping'],
+['n12','For a land-based CO₂ system, the pneumatic time delay must be:',['Exactly 10 seconds','Long enough for people to evacuate','At least 60 seconds','Not required if signs are posted'],1,'The general rule is a delay long enough to evacuate. The fixed 20-second minimum applies only to marine systems.','NFPA 12-2018, safety'],
+['n12','A new CO₂ total flooding system may be installed in a normally occupied enclosure as long as it has a time delay.',TF,1,'New total flooding systems shall not be installed in normally occupied enclosures, apart from limited exceptions.','NFPA 12-2018, safety'],
+['n12','Above what CO₂ concentration is entry prohibited without SCBA?',['2%','4%','7.5%','34%'],1,'Above 4%.','NFPA 12-2018, safety'],
+['n12','Furnace butt-welded ASTM A53 pipe is permitted in high-pressure CO₂ systems.',TF,1,'It is not permitted on high-pressure systems, but it is allowed on low-pressure systems.','NFPA 12-2018, piping'],
+['n12','What lets a CO₂ system be locked out while people work in the protected space?',['Abort switch','Supervised lockout valve','Pressure relief device','Odorizer'],1,'NFPA 12 requires a supervised lockout valve.','NFPA 12-2018, safety'],
+['n12','CO₂ system hoses must be hydrostatically tested every:',['Year','3 years','5 years','12 years'],2,'Hoses are examined annually and hydrostatically tested every 5 years.','NFPA 12-2018, ITM'],
+['n12','A thorough inspection and test of a CO₂ system by competent personnel is required at least:',['Monthly','Semiannually','Annually','Every 5 years'],2,'Annually, with monthly inspections in between.','NFPA 12-2018, ITM'],
+['n12','CO₂ puts fires out mainly by:',['Chemical chain-breaking','Diluting oxygen','Forming an aqueous film','Lowering surface tension'],1,'Oxygen dilution, with some cooling.','NFPA 12-2018, general'],
+['n12','At total flooding concentrations, CO₂ can kill people in the protected space.',TF,0,'This is why NFPA 12 requires signs, alarms, time delays and lockout valves.','NFPA 12-2018, safety'],
+
+/* 12A */
+['n12a','A Halon 1301 total flooding system must discharge within:',['10 seconds','30 seconds','60 seconds','2 minutes'],0,'10 seconds.','NFPA 12A-2018, design'],
+['n12a','A Halon 1301 container must be refilled or replaced when it loses more than ___ of agent weight.',['2%','5%','10%','15%'],1,'More than 5% weight, or more than 10% pressure adjusted for temperature.','NFPA 12A-2018, ITM'],
+['n12a','A Halon 1301 container must be refilled or replaced when temperature-adjusted pressure loss exceeds:',['5%','10%','15%','20%'],1,'10% pressure, or 5% weight.','NFPA 12A-2018, ITM'],
+['n12a','The highest Halon 1301 concentration permitted in normally occupied areas is:',['5%','7%','10%','15%'],2,'10%, or 7% if egress takes longer than 1 minute. 10–15% is allowed only in areas not normally occupied, with egress within 30 seconds.','NFPA 12A-2018, safety'],
+['n12a','Halon 1301 concentrations between 10% and 15% are permitted only in areas not normally occupied, where egress takes no more than:',['30 seconds','1 minute','3 minutes','5 minutes'],0,'30 seconds.','NFPA 12A-2018, safety'],
+['n12a','Halon 1301 is super-pressurized with nitrogen to:',['150 or 300 psi','360 or 600 psi','850 psi','2,400 psi'],1,'360 psi or 600 psi at 70°F.','NFPA 12A-2018, storage'],
+['n12a','The minimum design concentration for Halon 1301 total flooding is:',['3%','5%','10%','34%'],1,'5%.','NFPA 12A-2018, design'],
+['n12a','Halon 1301 puts fires out mainly by:',['Oxygen dilution','Interrupting the combustion chain reaction','Cooling alone','Smothering with foam'],1,'Halon is a chemical chain-breaker. That is why it works at low concentrations.','NFPA 12A-2018, general'],
+['n12a','US production of Halon 1301 ended in 1994, but existing systems can still be maintained with recycled agent.',TF,0,'New production stopped under the Montreal Protocol. Recycled halon keeps existing systems in service.','General knowledge'],
+
+/* 2001 */
+['n2001','A halocarbon clean agent must reach 95% of minimum design concentration within:',['10 seconds','30 seconds','60 seconds','120 seconds'],0,'10 seconds for halocarbons.','NFPA 2001-2018, design'],
+['n2001','For Class B hazards, an inert gas system must reach 95% of design concentration within:',['10 seconds','30 seconds','60 seconds','120 seconds'],2,'60 seconds. Up to 120 seconds is allowed for Class A surface fires and Class C hazards.','NFPA 2001-2018, design'],
+['n2001','The safety factor applied to the extinguishing concentration for Class A surface fires is:',['1.2','1.3','1.35','1.5'],0,'Class A 1.2, Class B 1.3, Class C 1.35.','NFPA 2001-2018, design'],
+['n2001','The safety factor for Class B fuels is:',['1.2','1.3','1.35','1.5'],1,'Class B: 1.3.','NFPA 2001-2018, design'],
+['n2001','The safety factor for Class C hazards is:',['1.2','1.25','1.3','1.35'],3,'Class C: 1.35.','NFPA 2001-2018, design'],
+['n2001','During the hold time, the concentration at the highest combustible must stay at or above:',['50% of design','75% of design','85% of design','100% of design'],2,'85% of the design concentration for 10 minutes, or long enough for emergency response.','NFPA 2001-2018, design'],
+['n2001','The default minimum hold (retention) time for a clean agent enclosure is:',['1 minute','5 minutes','10 minutes','20 minutes'],2,'10 minutes, unless emergency response needs longer.','NFPA 2001-2018, design'],
+['n2001','IG-541 is a blend of:',['Argon and nitrogen only','Nitrogen, argon and carbon dioxide','HFC-227ea and nitrogen','CO₂ and Halon 1301'],1,'IG-541 is 52% nitrogen, 40% argon and 8% CO₂.','NFPA 2001-2018, agents'],
+['n2001','Which of these is an inert gas agent?',['HFC-227ea','FK-5-1-12','IG-55','HFC-125'],2,'IG-55 is 50% argon and 50% nitrogen. The others are halocarbons.','NFPA 2001-2018, agents'],
+['n2001','On a semiannual check, a halocarbon container must be refilled or replaced if agent loss exceeds:',['2%','5%','10%','15%'],1,'More than 5% agent, or more than 10% temperature-adjusted pressure.','NFPA 2001-2018, ITM'],
+['n2001','On a semiannual check, an inert gas container must be refilled or replaced if pressure loss exceeds:',['5%','10%','15%','20%'],0,'Inert gas: more than 5% pressure loss.','NFPA 2001-2018, ITM'],
+['n2001','The protected enclosure must be inspected for penetrations or changes that affect agent leakage at least every:',['6 months','12 months','3 years','5 years'],1,'Every 12 months.','NFPA 2001-2018, ITM'],
+['n2001','Clean agent system hoses must be hydrostatically tested every:',['Year','3 years','5 years','10 years'],2,'Examined annually and hydrostatically tested every 5 years.','NFPA 2001-2018, ITM'],
+['n2001','Clean agent pipe design pressure is the greater of the charging pressure at 70°F or 80% of the maximum container pressure at:',['100°F','120°F','130°F','160°F'],2,'130°F (55°C).','NFPA 2001-2018, piping'],
+['n2001','Ordinary cast-iron pipe is permitted in clean agent systems.',TF,1,'Cast-iron pipe and ASTM A120 pipe are not permitted.','NFPA 2001-2018, piping'],
+['n2001','An inert gas system with a design concentration between 43% and 52% may be used in a normally occupied space if exposure is limited to:',['30 seconds','1 minute','3 minutes','5 minutes'],2,'3 minutes. Below 43% allows 5 minutes. 52–62% is limited to spaces not normally occupied.','NFPA 2001-2018, safety'],
+['n2001','In normally occupied spaces, halocarbon concentrations are limited based on:',['LC50','NOAEL','Flash point','Expansion ratio'],1,'NOAEL means no observed adverse effect level.','NFPA 2001-2018, safety'],
+['n2001','A clean agent system must be thoroughly inspected and tested at least:',['Monthly','Quarterly','Annually','Every 5 years'],2,'At least annually.','NFPA 2001-2018, ITM'],
+
+/* NFPA 11 */
+['n11','Low-expansion foam has an expansion ratio of:',['Up to 20:1','20:1 to 200:1','200:1 to 1000:1','Over 1000:1'],0,'Low expansion is up to 20:1.','NFPA 11-2016, definitions'],
+['n11','Medium-expansion foam has an expansion ratio of:',['Up to 20:1','20:1 to 200:1','200:1 to 1000:1','Over 1000:1'],1,'20:1 to 200:1.','NFPA 11-2016, definitions'],
+['n11','High-expansion foam has an expansion ratio of:',['Up to 20:1','20:1 to 200:1','200:1 to 1000:1','1000:1 to 2000:1'],2,'200:1 to 1000:1.','NFPA 11-2016, definitions'],
+['n11','A 3% foam concentrate is mixed:',['3 parts water to 97 concentrate','3 parts concentrate to 97 water','3 gallons concentrate per minute','3 parts concentrate to 100 foam'],1,'The percentage is the concentrate share of the foam solution.','NFPA 11-2016, concentrates'],
+['n11','Foam for alcohols, ketones and other water-miscible (polar) liquids must be:',['Protein','High-expansion','Alcohol-resistant','Wetting agent'],2,'Polar solvents break down ordinary foam. Use AR-type concentrate.','NFPA 11-2016, concentrates'],
+['n11','Expansion ratio is:',['Foam solution volume ÷ concentrate volume','Finished foam volume ÷ foam solution volume','Water volume ÷ concentrate volume','Drain time ÷ discharge time'],1,'Finished foam divided by the foam solution that made it.','NFPA 11-2016, definitions'],
+['n11','The minimum foam solution rate for a fixed-roof hydrocarbon tank with Type II outlets is:',['0.05 gpm/ft²','0.10 gpm/ft²','0.16 gpm/ft²','0.25 gpm/ft²'],1,'0.10 gpm/ft².','NFPA 11-2016, storage tanks'],
+['n11','For fixed-roof tanks of crude oil, the longest minimum foam discharge time applies:',['10 minutes','25 minutes','30 minutes','55 minutes'],3,'Crude oil and flash points below 100°F: 55 minutes.','NFPA 11-2016, storage tanks'],
+['n11','A foam concentrate sample should be sent for quality testing at least:',['Monthly','Annually','Every 3 years','Every 5 years'],1,'Annually, to the manufacturer or a qualified lab. NFPA 25 has its own rule for foam-water systems: concentrate is tested at the manufacturer\'s frequency.','NFPA 11-2016, ITM'],
+['n11','Galvanized pipe is preferred for foam concentrate lines because it resists corrosion.',TF,1,'Foam concentrates attack zinc. Concentrate piping must not be galvanized.','NFPA 11-2016, piping'],
+['n11','In a bladder tank, the foam concentrate is pushed out by:',['A concentrate pump','Water pressure squeezing a bladder','A venturi on the pump suction','Nitrogen cylinders'],1,'A pressure proportioning (bladder) tank uses water pressure on a bladder full of concentrate.','NFPA 11-2016, proportioning'],
+['n11','Which proportioner uses a separate concentrate pump with pressure matched to the water supply?',['In-line eductor','Around-the-pump','Balanced pressure','Bladder tank'],2,'Balanced pressure proportioning.','NFPA 11-2016, proportioning'],
+['n11','In-line eductors are sensitive to inlet pressure and downstream back pressure.',TF,0,'Too much back pressure stops the venturi from drawing in concentrate.','NFPA 11-2016, proportioning'],
+['n11','High-expansion foam is most often used for:',['Fixed-roof tank surface application','Total flooding of large volumes such as hangars and basements','Commercial cooking hoods','Electrical cabinets only'],1,'High-expansion foam fills large spaces fast with little water.','NFPA 11-2016, high expansion'],
+
+/* NFPA 16 */
+['n16','The discharge density of a foam-water sprinkler system shall in no case be less than:',['0.10 gpm/ft²','0.16 gpm/ft²','0.25 gpm/ft²','0.30 gpm/ft²'],1,'0.16 gpm/ft² of foam solution.','NFPA 16-2019, design'],
+['n16','A foam-water system must normally have enough concentrate for at least ___ of foam discharge.',['5 minutes','10 minutes','20 minutes','55 minutes'],1,'10 minutes. That covers the entire system area for deluge and spray systems, or the design area for closed-head systems. It can drop to 7 minutes where actual discharge exceeds the minimum.','NFPA 16-2019, design'],
+['n16','For a foam-water deluge system, the 10-minute concentrate supply is based on:',['The single most remote sprinkler','The design area only','The entire system area','The largest hose stream'],2,'For deluge and spray systems, the entire system area. For wet, dry and preaction systems, the design area.','NFPA 16-2019, design'],
+['n16','A foam-water deluge system uses:',['Closed sprinklers and no detection','Open sprinklers or nozzles, a deluge valve and separate detection','Only hand hose lines','A dry pipe valve and closed sprinklers'],1,'Deluge means open heads, a deluge valve and separate detection.','NFPA 16-2019, system types'],
+['n16','After the foam concentrate runs out, a foam-water system keeps discharging water.',TF,0,'Foam-water systems discharge foam and water from the same devices.','NFPA 16-2019, definitions'],
+['n16','AFFF can be discharged through standard non-air-aspirating sprinklers.',TF,0,'Film-forming concentrates work with standard sprinklers. Protein foams need air-aspirating devices.','NFPA 16-2019, discharge devices'],
+['n16','Inspection, testing and maintenance of foam-water sprinkler systems is covered by:',['NFPA 11','NFPA 16','NFPA 25','NFPA 2001'],2,'NFPA 25 has a chapter on foam-water sprinkler ITM.','NFPA 25-2020'],
+['n16','Which hazard is a typical use for a foam-water sprinkler system?',['Data center','Aircraft hangar','Library stacks','Telephone switch room'],1,'Flammable liquid hazards such as hangars and loading racks.','NFPA 16-2019, general'],
+
+/* NFPA 15 */
+['n15','Which is NOT one of the four design objectives of a water spray system?',['Extinguishment','Control of burning','Exposure protection','Total flooding with an inert gas'],3,'The four are extinguishment, control of burning, exposure protection and prevention of fire.','NFPA 15-2017, general'],
+['n15','For outdoor hazards, the minimum water spray nozzle operating pressure is:',['7 psi','15 psi','20 psi','50 psi'],2,'20 psi. Indoor hazards use the nozzle\'s listed minimum.','NFPA 15-2017, nozzles'],
+['n15','Individual nozzle strainers are required when nozzle waterways are smaller than:',['1/8 in.','3/16 in.','3/8 in.','1/2 in.'],1,'Below 3/16 in. Main pipeline strainers are required below 3/8 in.','NFPA 15-2017, strainers'],
+['n15','Main pipeline strainers are required when nozzle waterways are smaller than:',['1/8 in.','1/4 in.','3/8 in.','1/2 in.'],2,'Below 3/8 in.','NFPA 15-2017, strainers'],
+['n15','Exposure protection density for vessels is at least:',['0.10 gpm/ft²','0.15 gpm/ft²','0.25 gpm/ft²','0.50 gpm/ft²'],2,'0.25 gpm/ft² over the exposed surface.','NFPA 15-2017, exposure protection'],
+['n15','Water spray protection density for transformers is at least:',['0.15 gpm/ft²','0.20 gpm/ft²','0.25 gpm/ft²','0.30 gpm/ft²'],2,'0.25 gpm/ft² over the projected rectangular prism.','NFPA 15-2017, transformers'],
+['n15','Water spray density for cable trays is at least:',['0.15 gpm/ft²','0.25 gpm/ft²','0.30 gpm/ft²','0.40 gpm/ft²'],2,'0.30 gpm/ft².','NFPA 15-2017, cable trays'],
+['n15','Water spray systems usually use open nozzles supplied through an automatic deluge valve opened by separate detection.',TF,0,'That is the standard arrangement.','NFPA 15-2017, general'],
+['n15','Water spray systems are hydraulically designed for the specific hazard.',TF,0,'Nozzle pattern, pressure and density are calculated for each hazard.','NFPA 15-2017, design'],
+['n15','During acceptance testing, the detection system must operate the deluge valve within:',['10 seconds','20 seconds','40 seconds','60 seconds'],2,'40 seconds. The time for water to reach the most remote nozzle is recorded.','NFPA 15-2017, acceptance'],
+['n15','Cooling a vessel so radiant heat from a nearby fire does not damage it is called:',['Extinguishment','Control of burning','Exposure protection','Prevention'],2,'Exposure protection.','NFPA 15-2017, general'],
+
+/* NFPA 18 */
+['n18','A wetting agent works by:',['Raising the boiling point of water','Lowering the surface tension of water','Forming an air-tight foam blanket','Removing oxygen chemically'],1,'Lower surface tension lets water spread and soak into porous fuel.','NFPA 18-2021'],
+['n18','Water treated with a wetting agent is called:',['Wet water','Light water','Foam solution','Treated brine'],0,'Wet water.','NFPA 18-2021, definitions'],
+['n18','Wetting agents are most useful on:',['Class D metal fires','Deep-seated Class A fires such as baled cotton','Energized electrical equipment','Polar solvent spills'],1,'They help water reach smoldering material deep in dense fuel.','NFPA 18-2021'],
+['n18','A wetting agent may be mixed at any concentration the installer chooses.',TF,1,'Wetting agents must be listed and used at the concentration in the listing.','NFPA 18-2021'],
+['n18','Wet water soaks into porous fuels better than plain water.',TF,0,'That is the purpose of a wetting agent.','NFPA 18-2021'],
+
+/* NFPA 25 */
+['n25','Who is responsible for inspection, testing and maintenance of a water-based system?',['The installing contractor','The AHJ','The property owner or designated representative','The insurance carrier'],2,'The owner.','NFPA 25-2020, responsibilities'],
+['n25','Sealed control valves must be inspected:',['Daily','Weekly','Monthly','Quarterly'],1,'Weekly. Locked or supervised valves are monthly.','NFPA 25-2020, valves'],
+['n25','Locked control valves must be inspected:',['Weekly','Monthly','Quarterly','Annually'],1,'Monthly. Electrically supervised valves may be inspected quarterly.','NFPA 25-2020, valves'],
+['n25','Electrically supervised control valves are permitted to be inspected:',['Weekly','Monthly','Quarterly','Annually'],2,'Quarterly.','NFPA 25-2020, valves'],
+['n25','A building with exactly 300 sprinklers must keep at least how many spare sprinklers?',['6','12','18','24'],1,'Under 300 needs 6. 300 to 1,000 needs 12. Over 1,000 needs 24.','NFPA 25-2020, spare sprinklers'],
+['n25','Gauges must be replaced or tested against a calibrated gauge every:',['Year','3 years','5 years','10 years'],2,'Every 5 years, within 3% of full scale.','NFPA 25-2020, gauges'],
+['n25','A gauge being checked must read within ___ of full scale of the calibrated gauge.',['1%','3%','5%','10%'],1,'3% of full scale.','NFPA 25-2020, gauges'],
+['n25','Vane-type and pressure-switch waterflow alarms must be tested:',['Monthly','Quarterly','Semiannually','Annually'],2,'Semiannually. Mechanical devices are quarterly.','NFPA 25-2020, alarms'],
+['n25','A water motor gong must be tested:',['Weekly','Monthly','Quarterly','Annually'],2,'Quarterly.','NFPA 25-2020, alarms'],
+['n25','Standard-response sprinklers are first sample-tested at:',['10 years','20 years','50 years','75 years'],2,'50 years, then every 10 years.','NFPA 25-2020, sprinklers'],
+['n25','Fast-response sprinklers are first sample-tested at:',['10 years','20 years','25 years','50 years'],1,'20 years, then every 10 years.','NFPA 25-2020, sprinklers'],
+['n25','Solder-type sprinklers rated 325°F or higher, exposed to continuous high ambient temperatures, must be sample-tested every:',['Year','5 years','10 years','20 years'],1,'Every 5 years.','NFPA 25-2020, sprinklers'],
+['n25','Under NFPA 25-2020, dry sprinklers are first sample-tested at:',['5 years','10 years','15 years','50 years'],2,'15 years, then every 10 years. The 2020 edition changed this from 10 years.','NFPA 25-2020, sprinklers'],
+['n25','A diesel fire pump no-flow test runs weekly for at least:',['10 minutes','20 minutes','30 minutes','60 minutes'],2,'30 minutes.','NFPA 25-2020, fire pumps'],
+['n25','An electric fire pump no-flow test normally runs monthly for at least:',['5 minutes','10 minutes','30 minutes','60 minutes'],1,'10 minutes. Some cases, such as high-rise buildings, need weekly tests.','NFPA 25-2020, fire pumps'],
+['n25','A fire pump full-flow test is required:',['Monthly','Semiannually','Annually','Every 5 years'],2,'Annually.','NFPA 25-2020, fire pumps'],
+['n25','An internal pipe assessment for obstructions must be done every:',['Year','3 years','5 years','10 years'],2,'Every 5 years.','NFPA 25-2020, obstruction'],
+['n25','A dry pipe valve full-flow trip test is required every:',['Year','2 years','3 years','5 years'],2,'Every 3 years. A partial trip test is annual.','NFPA 25-2020, valves'],
+['n25','Deluge valves get a full-flow trip test:',['Quarterly','Annually','Every 3 years','Every 5 years'],1,'Annually.','NFPA 25-2020, valves'],
+['n25','Water spray systems need a full-flow operational test:',['Quarterly','Annually','Every 3 years','Every 5 years'],1,'Annually, checking spray patterns and nozzles.','NFPA 25-2020, water spray'],
+['n25','Water spray mainline strainers must be removed and inspected every:',['Year','3 years','5 years','10 years'],2,'Every 5 years. Flush them after every operation or flow test.','NFPA 25-2020, water spray'],
+['n25','Water spray mainline strainers are flushed after each system operation or flow test.',TF,0,'Flush until clear after each operation or flow test.','NFPA 25-2020, water spray'],
+['n25','The foam-water solution concentration test on a foam-water sprinkler system is required:',['Monthly','Annually','Every 3 years','Every 5 years'],1,'Annually. Concentrate samples are tested as often as the manufacturer recommends.','NFPA 25-2020, foam-water'],
+['n25','Under NFPA 25, foam concentrate samples from a foam-water system are tested:',['Monthly','Every 3 years','At the frequency the manufacturer recommends','Only after a discharge'],2,'As often as the manufacturer recommends. The annual test is of the foam-water solution concentration.','NFPA 25-2020, foam-water'],
+['n25','The owner assigns an impairment coordinator to manage system impairments.',TF,0,'The impairment coordinator handles impairment procedures.','NFPA 25-2020, impairments'],
+['n25','The main drain test on a system riser is required:',['Monthly','Quarterly','Annually','Every 5 years'],2,'Annually.','NFPA 25-2020, main drain'],
+['n18','Systems that use a wetting agent are inspected and tested under which standard?',['NFPA 11','NFPA 25','NFPA 16','NFPA 2001'],1,'The system is still water-based, so NFPA 25 covers ITM.','NFPA 18-2021'],
+['n18','A coal pile is smoldering deep inside. Why does wet water work better than plain water?',['It soaks into the pile','It floats on the pile','It shuts out all the air','It freezes on contact'],0,'Lower surface tension lets the water reach the burning material.','NFPA 18-2021'],
+['n18','Where does the mixing ratio for a wetting agent come from?',['The building owner','The fire department','The water supplier','The agent\'s listing'],3,'Mix at the concentration in the listing.','NFPA 18-2021'],
+['n18','A wetting agent raises the surface tension of water so that it clings to fuel.',TF,1,'It lowers surface tension, so the water spreads and soaks in.','NFPA 18-2021'],
+['n18','Before a wetting agent goes into a system, it must be compatible with:',['The paint on the pipe','The smoke detectors','The system\'s materials','The building\'s insulation'],2,'It must also be compatible with any other agents used with it.','NFPA 18-2021'],
+['n16','When actual discharge is higher than the minimum, the foam concentrate supply may drop to no less than:',['3 minutes','5 minutes','7 minutes','9 minutes'],2,'The normal 10 minutes may drop to 7.','NFPA 16-2019'],
+['n16','For a wet pipe foam-water system, the concentrate supply is based on:',['The design area','The entire building','One sprinkler','The largest room'],0,'The design area for wet, dry and preaction. Deluge systems use the entire system area.','NFPA 16-2019'],
+['n16','Protein-based foams in a foam-water system need which discharge devices?',['Fusible-link sprinklers','Air-aspirating devices','Dry sprinklers','Gas nozzles'],1,'Only film-forming foams work through standard non-air-aspirating sprinklers.','NFPA 16-2019'],
+['n16','Some foam-water systems discharge water first and then foam.',TF,0,'The order can be foam then water, or the reverse.','NFPA 16-2019'],
+['n16','A foam-water system with closed sprinklers may be all of these except:',['Wet pipe','Dry pipe','Preaction','Deluge'],3,'Deluge systems use open sprinklers or nozzles.','NFPA 16-2019'],
+['n12a','If people need longer than 1 minute to leave a normally occupied space, Halon 1301 is limited to:',['5%','7%','10%','15%'],1,'7%. Up to 10% is allowed when they can leave within 1 minute.','NFPA 12A-2018'],
+['n12a','Halon 1301 containers are checked for agent weight and pressure at least:',['Monthly','Quarterly','Semiannually','Every 2 years'],2,'Semiannually.','NFPA 12A-2018'],
+['n12a','At Halon 1301 concentrations above 15%, people in the space must be:',['Kept from breathing the agent','Given ear protection','Out within 1 minute','Out within 2 minutes'],0,'Above 15%, breathing the agent must be prevented.','NFPA 12A-2018'],
+['n12a','New Halon 1301 is still made in the US for fire protection systems.',TF,1,'US production ended in 1994. Systems are maintained with recycled agent.','NFPA 12A-2018'],
+['n12a','A Halon 1301 container holds 100 lb when full. It must be refilled or replaced once it holds less than:',['99 lb','98 lb','95 lb','90 lb'],2,'A loss of more than 5% of agent weight. 5% of 100 lb is 5 lb.','NFPA 12A-2018'],
+['n15','Nonabsorbing ground around a protected transformer gets a water spray density of at least:',['0.05 gpm/ft²','0.10 gpm/ft²','0.15 gpm/ft²','0.25 gpm/ft²'],2,'0.15 gpm/ft² on the ground, and 0.25 on the transformer.','NFPA 15-2017'],
+['n15','Water spray meant to put out a cable tray fire is applied at no less than:',['0.15 gpm/ft²','0.30 gpm/ft²','0.45 gpm/ft²','0.60 gpm/ft²'],0,'0.15 for extinguishment, and 0.30 for exposure protection.','NFPA 15-2017'],
+['n15','Water spray can help prevent a fire by dispersing flammable vapors.',TF,0,'Prevention of fire is one of the four design objectives.','NFPA 15-2017'],
+['n15','A vessel has 400 ft² of exposed surface. At 0.25 gpm/ft², it needs at least:',['40 gpm','80 gpm','160 gpm','100 gpm'],3,'400 × 0.25 = 100 gpm.','NFPA 15-2017'],
+['n11','100 gal of foam solution makes 50,000 gal of finished foam. This is:',['Low-expansion foam','Medium-expansion foam','High-expansion foam','Not a usable foam'],2,'50,000 ÷ 100 = 500:1, which is in the 200:1 to 1000:1 range.','NFPA 11-2016'],
+['n11','How much concentrate is in 1,000 gal of 3% foam solution?',['3 gal','30 gal','300 gal','333 gal'],1,'3% of 1,000 is 30 gal. The other 970 gal is water.','NFPA 11-2016'],
+['n11','A fixed-roof tank holds a liquid with a flash point of 120°F. With Type II outlets, the minimum foam discharge time is:',['30 minutes','15 minutes','55 minutes','65 minutes'],0,'30 minutes for flash points of 100 to 140°F. Crude oil and lower flash points need 55.','NFPA 11-2016'],
+['n2001','A Class B fuel has an extinguishing concentration of 5%. The minimum design concentration is:',['5.0%','6.0%','6.5%','6.75%'],2,'5 × 1.3 = 6.5%.','NFPA 2001-2018'],
+['n2001','IG-100 is made of which gas?',['Argon','Nitrogen','Carbon dioxide','Helium'],1,'IG-100 is nitrogen. IG-01 is argon.','NFPA 2001-2018'],
+['n2001','Halocarbon clean agents put fires out mainly by:',['Absorbing heat','Lowering oxygen','Coating the fuel','Wetting the fuel'],0,'They absorb heat, with some chemical action. Inert gases lower oxygen.','NFPA 2001-2018'],
+['n12','A CO₂ cylinder holds 50 lb when full. It must be refilled or replaced once its net content falls below:',['49 lb','47.5 lb','45 lb','40 lb'],2,'A loss of more than 10%. 10% of 50 lb is 5 lb.','NFPA 12-2018'],
+['n12','A CO₂ cylinder that has not discharged may stay in service how long after its last hydrostatic test?',['5 years','10 years','12 years','20 years'],2,'Up to 12 years. A recharge after more than 5 years needs a test first.','NFPA 12-2018'],
+['n12','Local application on a fuel whose auto-ignition point is below its boiling point needs a liquid discharge of at least:',['3 minutes','30 seconds','1 minute','20 minutes'],0,'3 minutes, so the fuel can cool. Other fuels need 30 seconds.','NFPA 12-2018'],
+['n25','A building with 1,200 sprinklers keeps at least how many spares?',['6','12','18','24'],3,'24 for more than 1,000 sprinklers.','NFPA 25-2020, spare sprinklers'],
+['n25','After the first sample test at 50 years, standard-response sprinklers are tested again every:',['5 years','10 years','20 years','25 years'],1,'Every 10 years.','NFPA 25-2020, sprinkler testing'],
+['n25','Under NFPA 25, a dry pipe valve gets a trip test each year.',TF,0,'Trip tested annually, with a full-flow trip test every 3 years.','NFPA 25-2020, dry pipe valves'],
+['basics','A deep fryer fire involving vegetable oil is which class?',['Class A','Class B','Class D','Class K'],3,'Class K covers cooking appliances that use vegetable or animal oils and fats.','Fire classification'],
+['basics','Which fire needs the agent held at concentration the longest?',['Gasoline in an open pan','Baled cotton smoldering inside','A propane leak that has ignited','A thin film of solvent'],1,'A deep-seated fire needs time for the fuel to cool, or it re-ignites.','NFPA 12-2018']
+].map((x,i)=>({id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:x[2],a:x[3],e:x[4],r:x[5]}));
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=m=>/^\d/.test(m.std);
+const std=m=>isNfpa(m)?'NFPA '+m.std:m.std==='Start'?'General':m.short; /* the standard only, so an exam question gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=()=>3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+const startDrill=()=>startQuiz('drill',pickQuestions(Q,15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const cyl=(x,lbl)=>`<g><rect x="${x}" y="232" width="30" height="150" rx="14" fill="var(--red)"/><rect x="${x+4}" y="240" width="6" height="134" rx="3" fill="#fff" opacity=".22"/><rect x="${x+9}" y="218" width="12" height="16" fill="var(--ink)"/><rect x="${x+5}" y="212" width="20" height="8" rx="2" fill="var(--steel)"/></g>`;
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>`<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)"/><text class="lbl" x="${x1}" y="${y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${y1-6}" text-anchor="${anchor}">${s}</text></a>`;
+ const spray=(x)=>`<path d="M${x} 262 l-18 34 h36 z" fill="#5aa9e6" opacity=".35"/><rect x="${x-4}" y="254" width="8" height="10" fill="var(--steel)"/>`;
+ return `<svg class="scene" viewBox="0 0 900 430" role="group" aria-label="Plant scene: CO2, Halon and clean agent cylinders, water spray over a tank, a foam tank, a foam-water canopy and a sprinkler riser">
+ <rect x="0" y="388" width="900" height="42" fill="var(--line)"/>
+ <path d="M20 150 L175 108 L330 150 Z" fill="var(--steel)"/>
+ <rect x="20" y="150" width="310" height="238" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+ <path d="M60 212 V170 H270 V184" stroke="var(--steel)" stroke-width="6" fill="none"/>
+ <rect x="40" y="206" width="134" height="8" fill="var(--steel)"/>
+ ${cyl(45,'co2')}${cyl(90,'h')}${cyl(135,'ca')}
+ <path d="M262 184 h16 l6 10 h-28 z" fill="var(--ink)"/>
+ <path d="M270 196 L236 260 H304 Z" fill="#cfd8de" opacity=".55"/>
+ <circle cx="220" cy="160" r="7" fill="#fff" stroke="var(--ink)"/>
+ <rect x="210" y="282" width="40" height="104" fill="var(--ink)"/><rect x="256" y="282" width="40" height="104" fill="var(--ink)"/>
+ ${[0,1,2,3,4,5,6].map(i=>`<rect x="216" y="${292+i*13}" width="28" height="4" fill="#4cc472" opacity=".7"/><rect x="262" y="${292+i*13}" width="28" height="4" fill="#4cc472" opacity=".7"/>`).join('')}
+ <rect x="352" y="210" width="12" height="178" fill="var(--red)"/>
+ <circle cx="358" cy="262" r="13" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M358 262 l6 -7" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="344" y="300" width="28" height="18" rx="3" fill="var(--ink)"/>
+ <path d="M398 252 H572" stroke="var(--steel)" stroke-width="5"/>
+ ${[420,465,510,555].map(spray).join('')}
+ <rect x="400" y="300" width="170" height="62" rx="31" fill="#e9e6e0" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="420" y="360" width="10" height="28" fill="var(--ink)"/><rect x="540" y="360" width="10" height="28" fill="var(--ink)"/>
+ <rect x="582" y="352" width="34" height="36" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="2"/><rect x="582" y="362" width="34" height="6" fill="var(--tag)"/>
+ <path d="M630 196 L700 172 L770 196 Z" fill="var(--steel)"/>
+ <rect x="630" y="196" width="140" height="192" fill="#f3efe8" stroke="var(--ink)" stroke-width="2"/>
+ <rect x="630" y="250" width="140" height="10" fill="var(--red)"/>
+ <rect x="770" y="204" width="22" height="22" fill="var(--red)"/><path d="M792 215 h18 V388" stroke="var(--red)" stroke-width="5" fill="none"/>
+ <path d="M818 236 h76" stroke="var(--ink)" stroke-width="6"/><path d="M824 240 v148 M890 240 v148" stroke="var(--ink)" stroke-width="4"/>
+ ${[840,860,880].map(x=>`<path d="M${x} 240 l-9 22 h18 z" fill="#f2f2ea" opacity=".9"/>`).join('')}
+ <rect x="832" y="350" width="50" height="34" rx="14" fill="var(--red)"/>
+ ${call('n12',30,70,60,212,'CO₂','NFPA 12')}
+ ${call('n12a',118,70,105,212,'Halon 1301','NFPA 12A')}
+ ${call('n2001',222,70,262,186,'Clean agent','NFPA 2001')}
+ ${call('n25',360,140,358,248,'ITM','NFPA 25')}
+ ${call('n15',440,140,465,252,'Water spray','NFPA 15')}
+ ${call('n18',604,196,600,352,'Wetting agent','NFPA 18','end')}
+ ${call('n11',650,110,781,206,'Foam','NFPA 11')}
+ ${call('n16',890,110,858,236,'Foam-water','NFPA 16','end')}
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor())+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>
