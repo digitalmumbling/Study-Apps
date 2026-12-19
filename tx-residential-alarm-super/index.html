@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-residential-alarm-super-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX RAS">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas Residential Alarm Superintendent study</title>
+<meta name="claude:search" content="Study app for the Texas Residential Fire Alarm Superintendent (RAS) license test, TFM13. Lessons on NFPA 72 Chapter 29: smoke, heat and carbon monoxide alarm locations, spacing, interconnection, power supplies, control units, wireless, monitoring, testing and replacement, with rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated cutaway of a house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas Residential Alarm Superintendent study</h1>
+      <p>TFM13 fire alarm residential test: 50 questions, closed book, 70% to pass. Written to NFPA 72-2019, Chapter 29, the edition Texas adopts in 28 TAC §34.607.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow the Texas-adopted edition, NFPA 72-2019. Check anything you doubt in the standard itself before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txRAS.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'start', std:'Start', short:'The test and Chapter 29', name:'What TFM13 covers and how Chapter 29 is laid out', ed:'TFM13 · NFPA 72-2019 Ch. 29', lesson:`
+<p>The <b>Residential Fire Alarm Superintendent (RAS)</b> license has its own test, <b>TFM13, Fire Alarm Residential</b>. It covers one chapter: <b>NFPA 72 Chapter 29</b>, single- and multiple-station alarms and household signaling systems. Texas uses the <b>2019 edition</b>.</p>
+<h3>The tests for this license</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Covers</th></tr></thead><tbody>
+<tr><td>TFM13</td><td>Residential alarms, Chapter 29. This app.</td></tr>
+<tr><td>TFM11</td><td>Insurance Code Chapter 6002 and the alarm rules. It has its own app, Texas Fire Alarm Rules study.</td></tr>
+<tr><td>TFM12</td><td>Fire alarm technician test. It has its own app, Texas Fire Alarm License study. A current NICET or ESA Level II certificate can take its place.</td></tr></tbody></table></div>
+<ul><li>50 questions, closed book, 70% to pass (35 correct).</li></ul>
+<h3>What TDI says to study</h3>
+<ul><li>Type, location and spacing of detectors</li><li>How many detectors are required</li><li>Single- and multiple-station requirements</li><li>Power supplies</li><li>Maintenance and tests</li></ul>
+<h3>Chapter 29 by section</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Section</th><th>What it covers</th></tr></thead><tbody>
+<tr><td>29.1 to 29.6</td><td>Scope, purpose, signals, assumptions</td></tr><tr><td>29.7, 29.8</td><td>Where CO and smoke alarms are required</td></tr><tr><td>29.9</td><td>Power supplies</td></tr><tr><td>29.10</td><td>How equipment must perform</td></tr><tr><td>29.11</td><td>Installation and placement</td></tr><tr><td>29.12 to 29.14</td><td>Optional functions, testing, markings</td></tr></tbody></table></div>
+<div class="tip"><b>Know the distances and the power times.</b> Sections 29.8, 29.9 and 29.11 hold most of the numbers.</div>`,
+nums:[['Questions and passing score','50 questions, 70%'],['Chapter the test is based on','NFPA 72 Chapter 29'],['NFPA 72 edition Texas uses','2019'],['Section on power supplies','29.9'],['Section on smoke alarm locations','29.8'],['Section on installation','29.11'],['Section on CO alarm locations','29.7']]},
+
+{id:'basics', std:'29.1–29.6', short:'Scope and assumptions', name:'Scope, purpose and assumptions', ed:'NFPA 72-2019 · 29.1 to 29.4, 29.6', lesson:`
+<h3>What the chapter is for</h3>
+<ul><li>Warning people inside a <b>dwelling unit, guest room or suite</b> of fire or carbon monoxide so they can get out.</li>
+<li>It is about <b>life safety, not property protection</b>.</li>
+<li>It does <b>not</b> apply to <b>manufactured homes</b>. Federal HUD standards cover those.</li>
+<li>The rest of NFPA 72 does not apply unless Chapter 29 says so.</li></ul>
+<h3>Where it is used</h3>
+<p>One- and two-family homes, sleeping rooms in lodging houses, single apartments, hotel and dormitory guest rooms and suites, day-care homes, and residential board and care.</p>
+<h3>Three kinds of equipment</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Equipment</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Single-station alarm</td><td>Sensor, controls and sounder in one unit</td></tr>
+<tr><td>Multiple-station alarm</td><td>Single-station alarms that can be interconnected, so one sets off all</td></tr>
+<tr><td>Household fire alarm system</td><td>Devices connected to a <b>control unit</b></td></tr></tbody></table></div>
+<p>An <b>alarm</b> has its own sounder. A <b>detector</b> needs a control unit.</p>
+<h3>Meeting the minimum</h3>
+<ul><li>All devices must be <b>listed</b> and installed by the manufacturer's instructions.</li>
+<li>One type of equipment must meet the required minimum <b>by itself</b>. You can't count some stand-alone alarms and some system detectors together.</li>
+<li>More than the minimum is always allowed.</li></ul>
+<h3>What the code assumes</h3>
+<ul><li>Occupants can <b>save themselves</b>.</li><li>They have an <b>escape plan</b> and have practiced it.</li><li>Their way out is unobstructed along the normal path. Windows are not part of that path.</li>
+<li>People who are <b>intimate with the ignition</b> of a fire, such as smoking in bed, may not be protected.</li></ul>`,
+nums:[['Main purpose of Chapter 29','Life safety'],['Homes it does not cover','Manufactured homes'],['One unit with sensor, controls and sounder','Single-station alarm'],['A system that uses a control unit','Household fire alarm system'],['Can alarms and system detectors be combined to reach the minimum?','No, one type must meet it alone'],['Assumed ability of occupants','Self-rescue'],['Is a window part of the normal egress path?','No']]},
+
+{id:'smoke', std:'29.8.1', short:'Smoke alarm locations', name:'Where smoke alarms are required', ed:'NFPA 72-2019 · 29.8.1', lesson:`
+<h3>The three basic places</h3>
+<ul><li>In <b>every sleeping room</b> and guest room</li>
+<li><b>Outside each separate sleeping area</b>, within <b>21 ft</b> of any sleeping room door, measured along the path of travel</li>
+<li>On <b>every level</b>, including basements</li></ul>
+<h3>Other occupancies</h3>
+<ul><li>In the living area of a <b>guest suite</b>.</li><li>In the living area of a <b>residential board and care</b> home. In small facilities, every level counts except crawl spaces and unfinished attics.</li></ul>
+<h3>A door in between</h3>
+<p>If a door separates the sleeping area from the living area on the same level, put an alarm <b>on both sides</b> of it.</p>
+<h3>Large levels</h3>
+<p>When one level is over <b>1000 ft²</b>, not counting garage area, use one of these:</p>
+<ul><li>Every point on the ceiling is within <b>30 ft</b> of travel from an alarm</li><li>The equivalent of one alarm for each <b>500 ft²</b> of floor</li></ul>
+<div class="tip"><b>Example.</b> A level has 1800 ft² of living space. 1800 ÷ 500 = 3.6, so four alarms.</div>
+<p>In a great room or vaulted space open to the floor above, an alarm on the upper floor may count toward the lower floor.</p>
+<h3>Places smoke alarms don't belong</h3>
+<p>Kitchens, attics and garages are not normally recommended. They cause false alarms.</p>`,
+nums:[['Farthest an alarm may be from a sleeping room door','21 ft'],['Level size that triggers extra alarms','Over 1000 ft²'],['Floor area per alarm on a large level','500 ft²'],['Travel distance to an alarm on a large level','30 ft'],['Door between sleeping and living areas','Alarm on both sides'],['Space left out of the 1000 ft²','Garage'],['Levels that need an alarm','Every level, including basements']]},
+
+{id:'co', std:'29.7', short:'Carbon monoxide', name:'Carbon monoxide alarms and detectors', ed:'NFPA 72-2019 · 29.7', lesson:`
+<p>Carbon monoxide (CO) has <b>no color, smell or taste</b>. It comes from faulty fuel-burning appliances, fireplaces, generators, and cars in attached garages.</p>
+<h3>Where required CO alarms go</h3>
+<ul><li>Outside each separate sleeping area, within <b>21 ft</b> of any sleeping room door along the path of travel</li>
+<li>On every <b>occupiable level</b>, including basements but not attics or crawl spaces</li>
+<li>In sleeping rooms and guest rooms that contain a <b>fuel-burning appliance</b></li></ul>
+<p>Unlike smoke alarms, a CO alarm is <b>not</b> required in every bedroom.</p>
+<h3>Mounting</h3>
+<ul><li>Wall, ceiling or other location, as the manufacturer's instructions say.</li><li>Height matters little, because CO weighs about the same as air and mixes with it.</li>
+<li>Keep them away from where lead-acid batteries charge, such as a golf cart. The hydrogen can set them off.</li></ul>
+<h3>Interconnection</h3>
+<p>Where two or more CO alarms are installed, one sets off all.</p>
+<h3>Standards</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Standard</th></tr></thead><tbody><tr><td>CO alarm</td><td>UL 2034</td></tr><tr><td>CO detector on a system</td><td>UL 2075</td></tr></tbody></table></div>
+<h3>When it sounds</h3>
+<p>Move to <b>fresh air</b>, count everyone, and stay out until responders say it is safe. A CO alarm does not detect fire, and there may be no smoke when it sounds.</p>`,
+nums:[['Farthest a CO alarm may be from a sleeping room door','21 ft'],['Bedrooms that need their own CO alarm','Those with a fuel-burning appliance'],['Standard for CO alarms','UL 2034'],['Standard for CO detectors','UL 2075'],['Gas from charging batteries that can set off a CO alarm','Hydrogen'],['Levels left out for CO','Attics and crawl spaces'],['First step when a CO alarm sounds','Move to fresh air']]},
+
+{id:'signal', std:'29.5', short:'Alarm signals', name:'Alarm signals and voice messages', ed:'NFPA 72-2019 · 29.5.1 to 29.5.7', lesson:`
+<h3>Two sound patterns</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Hazard</th><th>Pattern</th></tr></thead><tbody>
+<tr><td>Fire</td><td><b>Three pulses</b>, then a pause (T3). Each pulse is 0.5 second on and 0.5 second off, then 1.5 seconds off. One cycle is about 4 seconds.</td></tr>
+<tr><td>Carbon monoxide</td><td><b>Four quick pulses</b>, then 5 seconds off (T4).</td></tr></tbody></table></div>
+<ul><li>After the first <b>4 minutes</b>, the CO pause may stretch from 5 to <b>60 seconds</b>.</li>
+<li>CO alarms must be at least <b>85 dBA at 10 ft</b>.</li>
+<li>Supplementary mechanical heat alarms don't have to use the three-pulse pattern.</li></ul>
+<h3>Adding a voice message</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>Fire</th><th>CO</th></tr></thead><tbody>
+<tr><td>Cycles before a longer message</td><td>8 or more</td><td>6 or more</td></tr>
+<tr><td>Longest message</td><td>10 seconds</td><td>10 seconds</td></tr>
+<tr><td>Cycles after each message</td><td>2 or more</td><td>2 or more</td></tr>
+<tr><td>Short message in the pause</td><td>Fits in the 1.5 seconds</td><td>Fits in the 5 seconds</td></tr></tbody></table></div>
+<h3>Where the signal sounds</h3>
+<ul><li>Any smoke alarm sets off <b>all</b> the alarms in the home.</li>
+<li>Signals stay <b>inside that one dwelling unit</b>, unless the AHJ allows more. A burnt dinner shouldn't clear the building.</li>
+<li>Remote annunciation is allowed.</li></ul>`,
+nums:[['Fire signal pattern','Three pulses (T3)'],['CO signal pattern','Four pulses (T4)'],['Loudness of a CO alarm','85 dBA at 10 ft'],['Longest voice message','10 seconds'],['T3 cycles before a longer voice message','8'],['T4 cycles before a longer voice message','6'],['Cycles after each voice message','2'],['Pause that ends each T3 cycle','1.5 seconds']]},
+
+{id:'hear', std:'29.5.8', short:'Hearing loss', name:'Alarms for people with hearing loss', ed:'NFPA 72-2019 · 29.5.8 to 29.5.11', lesson:`
+<h3>Who has to speak up</h3>
+<p>People with hearing loss, or someone for them, must <b>tell whoever supplies or installs the equipment</b>. The special rules apply where the law requires them or where the equipment is provided voluntarily for someone with hearing loss.</p>
+<h3>Mild to severe hearing loss</h3>
+<p>Use a <b>low-frequency</b> sound in the sleeping room:</p>
+<ul><li>A square wave, or equal, at <b>520 Hz</b>, plus or minus 10%</li>
+<li>Loud enough <b>at the pillow</b> to reach the greatest of:<ul><li><b>75 dBA</b></li><li><b>15 dB</b> above the average sound in the room</li><li><b>5 dB</b> above the loudest sound lasting 60 seconds</li></ul></li></ul>
+<div class="tip"><b>Example.</b> The average room level is 62 dBA and the loudest sound lasting 60 seconds is 70 dBA. Compare 75, 62 + 15 = 77 and 70 + 5 = 75. The signal needs 77 dBA at the pillow.</div>
+<h3>Moderately severe to profound hearing loss</h3>
+<p>Use <b>both</b>:</p>
+<ul><li><b>Visual</b> appliances (strobes)</li><li><b>Tactile</b> appliances, such as a bed shaker</li></ul>
+<h3>Strobe power and timing</h3>
+<ul><li>A strobe used with a single- or multiple-station alarm does <b>not</b> need standby power.</li>
+<li>Tactile and audible devices in the home don't have to be synchronized.</li></ul>`,
+nums:[['Frequency for mild to severe hearing loss','520 Hz'],['Minimum level at the pillow','75 dBA'],['Over the average room sound','15 dB'],['Over the loudest sound lasting 60 seconds','5 dB'],['For profound hearing loss','Visual and tactile appliances'],['Common tactile appliance','Bed shaker'],['Standby power for a strobe with an alarm','Not required']]},
+
+{id:'inter', std:'29.11.2', short:'Interconnection', name:'Interconnecting alarms', ed:'NFPA 72-2019 · 29.8.2, 29.11.2', lesson:`
+<p>Where two or more smoke or heat alarms are installed in a home, <b>any one must set off all of them</b>. Mechanically powered heat alarms are the exception. The same idea applies to CO alarms.</p>
+<h3>How many can be connected</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Interconnecting wire or radio</th><th>Most devices</th><th>Of those, smoke alarms</th></tr></thead><tbody>
+<tr><td><b>Not</b> supervised</td><td>18</td><td>12</td></tr><tr><td>Supervised</td><td>64</td><td>42</td></tr></tbody></table></div>
+<ul><li>The manufacturer's limit applies if it is <b>lower</b>.</li>
+<li>Above these limits, install a household fire alarm system.</li></ul>
+<h3>Other rules</h3>
+<ul><li>Alarms from <b>different makers</b> can be connected only if listed as compatible with that model.</li>
+<li>When smoke and CO alarms are connected, each must give the <b>right sound for the hazard</b> or stay silent.</li>
+<li>One fault in the interconnecting wire must not stop any alarm from working <b>as a single station</b>.</li>
+<li>Pressing <b>test</b> on one alarm must sound them all.</li></ul>
+<h3>Connecting other devices</h3>
+<ul><li>A sprinkler <b>waterflow switch</b> may be connected to set off the alarms.</li>
+<li>Smoke alarms may be connected to a control unit in the home. One alarm must then start an alarm signal at the control unit.</li>
+<li>A fault in the wiring to another device must not stop the individual alarms.</li></ul>
+<div class="tip"><b>18 and 12, 64 and 42.</b> Unsupervised first, supervised second. Total first, smoke alarms second.</div>`,
+nums:[['Most devices, unsupervised','18'],['Most smoke alarms, unsupervised','12'],['Most devices, supervised','64'],['Most smoke alarms, supervised','42'],['Mixing brands','Only if listed as compatible'],['One fault in the interconnection','Each alarm still works by itself'],['Pressing test on one alarm','All of them sound'],['Alarm that needn’t be interconnected','Mechanically powered heat alarm']]},
+
+{id:'power', std:'29.9.1', short:'Alarm power', name:'Power for smoke, heat and CO alarms', ed:'NFPA 72-2019 · 29.9.1, 29.9.2, 29.9.4 to 29.9.9', lesson:`
+<h3>Ways to power an alarm</h3>
+<ul><li>House power <b>plus a secondary source</b></li><li>A sealed battery that can't be replaced, good for <b>10 years</b></li><li>A replaceable battery alone, only where the law <b>specifically permits</b> it</li><li>A spring-wound mechanism on a listed single-station alarm, with a visible sign when it runs down</li></ul>
+<h3>How long the backup lasts</h3>
+<p><b>7 days</b> of normal standby, then <b>4 minutes</b> of fire alarm. A CO alarm needs <b>12 hours</b> of alarm instead of 4 minutes.</p>
+<h3>Battery-only alarms</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Sealed battery</th><th>Replaceable battery</th></tr></thead><tbody>
+<tr><td>Life</td><td>10 years</td><td>1 year, with weekly testing</td></tr>
+<tr><td>Low battery chirp</td><td colspan="2">At least once a minute for 7 days</td></tr>
+<tr><td>Left in it when the chirp starts</td><td colspan="2">4 minutes of fire alarm, or 12 hours of CO</td></tr>
+<tr><td>Extra</td><td>Chirp may be silenced up to 12 hours</td><td>Visible sign when the battery is removed</td></tr></tbody></table></div>
+<h3>House power</h3>
+<ul><li>A <b>dedicated branch circuit</b>, or the <b>unswitched</b> part of a lighting or power circuit. No wall switch may turn it off.</li>
+<li>On an <b>AFCI or GFCI</b> circuit, the alarm must have secondary power.</li>
+<li>A visible power-on light.</li>
+<li>Equipment meant for installation by someone who isn't a qualified electrician runs on <b>30 volts or less</b>, power limited.</li>
+<li>A cord-connected unit needs a <b>restraint at the plug</b>, unless it has standby power and a trouble signal for lost AC.</li>
+<li>Losing or restoring power may not cause an alarm longer than <b>2 seconds</b>.</li></ul>
+<h3>Rechargeable batteries</h3>
+<ul><li>Recharge within <b>48 hours</b> on a circuit that can't be switched off.</li><li>Within <b>4 hours</b> on one that can.</li></ul>`,
+nums:[['Standby time for an alarm’s secondary power','7 days'],['Fire alarm time after standby','4 minutes'],['CO alarm time after standby','12 hours'],['Life of a sealed battery','10 years'],['Life of a replaceable battery used alone','1 year'],['Low battery signal','Once a minute for 7 days'],['Voltage limit if not installed by an electrician','30 volts'],['Longest false alarm when power drops or returns','2 seconds'],['Recharge time on a circuit that can’t be switched off','48 hours'],['Recharge time on a circuit that can','4 hours']]},
+
+{id:'syspow', std:'29.9.3', short:'System power', name:'Power for household alarm systems', ed:'NFPA 72-2019 · 29.9.3', lesson:`
+<p>A household system with a control unit has different battery times from a stand-alone alarm. Learn them side by side.</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Stand-alone alarms</th><th>Household system</th></tr></thead><tbody>
+<tr><td>Standby</td><td>7 days</td><td><b>24 hours</b></td></tr>
+<tr><td>Then fire alarm</td><td>4 minutes</td><td>4 minutes</td></tr>
+<tr><td>Or CO alarm</td><td>12 hours</td><td>12 hours</td></tr></tbody></table></div>
+<h3>Two sources</h3>
+<ul><li><b>Primary:</b> commercial light and power.</li><li><b>Secondary:</b> a <b>rechargeable battery</b>.</li></ul>
+<h3>The battery</h3>
+<ul><li>Recharges automatically, within <b>48 hours</b>.</li>
+<li>Is supervised. Removing it, disconnecting it or running it low gives a trouble signal you can <b>hear and see</b>.</li>
+<li>Gives a trouble signal before it is too weak to sound an alarm.</li></ul>
+<h3>The AC supply</h3>
+<ul><li>Must carry the whole system under any load with the battery <b>disconnected or dead</b>.</li><li>No switch other than a circuit breaker may cut it off.</li></ul>
+<h3>Wireless CO devices</h3>
+<p>The control unit's battery doesn't need 12 hours of CO alarm if the wireless CO detectors and sounders have their own power for 24 hours of standby and 12 hours of alarm.</p>
+<div class="tip"><b>Alarm: 7 days. System: 24 hours.</b> Both end with 4 minutes of fire alarm.</div>`,
+nums:[['Standby time for a household system','24 hours'],['Fire alarm time after standby','4 minutes'],['CO alarm time after standby','12 hours'],['Secondary source for a system','Rechargeable battery'],['Time to recharge the battery','48 hours'],['Trouble signal when the battery is removed','Audible and visible'],['AC supply with the battery dead','Still runs the whole system']]},
+
+{id:'equip', std:'29.10.1', short:'Detectors', name:'Detector types and listings', ed:'NFPA 72-2019 · 29.10.1 to 29.10.5', lesson:`
+<h3>Two kinds of smoke sensing</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Usually faster on</th><th>Cooking</th></tr></thead><tbody>
+<tr><td>Ionization</td><td>Flaming fires</td><td>More false alarms</td></tr><tr><td>Photoelectric</td><td>Smoldering fires</td><td>Fewer false alarms</td></tr></tbody></table></div>
+<p>Either type meets the code. Nobody can predict which fire will happen, so using both gives more protection.</p>
+<h3>Product standards</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Standard</th></tr></thead><tbody>
+<tr><td>Smoke alarm</td><td>UL 217</td></tr><tr><td>System smoke detector</td><td>UL 268</td></tr><tr><td>CO alarm</td><td>UL 2034</td></tr><tr><td>CO detector</td><td>UL 2075</td></tr></tbody></table></div>
+<h3>Heat alarms and heat detectors</h3>
+<ul><li>Must be listed for at least <b>50 ft</b> spacing.</li>
+<li>Fixed-temperature rating: at least <b>25°F above</b> the normal room temperature, and no more than <b>50°F above</b> the highest expected temperature.</li>
+<li>They are a supplement. The required alarms are smoke alarms, because smoke nearly always shows up before enough heat does.</li></ul>
+<div class="tip"><b>Example.</b> A furnace room is normally 90°F and reaches 100°F at most. The rating must be at least 90 + 25 = 115°F and no more than 100 + 50 = 150°F. A 135°F detector fits.</div>
+<h3>All devices</h3>
+<ul><li>If a short-life part fails, the unit must show <b>trouble</b> without a test.</li>
+<li>Every alarm needs a handy way for the <b>occupant to test</b> it.</li>
+<li>A CO test signal must be <b>the same</b> as its alarm signal, and its trouble signal must be different.</li></ul>`,
+nums:[['Standard for smoke alarms','UL 217'],['Standard for system smoke detectors','UL 268'],['Least listed spacing for a heat detector','50 ft'],['Heat rating above normal temperature','At least 25°F'],['Heat rating above highest expected temperature','No more than 50°F'],['Usually faster on flaming fires','Ionization'],['Usually faster on smoldering fires','Photoelectric'],['Fewer cooking false alarms','Photoelectric']]},
+
+{id:'panel', std:'29.10.6', short:'Control units', name:'Control units and combination systems', ed:'NFPA 72-2019 · 29.10.6, 29.10.7', lesson:`
+<h3>The control unit</h3>
+<ul><li>Comes back by itself when <b>power returns</b>.</li>
+<li><b>Locks in</b> on an alarm, so it keeps sounding until reset. Smoke detection circuits don't have to lock in.</li>
+<li>Any reset switch is <b>momentary</b>, so it can't be left in reset.</li>
+<li>Complies with a product standard such as <b>UL 985</b> (household units), UL 1730 or UL 864.</li></ul>
+<h3>Silencing</h3>
+<ul><li><b>Trouble</b> can be silenced only with a key, a locked cabinet or equal protection, and a <b>light stays on</b> until the trouble is fixed.</li>
+<li><b>Alarm</b> silencing needs the same protection, a visible sign that it is silenced, and a switch that returns by itself.</li>
+<li><b>Remote</b> reset or silence from off the property is blocked for at least <b>4 minutes</b> after the alarm starts.</li></ul>
+<h3>Watching the wiring</h3>
+<p>A <b>single open or single ground</b> that stops devices from working must give a trouble signal.</p>
+<h3>Combination systems</h3>
+<p>Fire, CO and burglar alarm often share one panel.</p>
+<ul><li>Order of signals: <b>fire, then CO, then everything else</b>.</li>
+<li>Fire takes over even if another signal started first.</li>
+<li>One sounder may serve all of them if each signal is <b>distinct</b>.</li>
+<li>A fault in the burglar part must not affect the fire part.</li></ul>`,
+nums:[['First signal priority','Fire'],['Second signal priority','Carbon monoxide'],['Remote silence blocked for at least','4 minutes'],['What “locks in” means','Alarm stays on until reset'],['Circuits that needn’t lock in','Smoke detection circuits'],['Type of reset switch','Momentary'],['Standard for household control units','UL 985'],['Sharing one sounder','Allowed if signals are distinct']]},
+
+{id:'radio', std:'29.10.8', short:'Wireless', name:'Wireless systems and alarms', ed:'NFPA 72-2019 · 29.10.8', lesson:`
+<h3>Two kinds of wireless</h3>
+<p>A <b>supervised</b> wireless system has a control unit that checks on its devices. <b>Nonsupervised</b> wireless alarms talk to each other without those checks.</p>
+<h3>Supervised systems</h3>
+<ul><li>Each transmitter checks in at least every <b>80 minutes</b>.</li>
+<li>If a device is lost for more than <b>4 hours</b>, the control unit shows a trouble signal that stays on (latches).</li>
+<li>Each transmitter serves <b>one initiating device</b>. That device may send more than one type of alarm, such as smoke and CO.</li>
+<li>Losing any <b>one repeater</b> must not cut off any device.</li></ul>
+<h3>Nonsupervised wireless alarms</h3>
+<ul><li>Must reach <b>100 ft</b> indoors.</li>
+<li>Must respond within <b>20 seconds</b> of the first alarm.</li>
+<li>Stay in alarm <b>as long as</b> the first alarm does.</li>
+<li>Fire signals come before all others.</li>
+<li>One failed radio must not stop the others.</li></ul>
+<h3>Why it helps</h3>
+<p>Wireless alarms let you interconnect an older home <b>without opening walls</b>.</p>
+<div class="tip"><b>Keep the two lists apart.</b> 80 minutes and 4 hours are for supervised systems. 100 ft and 20 seconds are for nonsupervised alarms.</div>`,
+nums:[['Longest time between check-ins','80 minutes'],['Lost signal that causes trouble','Over 4 hours'],['Devices per transmitter','1'],['Indoor range of nonsupervised alarms','100 ft'],['Longest response delay','20 seconds'],['How long linked alarms keep sounding','As long as the first one'],['Effect of losing one repeater','None, others carry the signal']]},
+
+{id:'monitor', std:'29.10.9', short:'Monitoring', name:'Monitoring by a supervising station', ed:'NFPA 72-2019 · 29.10.9', lesson:`
+<p>NFPA 72 does <b>not require</b> a home system to be monitored. If it is, these rules apply. They are lighter than the rules for commercial systems.</p>
+<h3>What gets sent</h3>
+<ul><li>At least a <b>general alarm</b>. Trouble and supervisory signals are allowed too.</li>
+<li>Smoke alarms can't report by themselves. Their signals go through a <b>household alarm system</b>.</li></ul>
+<h3>Verifying an alarm</h3>
+<p>The station may call the home before calling the fire department, as long as it doesn't delay the report by more than <b>90 seconds</b>.</p>
+<h3>Communicators</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Rule</th></tr></thead><tbody>
+<tr><td>DACT (phone line)</td><td><b>One</b> phone line and <b>one</b> receiver number. Test signal at least <b>monthly</b>.</td></tr>
+<tr><td>Other, such as cellular or internet</td><td>One technology and <b>one path</b>. <b>24 hours</b> of standby power. A failed path must be reported at the station and the home within <b>7 days</b>.</td></tr></tbody></table></div>
+<ul><li>A dedicated cellular connection may be the <b>only</b> path.</li><li>The manufacturer programs the system to test its communication at least <b>monthly</b>.</li></ul>
+<h3>Keypad fire button</h3>
+<p>Starting a fire alarm from a keypad takes <b>two</b> actions, at the same time or one after the other. That helps prevent accidental alarms.</p>`,
+nums:[['Longest verification delay','90 seconds'],['Phone lines needed for a DACT','1'],['Communication test','Monthly'],['Report a failed path within','7 days'],['Standby power for a cellular or internet communicator','24 hours'],['Actions to start a keypad fire alarm','2'],['Least signal sent off site','General alarm'],['Is monitoring required by NFPA 72?','No']]},
+
+{id:'mount', std:'29.11.3', short:'Mounting smoke alarms', name:'Mounting smoke alarms on ceilings and walls', ed:'NFPA 72-2019 · 29.11.1, 29.11.3', lesson:`
+<h3>By ceiling shape</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Surface</th><th>Where the alarm goes</th></tr></thead><tbody>
+<tr><td>Flat ceiling</td><td>Anywhere on it, even close to the wall</td></tr>
+<tr><td>Wall</td><td>Within <b>12 in.</b> of the ceiling</td></tr>
+<tr><td>Peaked ceiling</td><td>Within <b>36 in.</b> horizontally of the peak, but not within <b>4 in.</b> vertically of it</td></tr>
+<tr><td>Sloped ceiling, over 1 ft in 8 ft</td><td>Within <b>36 in.</b> of the high side, but not within <b>4 in.</b> of the wall there</td></tr>
+<tr><td>Tray ceiling</td><td>On the highest part, or on the sloped part within <b>12 in.</b> down from it</td></tr></tbody></table></div>
+<h3>Stairs and basements</h3>
+<ul><li>No door or other obstruction may keep smoke rising in the stairs from reaching the alarm.</li>
+<li>In a basement, put it on the <b>basement ceiling near the stairs</b>.</li></ul>
+<h3>Hot or cold surfaces</h3>
+<p>Under a poorly insulated ceiling or on an outside wall, use an <b>inside wall</b>. With radiant heat in the ceiling, a wall is better too. A layer of hot or cold air can keep smoke away.</p>
+<h3>All equipment</h3>
+<ul><li>Supported on its own, <b>not by its wires</b>.</li><li>Placed so jarring or vibration won't set it off.</li><li>Wired by <b>NFPA 70 Article 760</b>.</li></ul>
+<h3>What you leave with the owner</h3>
+<ul><li>Instruction booklet with typical layouts, and how and when to test and maintain it</li><li>Help with making an <b>escape plan</b></li><li>Where to get service, and how to get batteries and other regular parts within <b>2 weeks</b></li><li>When to replace the alarms</li></ul>`,
+nums:[['Wall-mounted smoke alarm','Within 12 in. of the ceiling'],['Peaked ceiling, across from the peak','Within 36 in.'],['Peaked ceiling, down from the peak','At least 4 in.'],['Slope that counts as sloped','Over 1 ft in 8 ft'],['Tray ceiling','Highest part, or within 12 in. down'],['Basement smoke alarm','Basement ceiling near the stairs'],['Poorly insulated ceiling','Use an inside wall'],['Wiring rules','NFPA 70 Article 760'],['Time to get replacement parts','Within 2 weeks']]},
+
+{id:'avoid', std:'29.11.3.4', short:'Places to avoid', name:'Keeping smoke alarms away from false alarms', ed:'NFPA 72-2019 · 29.11.3.4', lesson:`
+<p>An alarm that keeps going off for no reason gets unplugged. These distances prevent that.</p>
+<h3>Cooking</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Distance from a fixed cooking appliance</th><th>What is allowed</th></tr></thead><tbody>
+<tr><td>Under 10 ft</td><td>No smoke alarm, unless listed for use near cooking</td></tr>
+<tr><td>10 to 20 ft</td><td>Photoelectric, or one with a silence button</td></tr>
+<tr><td>Over 20 ft</td><td>Any type</td></tr></tbody></table></div>
+<ul><li><b>Small homes:</b> photoelectric may go more than <b>6 ft</b> away, if the kitchen is open to the next space and the 10 ft rule would block a <b>required</b> alarm.</li>
+<li>Since <b>January 1, 2022</b>, alarms from 6 to 20 ft away must be listed to resist cooking false alarms.</li>
+<li>Distance is measured along the path smoke would flow, not through walls.</li></ul>
+<h3>The 36 in. rules</h3>
+<p>Keep smoke alarms at least <b>36 in.</b> horizontally from:</p>
+<ul><li>The door of a <b>bathroom</b> with a shower or tub</li><li><b>Supply registers</b> of forced-air heating or cooling, and out of the direct airflow</li><li>The <b>blade tips of a ceiling fan</b>, unless the room makes that impossible</li></ul>
+<h3>Temperature</h3>
+<ul><li>Not where it can go below <b>40°F</b> or above <b>100°F</b>.</li><li>Not in <b>unfinished attics or garages</b>.</li><li>Stay within the manufacturer's humidity limits too.</li></ul>`,
+nums:[['No smoke alarm this close to a stove','Within 10 ft'],['Allowed 10 to 20 ft from a stove','Photoelectric, or a silence button'],['Photoelectric exception for small homes','More than 6 ft'],['Distance from a bathroom door','36 in.'],['Distance from a supply register','36 in.'],['Distance from fan blade tips','36 in.'],['Temperature range','40 to 100°F'],['Any type allowed beyond','20 ft from a stove']]},
+
+{id:'heat', std:'29.11.4', short:'Placing heat detectors', name:'Placing heat alarms and heat detectors', ed:'NFPA 72-2019 · 29.11.4', lesson:`
+<p>Heat alarms aren't part of the required minimum. They are useful where smoke alarms don't work well, such as kitchens, garages, attics and furnace rooms.</p>
+<h3>The dead air space</h3>
+<p>Heat has trouble reaching the corner where the wall meets the ceiling. So heat detectors go:</p>
+<ul><li>On the ceiling, at least <b>4 in. from the wall</b>, or</li><li>On the wall, with the top <b>4 to 12 in. below the ceiling</b></li></ul>
+<p>This is different from smoke alarms, which no longer need the 4 in. on flat ceilings.</p>
+<h3>Spacing</h3>
+<ul><li>Stay within the <b>listed spacing</b> on smooth ceilings.</li><li>The distance to a wall is <b>half</b> the spacing.</li><li>The center of the ceiling is the best place for a single detector.</li></ul>
+<h3>Sloped ceilings</h3>
+<ul><li>With more than 1 ft of rise in 8 ft, the detector goes within <b>36 in. of the peak</b>.</li><li>Measure the spacing of the others <b>horizontally</b>, not along the slope.</li></ul>
+<h3>Open joists</h3>
+<ul><li>Mount on the <b>bottom of the joists</b>, not up between them.</li><li>Across the joists, use no more than <b>half</b> the listed spacing. Along the joists, use the full spacing.</li></ul>
+<div class="tip"><b>Example.</b> A detector listed for 50 ft goes under open wood joists. Along the joists: 50 ft apart, 25 ft from the wall. Across them: 50 ÷ 2 = 25 ft apart and 25 ÷ 2 = 12.5 ft from the wall.</div>
+<h3>Hot or cold surfaces</h3>
+<p>Same as smoke alarms. Use an inside wall.</p>`,
+nums:[['Heat detector on a ceiling','At least 4 in. from the wall'],['Heat detector on a wall','4 to 12 in. below the ceiling'],['Sloped ceiling','Within 36 in. of the peak'],['Spacing across open joists','Half the listed spacing'],['Mounting on open joists','On the bottom of the joists'],['Spacing on a slope','Measured horizontally'],['50 ft detector across joists, to the wall','12.5 ft']]},
+
+{id:'test', std:'29.13', short:'Testing and replacing', name:'Testing, maintenance and replacement', ed:'NFPA 72-2019 · 29.13, 14.4.5, 14.4.6', lesson:`
+<h3>How often</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Equipment</th><th>Test</th></tr></thead><tbody>
+<tr><td>Single- and multiple-station alarms</td><td>At least <b>monthly</b></td></tr>
+<tr><td>Household fire alarm system</td><td>At least <b>once a year</b></td></tr>
+<tr><td>Household CO detection system</td><td>By a qualified technician at least every <b>3 years</b></td></tr></tbody></table></div>
+<p>Always follow the manufacturer's instructions, and <b>restore to normal</b> after every alarm or test.</p>
+<h3>Who can do it</h3>
+<p>The <b>occupant counts as qualified</b> to test and maintain the equipment in their own home, once they have the manufacturer's information. The <b>installing contractor</b> must give the customer that information <b>in writing</b> when a system is finished.</p>
+<h3>When to replace</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Replace when</th></tr></thead><tbody>
+<tr><td>Any alarm</td><td>It fails a test</td></tr>
+<tr><td>Smoke alarm</td><td><b>10 years</b> from the date of <b>manufacture</b></td></tr>
+<tr><td>CO alarm</td><td>End-of-life signal, or the maker's replacement date</td></tr>
+<tr><td>Combination smoke and CO</td><td>End-of-life signal or 10 years from manufacture, whichever is <b>first</b></td></tr></tbody></table></div>
+<p>The manufacturer's instructions can change the 10 years. Batteries are replaced by those instructions too.</p>
+<div class="tip"><b>Count from the date of manufacture,</b> not the day it was installed. The date is on the outside of the alarm.</div>`,
+nums:[['Test single- and multiple-station alarms','Monthly'],['Test a household fire alarm system','Yearly'],['Technician test of a household CO system','Every 3 years'],['Replace a smoke alarm','10 years from manufacture'],['Replace a CO alarm','End-of-life signal or maker’s date'],['Who may test a home’s own alarms','The occupant'],['After each alarm or test','Restore to normal'],['Who gives the owner written information','Installing contractor']]},
+
+{id:'marks', std:'29.14', short:'Markings and extras', name:'Markings, instructions, records and optional functions', ed:'NFPA 72-2019 · 29.11.6, 29.12, 29.14', lesson:`
+<h3>On every alarm</h3>
+<ul><li>Maker's name, address and <b>model number</b></li><li>Proof of <b>listing</b></li><li>Electrical rating</li><li>Operating, test and service instructions</li><li>What the lights and sounds mean, and how alarm differs from trouble</li><li>Smoke sensitivity, in percent per foot obscuration</li><li><b>Date of manufacture on the outside</b>: year in four digits, month in letters, day in two digits</li></ul>
+<p>If there isn't room, the operating and service instructions may go in the booklet instead.</p>
+<h3>Extra on CO alarms</h3>
+<ul><li>A statement that it is <b>not suitable as a fire detector</b></li><li>A warning that CO has no color, smell or taste</li><li>What to do in an emergency</li><li>The recommended <b>replacement date</b></li></ul>
+<h3>On a household control unit</h3>
+<ul><li>Maker, model and listing</li><li>Labels next to each light, switch and meter</li><li>Instructions, and a reference to the wiring diagram and homeowner's manual</li></ul>
+<h3>Records</h3>
+<p>If the AHJ asks for a form, use NFPA 72's record of completion for <b>household</b> alarms, named in <b>7.8.2(3)</b>.</p>
+<h3>Optional functions</h3>
+<p>Home fire equipment may also:</p>
+<ul><li>Notify the fire department, directly or through a monitoring company</li><li>Watch other safety systems, such as sprinklers</li><li>Warn of fuel gas or toxic gas</li><li>Sound for a <b>burglar alarm</b></li></ul>`,
+nums:[['Where the manufacture date goes','Outside of the alarm'],['Date format','Year, month in letters, day'],['Statement on a CO alarm','Not suitable as a fire detector'],['Units for smoke sensitivity','Percent per foot obscuration'],['Form for household alarm records','7.8.2(3)'],['When a record form is needed','When the AHJ requires it'],['Optional functions allowed','Monitoring, gas, burglar, sprinkler']]}
+];
+
+/* ---------- questions ----------
+   [lesson, question, [right, wrong, wrong, wrong] or T/F, why, reference]. Choices are shuffled on screen.
+   Saved progress is keyed to list position, so add new questions at the end. */
+const TF=['True','False'];const T=0,F=1;
+const Q = [
+["start","Which chapter of NFPA 72 covers alarms in homes?",["Chapter 29","Chapter 17","Chapter 18","Chapter 26"],"Chapter 29 covers single- and multiple-station alarms and household signaling systems.","NFPA 72-2019, Ch. 29"],
+["start","Which edition of NFPA 72 does Texas adopt?",["2019","2013","2016","2022"],"The Texas alarm rules list NFPA 72-2019.","28 TAC §34.607"],
+["start","Which section of Chapter 29 covers power supplies?",["29.9","29.7","29.8","29.11"],"Section 29.9 sets the power and battery times.","NFPA 72-2019, 29.9"],
+["start","Which section of Chapter 29 covers installation and placement?",["29.11","29.5","29.9","29.13"],"Section 29.11 has the ceiling, wall and distance rules.","NFPA 72-2019, 29.11"],
+["start","Which section of Chapter 29 covers how many smoke alarms are required and where?",["29.8","29.6","29.10","29.14"],"Section 29.8 is detection and notification.","NFPA 72-2019, 29.8"],
+["start","Other chapters of NFPA 72 apply to a home only where Chapter 29 says so.",T,"Chapter 29 stands alone unless it points to another chapter.","NFPA 72-2019, 29.1.3"],
+["start","Which section of Chapter 29 covers markings on equipment?",["29.14","29.2","29.7","29.10"],"The last section lists markings and instructions.","NFPA 72-2019, 29.14"],
+["start","What is usually the source of the requirement to put alarms in a given building?",["Another law, code or standard","The alarm manufacturer's catalog","The monitoring company","The insurance agent"],"Chapter 29 says alarms go where other laws, codes or standards require them.","NFPA 72-2019, 29.1.2"],
+["basics","What is the main purpose of Chapter 29?",["Life safety of occupants","Protecting property","Speeding up insurance claims","Reducing false dispatches"],"The chapter covers the life safety of occupants, not property.","NFPA 72-2019, 29.1.5"],
+["basics","Which home does Chapter 29 leave out?",["A manufactured home","A duplex","A condominium","A rented house"],"Federal HUD standards cover manufactured homes.","NFPA 72-2019, 29.1.4"],
+["basics","What does Chapter 29 assume about the occupants?",["They can save themselves","They are awake","A neighbor will help them","They know how to use an extinguisher"],"The chapter assumes occupants are capable of self-rescue.","NFPA 72-2019, 29.6.1.1"],
+["basics","Chapter 29 assumes the occupants have an escape plan.",T,"The escape plan and an unobstructed route are both assumed.","NFPA 72-2019, 29.6.2.1"],
+["basics","Someone falls asleep while smoking in bed and starts a fire. What does Chapter 29 assume about that person?",["The alarms may not protect them","The nearest alarm will protect them","A heat alarm will protect them","A bed shaker will protect them"],"People intimate with the ignition are not assumed to be protected.","NFPA 72-2019, 29.6.1.2"],
+["basics","Which unit has the sensor, controls and sounder all in one?",["Single-station alarm","System smoke detector","Notification appliance","Control unit"],"A single-station alarm is complete in one unit.","NFPA 72-2019, 3.3.269"],
+["basics","What makes a household fire alarm system different from multiple-station alarms?",["It uses a control unit","It uses batteries","It has more than one sounder","It includes smoke sensing"],"A household system signals through a fire alarm control unit.","NFPA 72-2019, 3.3.111.2"],
+["basics","A house needs six smoke alarms. It has three stand-alone alarms and three system smoke detectors in the other spots. Is the minimum met?",["No, one type must meet it alone","Yes, there are six devices","Yes, if they are the same brand","No, system detectors never count"],"The minimum must be met independently by alarms or by system detectors.","NFPA 72-2019, 29.3.3"],
+["basics","Extra alarms beyond the required minimum are not allowed.",F,"More alarms or detectors are always permitted.","NFPA 72-2019, 29.3.3"],
+["basics","Is a bedroom window part of the normal path of egress?",["No","Yes, on the first floor","Yes, if it opens fully","Yes, if it has a ladder"],"Windows and other means of escape are not part of the normal path.","NFPA 72-2019, A.29.6.2.3"],
+["basics","Besides being installed by the manufacturer's instructions, home alarm equipment must be:",["Approved or listed for the purpose","Made entirely in the United States","Sold by a license holder","Less than one year old"],"All devices must be approved or listed for their intended purpose.","NFPA 72-2019, 29.3.1"],
+["basics","System smoke detectors and sounders may be used in place of the required smoke alarms.",T,"A fire alarm system may meet the same requirements.","NFPA 72-2019, 29.8"],
+["basics","What must a remote annunciator for home alarms do?",["Identify the hazard correctly","Sound at 85 dBA","Call the fire department","Shut off the gas"],"Remote annunciation is allowed if it properly identifies the hazard.","NFPA 72-2019, 29.4"],
+["smoke","Within what travel distance of a sleeping room door must the hall smoke alarm be?",["21 ft","10 ft","30 ft","50 ft"],"The alarm outside a sleeping area goes within 21 ft of any sleeping room door.","NFPA 72-2019, 29.8.1.1(2)"],
+["smoke","Where is a smoke alarm required in a one-story, three-bedroom house with one sleeping area?",["In each bedroom and outside the sleeping area","In the hall only","In each bedroom only","In the kitchen, the hall and the garage"],"Every sleeping room needs one, plus one outside the sleeping area. The hall alarm can also serve the level.","NFPA 72-2019, 29.8.1.1"],
+["smoke","A two-story house has a basement. On how many levels is a smoke alarm required?",["3","1","2","None"],"Every level counts, including the basement.","NFPA 72-2019, 29.8.1.1(3)"],
+["smoke","A level of a house has more than how much floor area before extra smoke alarms are needed?",["1000 ft²","500 ft²","1500 ft²","2000 ft²"],"Above 1000 ft², 29.8.1.3 adds coverage.","NFPA 72-2019, 29.8.1.3"],
+["smoke","On a level over 1000 ft², how much floor area may each smoke alarm cover?",["500 ft²","250 ft²","750 ft²","900 ft²"],"One option is the equivalent of one alarm for each 500 ft².","NFPA 72-2019, 29.8.1.3.1"],
+["smoke","On a level over 1000 ft², every point on the ceiling may be within what travel distance of a smoke alarm instead of counting by area?",["30 ft","15 ft","21 ft","50 ft"],"The other option is 30 ft of travel.","NFPA 72-2019, 29.8.1.3.1"],
+["smoke","One level has 2200 ft² of living space. By the area method, how many smoke alarms does it need?",["5","3","4","9"],"2200 ÷ 500 = 4.4, rounded up to 5.","NFPA 72-2019, 29.8.1.3.1"],
+["smoke","A level has 1400 ft², which includes a 450 ft² garage. Do the rules for large levels apply?",["No, only 950 ft² counts","Yes, 1400 ft² counts","Yes, garages count double","Only if the garage is heated"],"Garage area is left out, so the level is under 1000 ft².","NFPA 72-2019, 29.8.1.3"],
+["smoke","A door separates the hall outside the bedrooms from the living room. Where do smoke alarms go?",["On both sides of the door","On the bedroom side only","On the living room side only","In the door frame"],"Alarms go on both sides when a door separates the two areas.","NFPA 72-2019, 29.8.1.2"],
+["smoke","The 21 ft to a sleeping room door is measured in a straight line through walls.",F,"It is measured along the path of travel.","NFPA 72-2019, 29.8.1.1(2)"],
+["smoke","A house has bedrooms at each end, more than 60 ft apart. What is needed outside the bedrooms?",["An alarm outside each sleeping area","One alarm halfway between them","One alarm in the kitchen","No alarm outside the bedrooms"],"Each separate sleeping area needs its own alarm outside it.","NFPA 72-2019, 29.8.1.1(2)"],
+["smoke","A vaulted living room opens to the second floor. May the upper alarm count toward the lower floor?",["Yes, it may be counted","No, alarms never count twice","Only if it is a heat alarm","Only if it is battery powered"],"An upper alarm protecting a great room may be part of the lower floor's protection.","NFPA 72-2019, 29.8.1.3.2"],
+["smoke","Where else is a smoke alarm required in a hotel guest suite besides the sleeping rooms?",["The living area","The bathroom","The closet","The balcony"],"The living area of a guest suite needs one.","NFPA 72-2019, 29.8.1.1(5)"],
+["smoke","Which level is left out for smoke alarms in a small board and care home?",["An unfinished attic","A basement","A second floor","A finished attic bedroom"],"Crawl spaces and unfinished attics are left out.","NFPA 72-2019, 29.8.1.1(4)"],
+["co","What is the limit on travel distance from a sleeping room door to the required CO alarm?",["21 ft","5 ft","15 ft","40 ft"],"CO alarms outside sleeping areas use the same 21 ft.","NFPA 72-2019, 29.7.1.1(1)"],
+["co","Which bedroom needs its own CO alarm?",["One with a gas fireplace","One over 200 ft²","One on the second floor","One with no window"],"Sleeping rooms with installed fuel-burning appliances need one.","NFPA 72-2019, 29.7.1.1(3)"],
+["co","A CO alarm is required in every bedroom.",F,"Only bedrooms with fuel-burning appliances need their own.","NFPA 72-2019, 29.7.1.1"],
+["co","On which level is a CO alarm NOT required?",["The attic","The basement","The first floor","The second floor"],"Attics and crawl spaces are left out.","NFPA 72-2019, 29.7.1.1(2)"],
+["co","How high should a CO alarm be mounted?",["As its instructions say","Always on the ceiling","Always near the floor","Always at eye level"],"It goes on the wall, ceiling or elsewhere, as the manufacturer specifies.","NFPA 72-2019, 29.7.1.2"],
+["co","Why does mounting height matter little for a CO alarm?",["CO mixes evenly with air","CO sinks to the floor","CO always rises with heat","CO sticks to the walls"],"CO has about the same density as air and mixes with it.","NFPA 72-2019, A.29.7.1.2"],
+["co","Which standard applies to single-station CO alarms?",["UL 2034","UL 217","UL 268","UL 985"],"CO alarms comply with UL 2034.","NFPA 72-2019, 29.10.3.1"],
+["co","Which standard applies to a CO detector connected to a control unit?",["UL 2075","UL 217","UL 268","UL 1730"],"System CO detectors comply with UL 2075.","NFPA 72-2019, 29.10.3.2"],
+["co","Why keep a CO alarm away from where a golf cart charges?",["Hydrogen can set it off","The charger blocks its radio","The cart's lights set it off","Battery acid melts the case"],"CO sensors also react to hydrogen from charging lead-acid batteries.","NFPA 72-2019, A.29.7"],
+["co","A home has three CO alarms. One senses CO. What should happen?",["All three sound","Only that one sounds","The two nearest sound","The gas shuts off"],"Two or more CO alarms must be interconnected.","NFPA 72-2019, 29.7.2"],
+["co","What should occupants do first when a CO alarm sounds?",["Move to fresh air","Take the battery out","Turn up the furnace fan","Look for flames"],"The first step is fresh air, then account for everyone.","NFPA 72-2019, A.29.10.9.2"],
+["co","You can smell carbon monoxide before it is dangerous.",F,"CO has no color, smell or taste.","NFPA 72-2019, A.29.7"],
+["signal","What pattern tells occupants to evacuate for a fire?",["Three pulses, then a pause","Four quick pulses, then a pause","One steady tone","Two slow pulses, then a pause"],"The fire signal is the three-pulse temporal pattern.","NFPA 72-2019, 29.5.1"],
+["signal","What pattern does a CO alarm use?",["Four pulses, then a pause","Three pulses, then a pause","One steady tone","A rising siren"],"CO alarms use the four-pulse T4 signal.","NFPA 72-2019, 29.5.3.2"],
+["signal","How loud must a CO alarm be at 10 ft?",["85 dBA","65 dBA","75 dBA","110 dBA"],"The minimum rating is 85 dBA at 10 ft.","NFPA 72-2019, 29.5.3.1"],
+["signal","How long is the pause at the end of each three-pulse cycle?",["1.5 seconds","0.5 second","5 seconds","10 seconds"],"After the third pulse there is a 1.5-second pause.","NFPA 72-2019, A.29.5.1"],
+["signal","After 4 minutes of alarm, how long may the pause in a CO signal become?",["60 seconds","10 seconds","30 seconds","120 seconds"],"The 5-second pause may change to 60 seconds.","NFPA 72-2019, 29.5.3.2"],
+["signal","What is the longest a voice message may interrupt the fire signal?",["10 seconds","4 seconds","20 seconds","30 seconds"],"A message may interrupt the signal for no more than 10 seconds.","NFPA 72-2019, 29.5.5"],
+["signal","How many three-pulse cycles must sound before a 10-second voice message?",["8","2","4","6"],"The message must follow at least eight cycles.","NFPA 72-2019, 29.5.5"],
+["signal","How many four-pulse CO cycles must sound before a 10-second voice message?",["6","2","4","8"],"CO equipment needs at least six cycles first.","NFPA 72-2019, 29.5.6"],
+["signal","How many cycles must sound between one long voice message and the next?",["2","1","4","8"],"At least two cycles go between messages, for fire and for CO.","NFPA 72-2019, 29.5.5, 29.5.6"],
+["signal","A smoke alarm sounds in one apartment. Where should the required alarms sound?",["Only in that apartment","In every apartment","On that floor","In the hallway only"],"Signals stay within the dwelling unit unless the AHJ allows otherwise.","NFPA 72-2019, 29.8.2.2"],
+["signal","A supplementary mechanically powered heat alarm must use the three-pulse signal.",F,"Supplementary mechanical heat alarms are exempt unless the law requires it.","NFPA 72-2019, 29.5.2"],
+["signal","A short voice message may fit inside the 1.5-second pause of the fire signal.",T,"That is one of the two ways to add voice.","NFPA 72-2019, 29.5.5(1)"],
+["hear","What frequency is the low-frequency alarm signal?",["520 Hz","120 Hz","1000 Hz","3100 Hz"],"The signal has a fundamental frequency of 520 Hz, plus or minus 10%.","NFPA 72-2019, 29.5.10.1"],
+["hear","What is the lowest sound level allowed at the pillow for someone with mild to severe hearing loss?",["75 dBA","60 dBA","65 dBA","85 dBA"],"It must be at least 75 dBA, or more where the room is loud.","NFPA 72-2019, 29.5.10.1"],
+["hear","A bedroom averages 65 dBA. How loud must the low-frequency signal be at the pillow, based on that average?",["80 dBA","70 dBA","75 dBA","90 dBA"],"65 + 15 = 80 dBA, which is more than 75.","NFPA 72-2019, 29.5.10.1"],
+["hear","A bedroom averages 50 dBA, and its loudest sound lasting 60 seconds is 74 dBA. How loud must the signal be at the pillow?",["79 dBA","65 dBA","75 dBA","89 dBA"],"Compare 75, 50 + 15 = 65 and 74 + 5 = 79. The greatest is 79.","NFPA 72-2019, 29.5.10.1"],
+["hear","What does a person with profound hearing loss need in the bedroom?",["Visual and tactile appliances","A louder smoke alarm","A second smoke alarm","A low-frequency alarm only"],"Both are required for moderately severe to profound hearing loss.","NFPA 72-2019, 29.5.10.2"],
+["hear","Which is a tactile appliance?",["A bed shaker","A strobe","A chime","A keypad"],"A tactile appliance is one you feel.","NFPA 72-2019, A.29.5.10.2"],
+["hear","Who is responsible for telling the installer about a hearing loss?",["The party with hearing loss","The installer's supervisor","The fire marshal","The manufacturer"],"Hearing loss is often not apparent, so that party must advise others.","NFPA 72-2019, 29.5.9"],
+["hear","A strobe connected to a smoke alarm must have its own battery backup.",F,"It isn't required to have secondary power.","NFPA 72-2019, 29.9.6"],
+["hear","The strobe, bed shaker and sounder in a home must be synchronized.",F,"Signals from notification appliances don't have to be synchronized.","NFPA 72-2019, 29.5.11"],
+["hear","Low-frequency alarms may be provided voluntarily, even where no law requires them.",T,"The performance rules apply to voluntary installations too.","NFPA 72-2019, 29.5.10.1"],
+["inter","How many devices may be interconnected when the connection is NOT supervised?",["18","12","42","64"],"The limit is 18, of which 12 can be smoke alarms.","NFPA 72-2019, 29.11.2.1"],
+["inter","How many smoke alarms may be interconnected when the connection is NOT supervised?",["12","8","18","42"],"Of the 18 devices, 12 can be smoke alarms.","NFPA 72-2019, 29.11.2.1"],
+["inter","How many devices may be interconnected when the connection is supervised?",["64","18","42","100"],"The limit is 64, of which 42 can be smoke alarms.","NFPA 72-2019, 29.11.2.1"],
+["inter","How many smoke alarms may be interconnected when the connection is supervised?",["42","12","18","64"],"Of the 64 devices, 42 can be smoke alarms.","NFPA 72-2019, 29.11.2.1"],
+["inter","A large home needs 15 smoke alarms. The wiring between them is not supervised. Is that allowed?",["No, the limit is 12 smoke alarms","Yes, the limit is 18 devices","Yes, if they are all one brand","No, the limit is 10 smoke alarms"],"Only 12 of the 18 devices can be smoke alarms.","NFPA 72-2019, 29.11.2.1"],
+["inter","A manufacturer allows 10 alarms on its interconnect wire. How many may you connect?",["10","12","18","As many as fit"],"You may not go over the manufacturer's number.","NFPA 72-2019, 29.11.2.1(1)"],
+["inter","When may alarms from two manufacturers be interconnected?",["When listed as compatible","When the wires match","When both are new","Never"],"They must be listed as compatible with the specific model.","NFPA 72-2019, 29.11.2.1(4)"],
+["inter","A smoke alarm is interconnected with a CO alarm. The CO alarm senses CO. What may the smoke alarm do?",["Give the CO signal or stay silent","Give the fire signal","Sound one long steady tone","Chirp once a minute"],"Each must give the right response for the hazard, or stay silent.","NFPA 72-2019, 29.11.2.1(5)"],
+["inter","The wire between two alarms is cut. What must still work?",["Each alarm by itself","Nothing until it is repaired","Only the first alarm","Only the battery chirp"],"A single fault must not stop single-station operation.","NFPA 72-2019, 29.11.2.2"],
+["inter","What should happen when you press test on one interconnected alarm?",["Every alarm sounds","Only that alarm sounds","The panel dials out","The next alarm sounds"],"The test feature must operate all interconnected notification appliances.","NFPA 72-2019, 29.11.2.4"],
+["inter","A sprinkler waterflow switch may be connected to set off a home's multiple-station alarms.",T,"Chapter 29 allows it for alarms and for household systems.","NFPA 72-2019, 29.10.7.8.4"],
+["inter","Which alarm does NOT have to be interconnected?",["Mechanically powered heat alarm","Battery powered smoke alarm","Hard-wired smoke alarm","Wireless smoke alarm"],"Mechanically powered single-station heat alarms are the exception.","NFPA 72-2019, 29.8.2.1.1"],
+["power","A hard-wired smoke alarm loses house power. How long must its backup run it before an alarm?",["7 days","24 hours","48 hours","30 days"],"Secondary power gives 7 days of standby, then 4 minutes of alarm.","NFPA 72-2019, 29.9.1"],
+["power","After standby, how long must a smoke alarm's backup be able to sound the alarm?",["4 minutes","1 minute","15 minutes","30 minutes"],"Fire alarms need 4 minutes.","NFPA 72-2019, 29.9.1"],
+["power","After standby, how long must a CO alarm's backup be able to sound the alarm?",["12 hours","4 minutes","1 hour","24 hours"],"CO alarms need 12 continuous hours.","NFPA 72-2019, 29.9.1"],
+["power","How long must a sealed, nonreplaceable battery power a smoke alarm?",["10 years","1 year","5 years","7 years"],"The battery must meet all power needs for at least 10 years.","NFPA 72-2019, 29.9.2"],
+["power","How long must a replaceable battery last when it is an alarm's only power?",["1 year","6 months","3 years","10 years"],"It must last at least 1 year, including weekly testing.","NFPA 72-2019, 29.9.7"],
+["power","How often must a low battery signal sound?",["Once a minute","Once every 5 minutes","Once an hour","Once a day"],"It sounds at least once every minute for 7 days.","NFPA 72-2019, 29.9.2, 29.9.7"],
+["power","For how many days must the low battery signal keep sounding?",["7","1","3","30"],"The trouble signal lasts 7 consecutive days.","NFPA 72-2019, 29.9.2, 29.9.7"],
+["power","Which circuit may feed hard-wired smoke alarms?",["The unswitched part of a lighting circuit","The switched part of a lighting circuit","A lamp outlet run by a wall switch","A circuit on a light timer"],"A dedicated circuit or the unswitched part of a shared circuit is allowed.","NFPA 72-2019, 29.9.4(4)"],
+["power","An alarm is on a circuit with AFCI protection. What must it have?",["Secondary power","A strobe","A separate breaker panel","A cord and plug"],"Alarms on AFCI or GFCI circuits need secondary power.","NFPA 72-2019, 29.9.4(5)"],
+["power","What is the highest voltage for equipment meant to be installed by someone other than a qualified electrician?",["30 volts","12 volts","48 volts","120 volts"],"The source can't exceed 30 volts and must be power limited.","NFPA 72-2019, 29.9.4(2)"],
+["power","House power comes back on and an alarm sounds briefly. What is the longest that is allowed?",["2 seconds","5 seconds","10 seconds","60 seconds"],"Loss or return of power can't cause an alarm longer than 2 seconds.","NFPA 72-2019, 29.9.4(6)"],
+["power","An alarm's rechargeable battery is fed from a circuit that a wall switch can turn off. How soon must it recharge?",["4 hours","12 hours","24 hours","48 hours"],"A switchable circuit may not stay on long, so the limit is 4 hours.","NFPA 72-2019, 29.9.5(3)"],
+["power","An alarm's rechargeable battery is fed from a circuit that only a breaker can turn off. How soon must it recharge?",["48 hours","4 hours","12 hours","7 days"],"The limit is 48 hours when the circuit can't be switched off.","NFPA 72-2019, 29.9.5(3)"],
+["power","How long may the low battery signal of a sealed-battery alarm be silenced?",["Up to 12 hours","Up to 1 hour","Up to 7 days","It can't be silenced"],"The trouble signal may be silenced for up to 12 hours.","NFPA 72-2019, 29.9.2(6)"],
+["power","A replaceable battery may always be an alarm's only power source.",F,"It is allowed only where battery primary power is specifically permitted.","NFPA 72-2019, 29.9.1(4)"],
+["syspow","How long must the battery of a household fire alarm system run it in standby?",["24 hours","4 hours","60 hours","7 days"],"A system needs 24 hours of standby, then 4 minutes of fire alarm.","NFPA 72-2019, 29.9.3(2)"],
+["syspow","After 24 hours of standby, how long must a household system's battery sound a fire alarm?",["4 minutes","5 minutes","15 minutes","12 hours"],"The fire alarm time is 4 minutes.","NFPA 72-2019, 29.9.3(2)"],
+["syspow","After 24 hours of standby, how long must a household system's battery sound a CO alarm?",["12 hours","4 minutes","30 minutes","24 hours"],"CO needs 12 hours of alarm.","NFPA 72-2019, 29.9.3(2)"],
+["syspow","What is the secondary power source for a household system?",["A rechargeable battery","A nonrechargeable battery","A generator","A second house circuit"],"The secondary source is a rechargeable battery.","NFPA 72-2019, 29.9.3(1)"],
+["syspow","Within what time must a household system's battery recharge?",["48 hours","4 hours","12 hours","72 hours"],"It must recharge within 48 hours.","NFPA 72-2019, 29.9.3(4)"],
+["syspow","A homeowner unplugs the battery in the alarm panel. What must happen?",["An audible and visible trouble signal","A fire alarm signal in every room","A trouble light only","Nothing until AC power fails"],"The battery is supervised, and its loss gives both kinds of signal.","NFPA 72-2019, 29.9.3(3)"],
+["syspow","A system's AC supply must run it under full load with the battery dead.",T,"The primary supply must carry any load with the battery disconnected or discharged.","NFPA 72-2019, 29.9.4(7)"],
+["syspow","Which has the longer required standby time?",["A hard-wired smoke alarm","A household system","A cellular communicator","They are all the same"],"Alarms need 7 days. Systems and communicators need 24 hours.","NFPA 72-2019, 29.9.1, 29.9.3"],
+["syspow","What is the primary power source for a household system?",["Commercial light and power","A rechargeable battery","A solar panel","The phone line"],"The primary source uses commercial light and power.","NFPA 72-2019, 29.9.3(1)"],
+["syspow","How many independent power sources must a household system have?",["2","1","3","4"],"It needs a primary and a secondary source.","NFPA 72-2019, 29.9.3(1)"],
+["equip","Which standard applies to smoke alarms?",["UL 217","UL 268","UL 864","UL 2034"],"UL 217 covers single- and multiple-station smoke alarms.","NFPA 72-2019, 29.10.2"],
+["equip","Which standard applies to smoke detectors on a fire alarm system?",["UL 268","UL 217","UL 985","UL 2075"],"UL 268 covers system smoke detectors.","NFPA 72-2019, 29.10.2"],
+["equip","What is the least spacing a home heat detector may be listed for?",["50 ft","15 ft","30 ft","70 ft"],"All heat detectors and heat alarms must be listed for at least 50 ft.","NFPA 72-2019, 29.10.4.1"],
+["equip","A room is normally 80°F. What is the lowest fixed-temperature heat rating allowed?",["105°F","90°F","100°F","130°F"],"80 + 25 = 105°F.","NFPA 72-2019, 29.10.4.2"],
+["equip","The hottest a room is expected to get is 100°F. What is the highest fixed-temperature rating allowed?",["150°F","125°F","175°F","200°F"],"The rating can't be more than 50°F above the highest expected temperature.","NFPA 72-2019, 29.10.4.2"],
+["equip","An attic is normally 110°F and can reach 140°F. Which heat detector rating fits?",["190°F","120°F","130°F","200°F"],"The rating must be at least 110 + 25 = 135°F and no more than 140 + 50 = 190°F.","NFPA 72-2019, 29.10.4.2"],
+["equip","Which sensor usually responds faster to a flaming fire?",["Ionization","Photoelectric","Fixed temperature","Carbon monoxide"],"Ionization generally responds faster to flaming fires.","NFPA 72-2019, A.29.11.3.4(4)"],
+["equip","Which sensor gives fewer false alarms from cooking?",["Photoelectric","Ionization","They are the same","Neither may be used in homes"],"Ionization sensors are more sensitive to cooking.","NFPA 72-2019, A.29.11.3.4(4)"],
+["equip","Chapter 29 requires both ionization and photoelectric sensing in every home.",F,"Either meets the minimum. Using both is recommended for more protection.","NFPA 72-2019, A.29.1.1"],
+["equip","Why does the code require smoke alarms instead of heat alarms?",["Smoke is usually detectable first","Heat alarms cost more","Heat alarms need a control unit","Heat alarms are never listed"],"Tests show detectable smoke comes before detectable heat in nearly all fires.","NFPA 72-2019, A.29.8.1"],
+["equip","How must the test signal of a CO alarm compare with its alarm signal?",["Identical","Quieter","Shorter pulses","Voice only"],"Test signals must be the same as the alarm signal.","NFPA 72-2019, 29.10.3.3"],
+["equip","A short-life part fails and disables a detector. What must happen?",["A trouble signal or other visible sign","A fire alarm signal in every room","Nothing until the next test","The control unit shuts down"],"The failure must show without the need for a test.","NFPA 72-2019, 29.10.1"],
+["panel","Fire, CO and burglar signals start at the same time on one panel. Which sounds first?",["Fire","CO","Burglar","Whichever started first"],"The order is fire, CO, then others.","NFPA 72-2019, 29.10.7.7"],
+["panel","A burglar alarm is sounding when a smoke detector trips. What should the panel do?",["Switch to the fire signal","Finish the burglar signal","Sound both at once","Wait for a reset"],"Fire takes precedence even if another signal came first.","NFPA 72-2019, 29.10.7.2"],
+["panel","What comes second in signal priority, after fire?",["Carbon monoxide","Burglar or panic","Trouble","Medical"],"CO comes after fire and before everything else.","NFPA 72-2019, 29.10.7.7"],
+["panel","What does it mean that a control unit locks in?",["It stays in alarm until reset","Its cabinet has a lock","It can't be tested","Its settings can't be changed"],"The alarm holds even if the cause goes away.","NFPA 72-2019, 29.10.6.2"],
+["panel","Which circuits don't have to lock in?",["Smoke detection circuits","Heat detection circuits","Waterflow circuits","Manual station circuits"],"Smoke detection circuits are excused.","NFPA 72-2019, 29.10.6.3"],
+["panel","How long after an alarm starts is remote silencing from off the property blocked?",["At least 4 minutes","At least 30 seconds","At least 1 minute","At least 15 minutes"],"Remote reset and silence are inhibited for at least 4 minutes.","NFPA 72-2019, 29.10.6.10"],
+["panel","A trouble sounder is silenced. What must stay on until the trouble is fixed?",["A visible indicator","The sounder in the bedroom","The burglar alarm","The dialer"],"The trouble moves to a lamp or other visible indicator.","NFPA 72-2019, 29.10.6.5"],
+["panel","What type of reset switch may a household control unit have?",["Momentary","Toggle","Key left in place","Timed"],"The reset switch must return by itself.","NFPA 72-2019, 29.10.6.4"],
+["panel","One sounder may serve fire, CO and burglar signals.",T,"A common appliance is allowed if each signal is distinct.","NFPA 72-2019, 29.10.7.4"],
+["panel","Power returns after an outage. What must the control unit do?",["Restore itself","Wait for a technician","Go into alarm","Ask for a code"],"The control unit must restore automatically.","NFPA 72-2019, 29.10.6.1"],
+["panel","A short develops in the burglar alarm wiring of a combination system. What must still work?",["Fire alarm and trouble signals","Nothing on that panel","The burglar keypad and siren","The fire sounder only"],"Faults in other equipment must not interfere with the fire system.","NFPA 72-2019, 29.10.7.6"],
+["panel","Which standard covers household fire warning control units?",["UL 985","UL 217","UL 268","UL 2034"],"UL 985 is one of the standards listed for control units.","NFPA 72-2019, 29.10.6.8"],
+["panel","A wire to a system's smoke detector breaks. What must the household control unit show?",["Trouble","Alarm","Normal","Low battery"],"A single open that stops devices from working gives a trouble signal.","NFPA 72-2019, 29.10.6.7"],
+["radio","How often must each transmitter in a supervised wireless home system check in?",["Every 80 minutes or less","Every 24 hours or less","Every 4 hours or less","Every 7 days or less"],"Check-ins can't be more than 80 minutes apart.","NFPA 72-2019, 29.10.8.1.1"],
+["radio","A wireless detector in a supervised system stops checking in. After how long must the panel show trouble?",["4 hours","80 minutes","24 hours","7 days"],"An interruption over 4 hours causes a latching trouble signal.","NFPA 72-2019, 29.10.8.1.1"],
+["radio","How many initiating devices may one low-power transmitter serve in a household system?",["1","2","4","10"],"Each transmitter is limited to a single initiating device.","NFPA 72-2019, 29.10.8.1.1"],
+["radio","How far must nonsupervised wireless alarms communicate indoors?",["100 ft","30 ft","50 ft","300 ft"],"They must communicate reliably at 100 ft.","NFPA 72-2019, 29.10.8.2.1"],
+["radio","One wireless alarm senses smoke. Within what time must the linked alarms respond?",["20 seconds","5 seconds","60 seconds","90 seconds"],"The longest response delay is 20 seconds.","NFPA 72-2019, 29.10.8.2.3"],
+["radio","How long must linked wireless smoke alarms keep sounding?",["As long as the first alarm does","Exactly 4 minutes","Exactly 30 seconds","Until the battery runs down"],"They stay in alarm as long as the originating unit does.","NFPA 72-2019, 29.10.8.2.4"],
+["radio","One wireless device may send both a smoke alarm signal and a CO alarm signal.",T,"A single initiating device may send multiple types of alarm signals.","NFPA 72-2019, 29.10.8.1.1"],
+["radio","A supervised wireless system has two repeaters and one fails. What should happen?",["All devices still report","Half the devices drop out","The system goes into alarm","The system shuts down"],"Losing any one repeater must not interrupt communication.","NFPA 72-2019, 29.10.8.1.1"],
+["radio","What is the main advantage of wireless interconnected alarms in an older house?",["No new wiring between alarms","No batteries to replace","No monthly testing","No alarm needed in the bedrooms"],"Wireless units interconnect without rewiring.","NFPA 72-2019, A.29.8.2.1.1"],
+["radio","If one wireless alarm's radio fails, the other alarms may stop working.",F,"A single fault in one transceiver must not stop the others.","NFPA 72-2019, 29.10.8.2.5"],
+["monitor","What is the longest a monitoring station may delay a fire report while it verifies a home alarm?",["90 seconds","30 seconds","4 minutes","10 minutes"],"Verification can't delay the report by more than 90 seconds.","NFPA 72-2019, 29.10.9.7"],
+["monitor","How many phone lines does a DACT in a home need?",["1","2","3","4"],"A household DACT needs one line and one receiver number.","NFPA 72-2019, 29.10.9.10.1"],
+["monitor","How often must a home DACT send a test signal?",["Monthly","Every 6 hours","Weekly","Yearly"],"DACT test signals go out at least monthly.","NFPA 72-2019, 29.10.9.10.2"],
+["monitor","A home's cellular path fails. Within how long must the failure show at the home and the station?",["7 days","5 minutes","24 hours","30 days"],"Failure of the path is annunciated within 7 days.","NFPA 72-2019, 29.10.9.10.5"],
+["monitor","How much standby power does a home's cellular communicator need?",["24 hours","4 hours","60 hours","7 days"],"Equipment used to transmit alarms needs at least 24 hours.","NFPA 72-2019, 29.10.9.10.4"],
+["monitor","A dedicated cellular connection may be the only path to the monitoring station.",T,"It is allowed as a single means for a household system.","NFPA 72-2019, 29.10.9.10.6"],
+["monitor","How many actions does it take to start a fire alarm from a keypad?",["2","1","3","4"],"It takes two operations, at once or in sequence.","NFPA 72-2019, 29.10.9.9"],
+["monitor","Does NFPA 72 require home alarm systems to be monitored?",["No","Yes, in every home","Yes, over 1000 ft²","Yes, if there is a basement"],"Off-premises signals are elected by the owner or required by other laws.","NFPA 72-2019, A.29.10.9.1"],
+["monitor","An owner wants the smoke alarms to report to a monitoring station. What must process the signals?",["A household alarm system","The nearest smoke alarm","A bed shaker","A strobe"],"Signals from alarms go through a household alarm system.","NFPA 72-2019, 29.10.9.1.1"],
+["monitor","What is the least a monitored home system must send off site?",["A general alarm signal","The address of each device","A trouble signal","A photo of the panel"],"It must transmit at least a general alarm signal.","NFPA 72-2019, 29.10.9.1.2"],
+["monitor","Trouble signals from a home may be sent to the monitoring station.",T,"Trouble and supervisory signals are permitted.","NFPA 72-2019, 29.10.9.1.3"],
+["mount","A smoke alarm is mounted on a wall. What is the farthest it may be from the ceiling?",["12 in.","4 in.","18 in.","36 in."],"Wall units go within 12 in. of the ceiling.","NFPA 72-2019, 29.11.3.3"],
+["mount","On a peaked ceiling, how far horizontally from the peak may a smoke alarm be?",["36 in.","4 in.","12 in.","60 in."],"It must be within 36 in. horizontally of the peak.","NFPA 72-2019, 29.11.3.1"],
+["mount","On a peaked ceiling, how far down from the peak must a smoke alarm be, at least?",["4 in.","1 in.","12 in.","36 in."],"It can't be closer than 4 in. vertically to the peak.","NFPA 72-2019, 29.11.3.1"],
+["mount","A ceiling slopes one way, up to a wall. Where does the smoke alarm go?",["Within 36 in. of the high side","Within 36 in. of the low side","At the middle of the slope","Within 4 in. of the high wall"],"It goes near the high side, but not within 4 in. of the wall there.","NFPA 72-2019, 29.11.3.2"],
+["mount","A ceiling must rise more than how much to be treated as sloped?",["1 ft in 8 ft","1 ft in 4 ft","1 ft in 12 ft","1 ft in 20 ft"],"The sloped ceiling rule starts above 1 ft in 8 ft.","NFPA 72-2019, 29.11.3.2"],
+["mount","On a flat ceiling, a smoke alarm must be at least 4 in. from the wall.",F,"Studies showed the 4 in. isn't needed for smoke alarms on flat ceilings.","NFPA 72-2019, A.29.11.3"],
+["mount","Where does the smoke alarm go in a basement?",["On the ceiling near the stairs","On the wall by the floor","Over the furnace","At the far end from the stairs"],"It should catch smoke before it goes up the stairs.","NFPA 72-2019, 29.11.3.4(11)"],
+["mount","On a tray ceiling, how far down the sloped part may a smoke alarm be from the highest point?",["12 in.","4 in.","24 in.","36 in."],"It goes on the highest part, or within 12 in. vertically down from it.","NFPA 72-2019, 29.11.3.4(12)"],
+["mount","A bedroom ceiling is under a poorly insulated attic. Where is the best place for the smoke alarm?",["On an inside wall","On an outside wall","On the ceiling","On the window frame"],"A hot or cold surface can keep smoke from reaching the alarm.","NFPA 72-2019, 29.11.3.4(3)"],
+["mount","A smoke alarm may hang from its wires if it is light enough.",F,"Equipment must be supported independently of its wires.","NFPA 72-2019, 29.11.1.3"],
+["mount","Which article of NFPA 70 applies to wiring home fire alarm equipment?",["Article 760","Article 210","Article 430","Article 700"],"Article 760 covers fire alarm wiring.","NFPA 72-2019, 29.11.5"],
+["mount","Within what time must an owner be able to get batteries and other regular replacement parts?",["2 weeks","2 days","1 month","6 months"],"The installer gives information on getting parts within 2 weeks.","NFPA 72-2019, 29.11.1.4"],
+["mount","Which of these must the installer give the owner?",["Help for making an escape plan","A copy of NFPA 72","A list of past customers","A spare control unit"],"Printed information for an emergency evacuation plan is required.","NFPA 72-2019, 29.11.1.4"],
+["avoid","How large is the area around a stove where smoke alarms are normally not allowed?",["10 ft radius","3 ft radius","20 ft radius","30 ft radius"],"The area of exclusion is a 10 ft radius, unless the alarm is listed for use near cooking.","NFPA 72-2019, 29.11.3.4(4)"],
+["avoid","A smoke alarm will be 15 ft from the stove. Which feature satisfies the basic rule for that distance?",["A silence button","A strobe","A 10-year battery","A voice message"],"From 10 to 20 ft it needs a silencing means or photoelectric sensing.","NFPA 72-2019, 29.11.3.4(4)"],
+["avoid","Beyond what distance from a stove may any type of smoke alarm be used?",["20 ft","6 ft","10 ft","15 ft"],"Over 20 ft along the flow path, any type may be installed.","NFPA 72-2019, A.29.11.3.4(4)"],
+["avoid","In a small open apartment, the 10 ft rule would block a required alarm. How close to the stove may a photoelectric alarm be?",["Just over 6 ft","Just over 1 ft","Just over 3 ft","Just over 9 ft"],"Photoelectric units are allowed at more than 6 ft in that case.","NFPA 72-2019, 29.11.3.4(5)"],
+["avoid","How far must a smoke alarm be from the door of a bathroom with a shower?",["36 in.","12 in.","60 in.","120 in."],"Keep it out of a 36 in. horizontal path from the door.","NFPA 72-2019, 29.11.3.4(7)"],
+["avoid","How far must a smoke alarm be from a supply air register?",["36 in.","4 in.","12 in.","72 in."],"Keep it 36 in. away and out of the direct airflow.","NFPA 72-2019, 29.11.3.4(8)"],
+["avoid","How far must a smoke alarm be from the blade tips of a ceiling fan?",["36 in.","6 in.","12 in.","60 in."],"It is 36 in., unless the room makes that impossible.","NFPA 72-2019, 29.11.3.4(9)"],
+["avoid","Where is a smoke alarm NOT allowed?",["An unheated garage","A finished basement","A bedroom closet wall","An upstairs hall"],"Unfinished attics and garages are not allowed.","NFPA 72-2019, 29.11.3.4(2)"],
+["avoid","What is the lowest temperature a space may reach where a smoke alarm is installed?",["40°F","0°F","32°F","60°F"],"The range is 40 to 100°F.","NFPA 72-2019, 29.11.3.4(2)"],
+["avoid","What is the highest temperature a space may reach where a smoke alarm is installed?",["100°F","90°F","120°F","150°F"],"The range is 40 to 100°F.","NFPA 72-2019, 29.11.3.4(2)"],
+["avoid","The 10 ft cooking distance is measured through walls.",F,"It follows the horizontal path smoke would take.","NFPA 72-2019, 29.11.3.4(4)"],
+["avoid","Why do the rules keep smoke alarms away from stoves and showers?",["Owners disable alarms that false often","Steam improves their sensitivity","Cooking fires make no smoke","The wiring can't reach there"],"A disabled alarm gives no protection.","NFPA 72-2019, A.29.11.3.4(4)"],
+["heat","How far from the wall must a ceiling-mounted heat detector be?",["At least 4 in.","At least 1 in.","At least 12 in.","At least 36 in."],"The corner is dead air space that heat is slow to enter.","NFPA 72-2019, 29.11.4.4"],
+["heat","A heat detector goes on a wall. How far below the ceiling should its top be?",["4 to 12 in.","0 to 4 in.","12 to 24 in.","24 to 36 in."],"The top goes between 4 and 12 in. below the ceiling.","NFPA 72-2019, 29.11.4.4"],
+["heat","On a ceiling that rises more than 1 ft in 8 ft, where does the heat detector go?",["Within 36 in. of the peak","Within 4 in. of the peak","Halfway up the slope","Within 36 in. of the low wall"],"It must be within 36 in. of the peak.","NFPA 72-2019, 29.11.4.2"],
+["heat","How is the spacing between heat detectors measured on a sloped ceiling?",["Horizontally","Along the slope","Vertically","From the floor"],"Spacing uses the horizontal distance.","NFPA 72-2019, 29.11.4.3"],
+["heat","A heat detector is listed for 50 ft. How far apart may two be across open joists?",["25 ft","12.5 ft","35 ft","50 ft"],"At right angles to the joists, use half the listed spacing.","NFPA 72-2019, 29.11.4.7"],
+["heat","A heat detector is listed for 50 ft. Under open joists, how far may it be from the wall, measured across the joists?",["12.5 ft","6.25 ft","25 ft","50 ft"],"Spacing across the joists is 25 ft, and the wall distance is half of that.","NFPA 72-2019, A.29.11.4.7"],
+["heat","In a room with open joists, where is a heat detector mounted?",["On the bottom of a joist","Up between the joists","On the floor above","On a wire below the joists"],"Ceiling-mounted units go on the bottom of the joists or beams.","NFPA 72-2019, 29.11.4.6"],
+["heat","Heat detectors are part of the basic protection Chapter 29 requires.",F,"Required protection is smoke alarms. Heat detectors are a recommended extra.","NFPA 72-2019, A.29.11.4"],
+["heat","For one heat detector in a room, which spot is best?",["The center of the ceiling","The corner of the ceiling","Above the door","Next to the window"],"The center is closest to all parts of the room.","NFPA 72-2019, A.29.11.4"],
+["heat","Which place suits a heat detector better than a smoke alarm?",["An attached garage","A bedroom","An upstairs hall","A living room"],"Garages cause problems for smoke alarms.","NFPA 72-2019, A.29.11.4"],
+["test","How often must single- and multiple-station alarms be tested?",["Monthly","Weekly","Every 6 months","Yearly"],"They are inspected and tested at least monthly.","NFPA 72-2019, 14.4.5.2"],
+["test","How often must a household fire alarm system be tested?",["Yearly","Weekly","Monthly","Every 3 years"],"Household systems are tested at least annually.","NFPA 72-2019, 14.4.6.1"],
+["test","How often must a technician test a household CO detection system?",["Every 3 years","Every month","Every year","Every 10 years"],"A qualified service technician tests it at least every 3 years.","NFPA 72-2019, 14.4.8.1.1"],
+["test","A smoke alarm was made in May 2020 and installed in March 2022. When should it be replaced, at the latest?",["May 2030","March 2027","May 2025","March 2032"],"The 10 years run from the date of manufacture.","NFPA 72-2019, 14.4.5.6"],
+["test","A combination smoke and CO alarm is 6 years old and gives its end-of-life signal. What should the owner do?",["Replace it now","Change the battery and reset it","Wait until it is 10 years old","Use it for smoke only"],"Replace at end of life or 10 years, whichever comes first.","NFPA 72-2019, 14.4.5.8"],
+["test","Who may test the alarms in a person's own home?",["The occupant","Only a licensed technician","Only the fire marshal","Only the manufacturer"],"The occupant counts as qualified with the manufacturer's information.","NFPA 72-2019, 14.4.5.4"],
+["test","A smoke alarm is 3 years old and does not respond to its test button. What is required?",["Replace it","Clean it and wait a year","Move it to another room","Nothing until it is 10 years old"],"Alarms that fail operability tests are replaced.","NFPA 72-2019, 14.4.5.5"],
+["test","What must be done after every alarm or test?",["Restore the equipment to normal","Replace the battery","Report it to the manufacturer","Repaint the cover"],"All equipment must be restored to normal.","NFPA 72-2019, 29.13.2"],
+["test","Who must give the customer written testing information when a home system is finished?",["The installing contractor","The fire marshal","The power company","The real estate agent"],"The installing contractor provides it in writing.","NFPA 72-2019, 14.4.6.4"],
+["test","When should a CO alarm be replaced?",["At its end-of-life signal or stated date","Every year","After every alarm it gives","Only when the house is sold again"],"Either the end-of-life signal or the maker's date ends its service.","NFPA 72-2019, 14.4.5.7"],
+["test","A smoke alarm's 10 years of service start on the day it is installed.",F,"They start on the date of manufacture.","NFPA 72-2019, 14.4.5.6"],
+["marks","Where must an alarm's date of manufacture appear?",["On the outside of the alarm","Inside the battery door","On the box only","In the instruction booklet only"],"It goes on the outside so it can be read in place.","NFPA 72-2019, 29.14.1(11)"],
+["marks","In what order is the date of manufacture shown?",["Year, month, day","Month, day, year","Day, month, year","Week, year"],"The format is a four-digit year, the month in letters and a two-digit day.","NFPA 72-2019, 29.14.1(11)"],
+["marks","Which statement must a CO alarm carry?",["It is not suitable as a fire detector","It replaces a smoke alarm","It must be mounted on the ceiling","It needs no testing"],"The marking must say the unit isn't suitable as a fire detector.","NFPA 72-2019, 29.14.2(1)"],
+["marks","Which date must a CO alarm show in addition to the date of manufacture?",["Recommended replacement date","Date of sale","Date of listing","Date of the next inspection"],"CO units are marked with a recommended replacement date.","NFPA 72-2019, 29.14.2(5)"],
+["marks","How is smoke alarm sensitivity marked?",["Percent per foot obscuration","Degrees Fahrenheit per minute","Decibels at 10 ft","Parts per million"],"The marked sensitivity is in percent per foot obscuration.","NFPA 72-2019, 29.14.1(9)"],
+["marks","An alarm is too small for its service instructions. Where may they go?",["In the installation instructions","On the manufacturer's website only","On the electrical panel","They may be left out"],"Limited space lets that information move to the installation instructions.","NFPA 72-2019, 29.14.1.1"],
+["marks","When is a form required to record a home alarm installation?",["When the AHJ requires one","For every installation","Only for wireless alarms","Never for homes"],"The household form is used where the AHJ requires documentation.","NFPA 72-2019, 29.11.6"],
+["marks","Home fire-warning equipment may also sound for a burglar alarm.",T,"Intrusion notification is one of the optional functions.","NFPA 72-2019, 29.12"],
+["marks","Which is a permitted optional function of home fire-warning equipment?",["Notifying the fire department","Replacing the smoke alarms","Delaying the fire signal","Silencing other alarms for good"],"It may notify the fire department, directly or through a monitoring service.","NFPA 72-2019, 29.12(1)"],
+["marks","Besides its color and smell, what must a CO alarm's warning say about CO?",["It has no taste","It is lighter than water","It glows in the dark","It burns the eyes"],"The warning says CO is odorless, colorless and tasteless.","NFPA 72-2019, 29.14.2(3)"],
+["marks","What must be next to each light and switch on a household control unit?",["A label saying what it is for","A spare bulb","The installer's license number","A strobe"],"User interface parts are identified next to the part.","NFPA 72-2019, 29.14.3(4)"]
+].map((x,i)=>{const tf=!Array.isArray(x[2]);return {id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:tf?TF:x[2],a:tf?x[2]:0,e:x[3],r:x[4]}});
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=()=>false; /* lessons are marked by NFPA 72 section here, not by standard */
+const std=()=>'NFPA 72-2019'; /* the same for every exam question, so it gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=()=>3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+const startDrill=()=>startQuiz('drill',pickQuestions(Q,15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>{const low=y1>y2;return `<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)" stroke="#fff"/><text class="lbl" x="${x1}" y="${low?y1+22:y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${low?y1+40:y1-6}" text-anchor="${anchor}">${s}</text></a>`};
+ const DK='#2b2f33',RD='#c8202a',SD='#98a2aa',WL='#f3ead9',WD='#8a6a4a',SO='#b9936a',CN='#cfcac0',BL='#5d86ad',GR='#3f9a58',YL='#f2c81f'; /* black, red, steel, wall, wood, soil, concrete, bedding, green, yellow */
+ const alarm=(x,y)=>`<rect x="${x-11}" y="${y}" width="22" height="7" rx="3" fill="#fff" stroke="${DK}" stroke-width="1.5"/><circle cx="${x+6}" cy="${y+3.5}" r="1.5" fill="${GR}"/>`;
+ const heat=(x,y)=>`<rect x="${x-9}" y="${y}" width="18" height="4" fill="#fff" stroke="${DK}" stroke-width="1.2"/><circle cx="${x}" cy="${y+7}" r="4" fill="${SD}" stroke="${DK}" stroke-width="1.2"/>`;
+ const bed=x=>`<rect x="${x}" y="222" width="7" height="36" fill="${WD}"/><rect x="${x+7}" y="236" width="62" height="14" fill="${BL}" stroke="${DK}"/><rect x="${x+9}" y="229" width="18" height="9" rx="3" fill="#fff" stroke="${DK}"/><path d="M${x+12} 250 v8 M${x+64} 250 v8" stroke="${WD}" stroke-width="4"/>`;
+ return `<svg class="scene" viewBox="0 0 900 510" role="group" aria-label="Cutaway of a two-story house with a basement and garage, showing smoke alarms in the bedrooms, hall, living room and basement, a carbon monoxide alarm, heat detectors, a bed shaker, an alarm panel and a monitoring station">
+ <rect x="0" y="358" width="900" height="72" fill="${SO}"/><rect x="0" y="354" width="900" height="6" fill="${GR}"/>
+ <!-- roof and attic -->
+ <path d="M140 176 L450 92 L760 176 Z" fill="${DK}"/><path d="M186 170 L450 99 L450 170 Z" fill="${WD}" opacity=".75"/><path d="M190 168 H450" stroke="#e8b7c4" stroke-width="8"/>
+ <!-- second floor rooms -->
+ <path d="M166 172 H450 V118 H540 L730 169 V260 H166 Z" fill="${WL}" stroke="${DK}" stroke-width="3"/><path d="M450 118 h90 v54 h-90 z" fill="${WD}" opacity=".75"/><path d="M450 172 h90" stroke="${DK}" stroke-width="3"/>
+ <path d="M340 172 V214 M450 172 V214 M540 118 V260" stroke="${DK}" stroke-width="4"/>
+ <!-- first floor, garage, basement -->
+ <rect x="166" y="264" width="564" height="90" fill="${WL}" stroke="${DK}" stroke-width="3"/><path d="M340 264 V312 M450 264 V312" stroke="${DK}" stroke-width="4"/>
+ <path d="M50 264 L108 240 L166 264 Z" fill="${DK}"/><rect x="56" y="264" width="110" height="90" fill="${CN}" stroke="${DK}" stroke-width="3"/>
+ <rect x="250" y="360" width="480" height="66" fill="${CN}" stroke="${DK}" stroke-width="4"/>
+ <!-- stairs -->
+ <path d="M352 354 v-12 h14 v-12 h14 v-12 h14 v-12 h14 v-12 h14 v-12 h14 v-12 h10" fill="none" stroke="${WD}" stroke-width="4"/><path d="M352 422 v-10 h14 v-10 h14 v-10 h14 v-10 h14 v-10 h14 v-10 h14" fill="none" stroke="${WD}" stroke-width="4"/>
+ <!-- bedroom 1: bed, shaker, strobe -->
+ ${bed(176)}<rect x="196" y="250" width="16" height="7" rx="3" fill="${RD}" stroke="${DK}"/><path d="M190 260 q4 -4 0 -8 M218 260 q-4 -4 0 -8" stroke="${RD}" stroke-width="2" fill="none"/><rect x="303" y="196" width="14" height="18" rx="2" fill="${RD}" stroke="${DK}"/><rect x="306" y="199" width="8" height="5" fill="#fff"/>
+ <!-- hall signal waves -->
+ <path d="M377 190 q18 10 36 0 M370 198 q25 15 50 0" stroke="${RD}" stroke-width="2.5" fill="none"/>
+ <!-- bathroom -->
+ <path d="M506 258 v-52 h28" stroke="${SD}" stroke-width="4" fill="none"/><path d="M522 208 l-8 34 M528 208 l-2 36 M533 208 l2 36" stroke="#6aaede" stroke-width="2"/><rect x="494" y="246" width="42" height="12" rx="4" fill="#fff" stroke="${DK}"/><path d="M474 228 q-7 -8 0 -16 q7 -8 0 -16 M486 228 q-7 -8 0 -16 q7 -8 0 -16" stroke="${SD}" stroke-width="3" fill="none"/>
+ <!-- bedroom 2: bed, wireless wall alarm -->
+ ${bed(560)}<rect x="717" y="186" width="10" height="20" rx="3" fill="#fff" stroke="${DK}" stroke-width="1.5"/><path d="M709 188 q-8 8 0 16 M701 183 q-13 13 0 26" stroke="${BL}" stroke-width="2.5" fill="none"/>
+ <!-- interconnect wire, run before the alarms so they sit on top -->
+ <path d="M262 170 H395 V262 H590 M395 262 V356 H338" stroke="${YL}" stroke-width="3" fill="none"/>
+ ${alarm(262,174)}${alarm(395,174)}<g transform="rotate(15 558 128)">${alarm(560,127)}</g>${alarm(590,266)}${alarm(322,363)}
+ <!-- kitchen -->
+ <rect x="178" y="318" width="34" height="36" fill="#fff" stroke="${DK}" stroke-width="1.5"/><rect x="183" y="330" width="24" height="17" fill="${DK}"/><path d="M180 316 h30" stroke="${DK}" stroke-width="3"/><path d="M186 310 q-5 -6 0 -11 M196 310 q-5 -6 0 -11 M206 310 q-5 -6 0 -11" stroke="${SD}" stroke-width="2.5" fill="none"/><rect x="226" y="322" width="80" height="32" fill="${WD}" stroke="${DK}"/><rect x="222" y="317" width="88" height="6" fill="${SD}" stroke="${DK}"/>
+ <!-- living room: panel, CO alarm, fireplace, person testing -->
+ <rect x="470" y="288" width="26" height="34" rx="2" fill="${SD}" stroke="${DK}" stroke-width="1.5"/><rect x="475" y="293" width="16" height="8" fill="#bfe3c8" stroke="${DK}" stroke-width=".8"/><path d="M476 307 h14 M476 312 h14 M476 317 h14" stroke="${DK}" stroke-width="2" stroke-dasharray="3 2"/>
+ <rect x="664" y="302" width="54" height="52" fill="#a7503f" stroke="${DK}" stroke-width="1.5"/><rect x="674" y="318" width="34" height="36" fill="${DK}"/><path d="M682 352 q-2 -14 8 -22 q10 8 8 22 z" fill="#f08a24"/><rect x="636" y="288" width="18" height="14" rx="3" fill="#fff" stroke="${DK}" stroke-width="1.5"/><text x="645" y="298" text-anchor="middle" style="font:700 8px Barlow,sans-serif;fill:${DK}">CO</text>
+ <circle cx="566" cy="303" r="8" fill="#d9a982" stroke="${DK}"/><path d="M560 298 q6 -9 13 0 z" fill="${WD}"/><path d="M566 311 v22 M566 333 l-7 21 M566 333 l7 21" stroke="${DK}" stroke-width="6"/><path d="M566 316 L582 300 L589 276" stroke="${RD}" stroke-width="5" fill="none"/>
+ <!-- basement: furnace, breaker panel -->
+ <rect x="640" y="374" width="40" height="50" fill="${SD}" stroke="${DK}" stroke-width="1.5"/><path d="M660 374 V362" stroke="${SD}" stroke-width="9"/><rect x="647" y="402" width="26" height="14" fill="${DK}"/><path d="M652 415 q3 -10 8 -3 q5 -7 8 3 z" fill="#5aa9e6"/>
+ <rect x="500" y="376" width="26" height="36" fill="#7b858d" stroke="${DK}" stroke-width="1.5"/><path d="M507 383 v24 M519 383 v24" stroke="#fff" stroke-width="5" stroke-dasharray="4 2"/><path d="M500 384 H440 V358" stroke="${YL}" stroke-width="3" fill="none"/>
+ <!-- garage -->
+ ${heat(108,267)}<path d="M66 338 q2 -14 16 -15 l10 -13 h30 l12 13 q18 1 20 15 z" fill="#4d6f94" stroke="${DK}" stroke-width="1.5"/><path d="M96 313 h11 v10 h-18 z M111 313 h9 l9 10 h-18 z" fill="#dceaf5"/><circle cx="84" cy="341" r="8" fill="${DK}"/><circle cx="136" cy="341" r="8" fill="${DK}"/>
+ ${heat(262,267)}
+ <!-- monitoring station -->
+ <rect x="796" y="282" width="88" height="72" fill="${CN}" stroke="${DK}" stroke-width="2"/><rect x="790" y="274" width="100" height="9" fill="${DK}"/><rect x="806" y="296" width="30" height="22" fill="#9cc4e4" stroke="${DK}"/><rect x="846" y="296" width="28" height="22" fill="#9cc4e4" stroke="${DK}"/><rect x="830" y="328" width="20" height="26" fill="${WD}" stroke="${DK}"/><path d="M840 274 V226" stroke="${DK}" stroke-width="3"/><path d="M828 236 q12 -14 24 0 M821 228 q19 -22 38 0" stroke="${RD}" stroke-width="2.5" fill="none"/><path d="M750 296 q12 -14 24 0 M744 288 q18 -22 36 0" stroke="${RD}" stroke-width="2.5" fill="none"/><path d="M762 354 V300" stroke="${DK}" stroke-width="3"/>
+ ${call('hear',12,62,204,252,'Hearing loss','520 Hz, bed shaker')}
+ ${call('smoke',160,62,258,180,'Smoke alarms','Rooms and levels')}
+ ${call('signal',300,62,390,194,'Signals','3 pulses or 4')}
+ ${call('avoid',412,62,480,212,'False alarms','Baths and stoves')}
+ ${call('mount',546,62,560,130,'Mounting','Peaks, slopes, walls')}
+ ${call('radio',708,62,721,194,'Wireless','100 ft, 20 sec')}
+ ${call('monitor',888,62,846,240,'Monitoring','90 seconds','end')}
+ ${call('heat',12,456,106,276,'Heat detectors','Garages, joists')}
+ ${call('inter',146,456,338,352,'Interconnection','18 and 12')}
+ ${call('panel',294,456,480,306,'Control units','Fire, CO, burglar')}
+ ${call('power',432,456,510,396,'Alarm power','7 days, 4 min')}
+ ${call('test',548,456,588,282,'Testing','Monthly, 10 years')}
+ ${call('co',680,456,648,296,'CO alarms','Within 21 ft')}
+
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor())+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>

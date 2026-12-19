@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/tx-rme-underground-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TX RME-U">
+<meta name="theme-color" content="#b3121b">
+
+<title>Texas RME-Underground study</title>
+<meta name="claude:search" content="Study app for the Texas RME-Underground Fire Main license test (TFM10). Lessons on NFPA 24 private fire service mains: plans, water supplies, valves, hydrants, pipe, depth of cover, thrust blocks, restraint, flushing and hydrostatic testing, with rotating lesson quizzes, a 50-question pass or fail practice exam with a subject report, and flashcards of key numbers. Red, white and charcoal layout with an illustrated cutaway of an underground fire main.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1b1f23,#ecebe8);--mute:light-dark(#5b6168,#a3a7ad);
+--red:light-dark(#b3121b,#e5484d);--redbg:light-dark(#b3121b,#7d0f15);--panel:light-dark(#f2f0ec,#1d2024);--line:light-dark(#d9d5ce,#33373d);
+--tag:#f5c518;--ok:light-dark(#1d7a3a,#4cc472);--bad:light-dark(#b3121b,#ff6b6f);--steel:light-dark(#8a939c,#5d656e);--sky:light-dark(#eef1f3,#191c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px;margin-top:28px}
+p{margin:.5em 0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redbg);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#ffe3e3;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:6px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:rgba(255,255,255,.18)}
+nav a:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.scene{width:100%;height:auto;display:block;background:var(--sky);border-radius:8px}
+.scene .lbl{font:600 19px Barlow,sans-serif;fill:var(--ink)}
+.scene .lbl2{font:500 15px Barlow,sans-serif;fill:var(--mute)}
+.scene a{cursor:pointer}
+.scene a:hover .lbl,.scene a:focus .lbl{fill:var(--red);text-decoration:underline}
+.scene .ld{stroke:var(--ink);stroke-width:1.5;fill:none}
+.start{background:var(--panel);border-radius:8px;padding:22px}
+.start .btn{width:100%;justify-content:space-between}
+.start .btn+ .btn{margin-top:10px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats div{border-top:3px solid var(--ink);padding-top:6px}
+.stats b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:8px}
+.mod{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.mod:hover .mname{color:var(--red)}
+.mstd{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.mname{font-weight:600}
+.mpct{font:700 22px "Barlow Condensed",sans-serif}
+.bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.lesson article{max-width:70ch}
+.lesson ul{padding-left:1.2em;margin:.4em 0}
+.lesson li{margin:.3em 0}
+.tip{background:var(--panel);border-left:4px solid var(--tag);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+aside.nums{background:var(--panel);border-radius:8px;padding:20px;position:sticky;top:16px}
+@media(max-width:860px){aside.nums{position:static}}
+.nums dl{margin:10px 0 0}
+.nums dt{font-size:14px;color:var(--mute);margin-top:12px}
+.nums dd{margin:0;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.qcard{max-width:820px}
+.qref{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
+.opt.sel{border-color:var(--ink);background:var(--panel)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.explain{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--panel)}
+.explain strong.ok{color:var(--ok)}.explain strong.no{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.qnav button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.qnav button.done{background:var(--panel);font-weight:600}
+.qnav button.cur{border:2px solid var(--red)}
+.qnav button.flag{box-shadow:inset 0 -4px 0 var(--tag)}
+.result{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.result{grid-template-columns:minmax(0,1fr)}}
+.score{font:700 clamp(72px,12vw,120px)/.9 "Barlow Condensed",sans-serif}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.brk{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:8px 12px;align-items:center;margin-top:12px}
+.brk .bar{grid-column:auto;height:10px}
+.miss{border-top:1px solid var(--line);padding:14px 0}
+.miss p{margin:.25em 0}
+/* flash */
+.card{max-width:640px;min-height:260px;border-radius:12px;background:var(--panel);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;border:none;width:100%;text-align:left;color:var(--ink)}
+.card .k{font-size:clamp(20px,2.6vw,26px);font-weight:600;line-height:1.3}
+.card .v{font:700 clamp(30px,5vw,44px)/1.1 "Barlow Condensed",sans-serif;color:var(--red)}
+.card .h{font-size:14px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i,.prog i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+/* pass/fail results, flagged-question prompt and exam list */
+.lesson ol{padding-left:1.3em;margin:.4em 0}
+@media(max-width:600px){.pic .scene{width:700px;max-width:none}}
+.rep{border-collapse:collapse;width:100%;max-width:640px;margin:20px 0}
+.rep th,.rep td{padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rep th+th,.rep td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0;padding-left:16px}
+.past{max-width:560px;grid-template-columns:minmax(0,1fr) 72px 110px}
+.past .ok{color:var(--ok)}.past .no{color:var(--bad)}
+.ask{background:var(--panel);border-left:4px solid var(--tag);border-radius:0 6px 6px 0;padding:16px;margin-top:20px}
+.ask p{margin:0 0 12px}.ask p:focus{outline:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Texas RME-Underground study</h1>
+      <p>TFM10 sprinkler underground test: 50 questions, closed book, 70% to pass. Written to NFPA 24-2019, the edition Texas adopts in 28 TAC §34.707.</p>
+    </div>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#exam">Practice exam</a>
+      <a href="#flash">Flashcards</a>
+      <a href="../">All apps</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="band"><div class="wrap"><p>Loading lessons…</p></div></main>
+<footer class="band"><div class="wrap">
+  <p>Study aid only. Not affiliated with or endorsed by the Texas Department of Insurance, the State Fire Marshal's Office, PSI or NFPA. The practice questions are original, not actual test questions. They follow the Texas-adopted edition, NFPA 24-2019. Check anything you doubt in the standard itself before test day. Your progress is saved in this browser only.</p>
+  <p><button class="btn alt" id="reset" type="button">Reset my progress</button> <span id="resetMsg" class="small"></span></p>
+</div></footer>
+
+<script>
+{
+const APP={"key":"txRMEU.v1","skip":[],"skipNote":""}; /* save name, and lessons left out of the practice exam */
+
+/* ---------- content ---------- */
+const M = [
+{id:'start', std:'Start', short:'The test and NFPA 24', name:'What TFM10 covers and how NFPA 24 is laid out', ed:'TFM10 · NFPA 24-2019 Ch. 1', lesson:`
+<p>The <b>RME-Underground Fire Main (RME-U)</b> license takes two tests. <b>TFM10</b> is the technical one. Every question comes from <b>NFPA 24</b>, and Texas uses the <b>2019 edition</b>.</p>
+<h3>The two tests</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>Covers</th></tr></thead><tbody>
+<tr><td>TFM10</td><td>NFPA 24, private fire service mains. This app.</td></tr>
+<tr><td>TFM08</td><td>Insurance Code Chapter 6003 and 28 TAC §34.700. It has its own app, Texas Sprinkler Rules study.</td></tr></tbody></table></div>
+<ul><li>50 questions, true/false or multiple choice, closed book, 70% to pass (35 correct).</li>
+<li>A Texas professional engineer can skip TFM10 but still takes TFM08.</li></ul>
+<h3>What NFPA 24 applies to</h3>
+<ul><li>Private mains that feed sprinkler, water spray and foam systems, private hydrants, monitor nozzles, standpipes and hose houses.</li>
+<li><b>Combined mains</b> that carry water for fire service and other uses.</li></ul>
+<h3>What it leaves out</h3>
+<ul><li>Mains under the control of a <b>water utility</b>, or privately owned mains operated as one.</li>
+<li>Mains <b>under 4 in.</b> that serve an <b>NFPA 13R</b> system.</li>
+<li>Mains that serve an <b>NFPA 13D</b> system, any size.</li></ul>
+<h3>NFPA 24 by chapter</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Chapter</th><th>What it covers</th></tr></thead><tbody>
+<tr><td>4, 5, 6</td><td>Plans, water supplies, valves and connections</td></tr><tr><td>7, 8, 9</td><td>Hydrants, hose houses, master streams</td></tr><tr><td>10</td><td>Underground pipe, depth, restraint, backfill, testing</td></tr><tr><td>11, 12, 13</td><td>Hydraulics, aboveground pipe, pipe sizes</td></tr><tr><td>14</td><td>Care after installation, by NFPA 25</td></tr></tbody></table></div>
+<div class="tip"><b>Chapter 10 is the heart of the test.</b> Depth, thrust blocks, flushing and the hydrostatic test are all there.</div>`,
+nums:[['Questions and passing score','50 questions, 70%'],['NFPA 24 edition Texas uses','2019'],['Statutes and rules test for RME-U','TFM08'],['Underground installation and testing chapter','Chapter 10'],['Hydrant chapter','Chapter 7'],['13R mains left out of NFPA 24','Smaller than 4 in.'],['Standard for care after installation','NFPA 25']]},
+
+{id:'defs', std:'Ch. 3', short:'Definitions', name:'Definitions', ed:'NFPA 24-2019 · Ch. 3', lesson:`
+<h3>Where the private main starts and ends</h3>
+<p>A <b>private fire service main</b> is the pipe and its accessories on private property <b>between a water source and the base of the system riser</b>, the base elbow of a private hydrant or monitor nozzle, or the inlet to a foam-making system. Fire pump suction and discharge pipe counts too.</p>
+<h3>Approved, listed, labeled</h3>
+<ul><li><b>Approved:</b> acceptable to the authority having jurisdiction (AHJ).</li>
+<li><b>Listed:</b> on a list published by an organization that evaluates products and checks production.</li>
+<li><b>Labeled:</b> carries that organization's mark.</li></ul>
+<h3>Hydrants</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Dry barrel</td><td>Main valve is below the frost line. Also called frostproof.</td></tr>
+<tr><td>Wet barrel</td><td>For places with no freezing. Each outlet has its own valve.</td></tr>
+<tr><td>Flow hydrant</td><td>The one that is opened and measured in a flow test</td></tr>
+<tr><td>Residual hydrant</td><td>The one where static and residual pressure are read</td></tr></tbody></table></div>
+<h3>Pressure</h3>
+<ul><li><b>Static:</b> measured with no hydrants flowing.</li><li><b>Residual:</b> measured at the residual hydrant while the flow hydrants are flowing.</li></ul>
+<h3>Three tests</h3>
+<ul><li><b>Flow test:</b> finds the water supply available at a location.</li><li><b>Flushing test:</b> clears debris before the pipe goes into service.</li><li><b>Hydrostatic test:</b> raises the pressure in a closed system for a set time, to check the pipe and its leakage.</li></ul>
+<h3>Other terms</h3>
+<ul><li><b>Indicating valve:</b> shows whether it is open or closed. Examples are OS&amp;Y, butterfly, and underground gate valves with indicator posts.</li>
+<li><b>Control valve:</b> controls flow to the system. Drain, check and relief valves are not control valves.</li>
+<li><b>Hydrant butt:</b> the hose outlet of a hydrant.</li>
+<li><b>Automatic drain valve:</b> also called an automatic drip or ball drip. It drains by gravity.</li></ul>`,
+nums:[['Approved means','Acceptable to the AHJ'],['Pressure with no hydrants flowing','Static'],['Pressure while hydrants flow','Residual'],['Hydrant with its valve below the frost line','Dry barrel'],['Hydrant with a valve at each outlet','Wet barrel'],['Where a private main ends at a sprinkler system','Base of the system riser']]},
+
+{id:'plans', std:'Ch. 4, 13', short:'Plans and pipe sizes', name:'Working plans, installers and pipe sizes', ed:'NFPA 24-2019 · Ch. 4, 5.2, 13', lesson:`
+<h3>Working plans</h3>
+<ul><li>Submit them to the AHJ for approval <b>before any equipment is installed or remodeled</b>.</li>
+<li>A change from approved plans needs the <b>AHJ's permission</b>.</li>
+<li>Draw them to scale on sheets of uniform size.</li></ul>
+<h3>What the plans show for mains</h3>
+<ul><li>Size, length, location, weight and material</li><li>Point of connection to the city main</li><li>Valves, indicators, regulators, meters and valve pits</li><li><b>Depth of the top of the pipe</b> below grade</li><li>Method of restraint</li></ul>
+<h3>What they show for hydrants</h3>
+<ul><li>Size, location, and the size and number of outlets</li><li>Thread size, if different from NFPA 1963</li><li>Hose houses and equipment, and who provides them</li><li>Static and residual hydrants used in the flow test</li><li>Method of restraint</li></ul>
+<p>Include the manufacturer's instructions for any <b>specially listed</b> equipment.</p>
+<h3>Who does the work</h3>
+<p>Fully experienced and responsible people. The AHJ is <b>always</b> consulted before a main is installed or remodeled.</p>
+<h3>Pipe size</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Main</th><th>Smallest size</th></tr></thead><tbody>
+<tr><td>Supplies hydrants</td><td><b>6 in.</b></td></tr>
+<tr><td>No hydrants, hydraulically calculated</td><td>Smaller than 6 in. is allowed if calculations show it meets the demand</td></tr>
+<tr><td>No hydrants, not calculated</td><td>At least as large as the riser</td></tr></tbody></table></div>
+<p>Friction loss uses the <b>Hazen-Williams</b> formula. For lined pipe, use the manufacturer's inside diameter.</p>`,
+nums:[['When plans are submitted','Before any equipment is installed or remodeled'],['Smallest main that supplies hydrants','6 in.'],['Main for a system that is not calculated','At least as large as the riser'],['Friction loss formula','Hazen-Williams'],['Who allows a change from approved plans','The AHJ']]},
+
+{id:'supply', std:'Ch. 5', short:'Water supplies', name:'Water supplies, meters and backflow', ed:'NFPA 24-2019 · Ch. 5', lesson:`
+<h3>Sources that count</h3>
+<ul><li>A connection to a <b>reliable waterworks system</b></li><li>A fire pump installed to <b>NFPA 20</b> on an acceptable source</li><li>A tank installed to <b>NFPA 22</b></li><li>A penstock, river, lake or reservoir</li></ul>
+<p>Find the flow and pressure of a public supply from <b>flow test data</b> or another approved method.</p>
+<h3>Rivers, lakes and reservoirs</h3>
+<p>Design the connection to keep out mud and sediment. Use approved <b>double, removable screens</b> or approved strainers.</p>
+<h3>Parts in the connection</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Meter</td><td>Where required, <b>listed for fire protection service</b></td></tr>
+<tr><td>Backflow preventer</td><td>Listed for fire protection service</td></tr>
+<tr><td>Check valve used in place of one</td><td>Only where the AHJ permits it, and listed for fire protection service</td></tr>
+<tr><td>Pressure-regulating valve</td><td><b>Not allowed</b> unless the AHJ accepts it</td></tr></tbody></table></div>
+<p>The <b>public health</b> authority's requirements must be found and followed.</p>
+<h3>Good practice from the annex</h3>
+<ul><li>Avoid <b>dead-end mains</b>. Feed the main from both directions if you can.</li>
+<li>Adjust flow test data for daily and seasonal swings, large industrial use and future demand.</li>
+<li>A reduced-pressure zone backflow preventer might be required where there is an auxiliary supply such as a pond, or antifreeze.</li></ul>`,
+nums:[['Fire pump standard','NFPA 20'],['Water tank standard','NFPA 22'],['Screens for a lake or river supply','Double and removable'],['Pressure-regulating valves','Only when acceptable to the AHJ'],['Meter requirement','Listed for fire protection service'],['Source of public supply flow and pressure','Waterflow test data']]},
+
+{id:'valve', std:'Ch. 6', short:'Valves', name:'Control valves, post indicators and pits', ed:'NFPA 24-2019 · Ch. 6', lesson:`
+<h3>Which valve</h3>
+<ul><li>Valves on water supply connections and system supply pipes are <b>listed indicating valves</b>.</li>
+<li>Indicating valves can't close in <b>less than 5 seconds</b> from fully open.</li>
+<li>With the AHJ's approval, a listed nonindicating valve such as an underground gate valve can go in a <b>roadway box with a T-wrench</b>.</li>
+<li>A new tap to a city main can use a nonlisted, nonindicating valve as part of the <b>tapping assembly</b>.</li>
+<li>In new work, all underground gate valves open in the <b>same direction</b>.</li></ul>
+<h3>Where</h3>
+<ul><li>A control valve goes in each pipe from each water supply.</li>
+<li>With more than one supply, each connection gets a <b>check valve</b>, with a control valve on both sides of it.</li>
+<li>No control valve between a fire department connection and the main.</li></ul>
+<h3>Distances and heights</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Number</th></tr></thead><tbody>
+<tr><td>Post indicator valve (PIV) from the building</td><td>At least <b>40 ft</b></td></tr>
+<tr><td>PIV at a building under 40 ft tall</td><td>At least as far as the height of the wall that faces it</td></tr>
+<tr><td>Top of the post above final grade</td><td><b>32 to 40 in.</b></td></tr></tbody></table></div>
+<p>The 40 ft distance also applies to an outside backflow preventer with an indicating valve, and to a roadway-box valve. A <b>wall post indicator valve</b> is another choice.</p>
+<h3>Sectional valves</h3>
+<ul><li>No more than <b>six</b> fire protection connections between sectional valves</li>
+<li>On <b>each bank</b> where a main crosses a river, pond or lake</li>
+<li>Outside the foundation where a main runs under a building</li></ul>
+<h3>Signs and supervision</h3>
+<ul><li>Each valve gets a sign with its function and what it controls. Roadway-box gate valves don't need signs or supervision.</li>
+<li>Supervise by a monitored signal, a local signal at a constantly attended place, locking the valve, or sealing it inside an owner-controlled fence with <b>weekly</b> inspection.</li></ul>
+<h3>Valve pits</h3>
+<p>Protect them from earth movement, freezing and water. Mark the valve's location and keep the cover clear.</p>`,
+nums:[['Fastest an indicating valve may close','5 seconds'],['PIV distance from the building','At least 40 ft'],['Top of a PIV above grade','32 to 40 in.'],['Connections between sectional valves','No more than 6'],['Inspection of sealed valves in a fenced area','Weekly'],['Wrench for a roadway-box valve','T-wrench']]},
+
+{id:'fdc', std:'5.9', short:'Fire department connections', name:'Remote fire department connections', ed:'NFPA 24-2019 · 5.9', lesson:`
+<p>A <b>remote fire department connection (FDC)</b> ties into the underground main instead of the riser.</p>
+<h3>Valves</h3>
+<ul><li>A <b>listed check valve</b> goes in the pipe from each FDC.</li>
+<li><b>No control valve</b> between the FDC and the main.</li>
+<li>The FDC must not connect on the <b>suction side of a fire pump</b>.</li></ul>
+<h3>Couplings</h3>
+<ul><li>Internal threaded <b>swivel</b> fittings with NH standard threads. At least one is the 2.5 to 7.5 NH thread in NFPA 1963.</li>
+<li>If local threads differ, the <b>AHJ</b> names the thread.</li>
+<li>Nonthreaded couplings must be listed, and are used where the AHJ requires them.</li>
+<li>Plugs or caps must come off easily for the fire department.</li></ul>
+<h3>Drainage</h3>
+<ul><li>An approved <b>automatic drain valve</b> goes between the check valve and the hose coupling.</li>
+<li>If the AHJ allows it to be buried, it drains into <b>crushed stone or pea gravel</b>.</li>
+<li>It can be left out where the pipe isn't subject to freezing.</li></ul>
+<h3>Location and signs</h3>
+<ul><li>At the nearest point the fire apparatus can reach, or where the AHJ approves, with nothing in the way of the hose.</li>
+<li>The annex recommends <b>18 in. to 4 ft</b> above grade.</li>
+<li>Sign letters are raised or engraved, at least <b>1 in.</b> high, and name the type of system.</li>
+<li>Show the required inlet pressure where the demand is over <b>150 psi</b>.</li>
+<li>Show which part of the building, or which buildings, it feeds.</li></ul>
+<h3>FDC pipe</h3>
+<p>Steel pipe is allowed between the hose coupling and the check valve if it is <b>coated and wrapped outside</b> and <b>galvanized inside</b>.</p>`,
+nums:[['Valve required in FDC pipe','Listed check valve'],['FDC sign letter height','At least 1 in.'],['Demand that needs an inlet pressure sign','More than 150 psi'],['Recommended FDC height','18 in. to 4 ft above grade'],['Buried automatic drip drains into','Crushed stone or pea gravel'],['Hose connection thread standard','NFPA 1963']]},
+
+{id:'hyd', std:'Ch. 7', short:'Hydrants', name:'Private hydrants', ed:'NFPA 24-2019 · Ch. 7', lesson:`
+<h3>Connection</h3>
+<ul><li>The pipe from the main to the hydrant is at least <b>6 in.</b></li>
+<li>Each hydrant connection has a <b>listed control valve</b> within <b>20 ft</b> of the hydrant. It can be a gate valve in a roadway box.</li>
+<li><b>No check valves, detector checks or backflow preventers</b> in the pipe between the hydrant and the private main.</li>
+<li>Hydrants are both <b>listed and approved</b>.</li></ul>
+<h3>Location</h3>
+<ul><li>The AHJ sets the number and spacing. Public hydrants can count.</li>
+<li>At least <b>40 ft</b> from the building protected. Closer, or wall hydrants, needs the AHJ's approval.</li></ul>
+<h3>Height of the hose outlet</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Measured to the center of the outlet</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Above final grade, lowest</td><td><b>18 in.</b></td></tr>
+<tr><td>Above final grade, highest</td><td><b>36 in.</b></td></tr>
+<tr><td>In a hose house, above the floor</td><td>At least <b>12 in.</b></td></tr></tbody></table></div>
+<h3>Setting it</h3>
+<ul><li>Set it on flat stones, a concrete slab or other approved material.</li>
+<li>Put <b>small stones</b> around the drain.</li>
+<li>If groundwater is above the drain, or the soil won't drain, <b>plug the drain</b> before installation and mark the hydrant as needing to be <b>pumped out after use</b>.</li>
+<li>Restrain it, and protect it from vehicles without blocking its use.</li></ul>
+<p>Outlet threads are <b>NHS external</b> threads to NFPA 1963, unless the AHJ names another.</p>`,
+nums:[['Smallest pipe from main to hydrant','6 in.'],['Valve distance from the hydrant','Within 20 ft'],['Hydrant distance from the building','At least 40 ft'],['Hose outlet height above grade','18 to 36 in.'],['Hose outlet height in a hose house','At least 12 in. above the floor'],['Hydrant with a plugged drain','Marked to be pumped out after use']]},
+
+{id:'hose', std:'Ch. 8, 9', short:'Hose houses and master streams', name:'Hose houses and master streams', ed:'NFPA 24-2019 · Ch. 8, 9', lesson:`
+<h3>When hose is needed</h3>
+<p>Supply hose and equipment where hydrants are meant for use by <b>plant personnel or a fire brigade</b>. The amount depends on the hydrants, the hazard and the skills of the people using it. Consult the AHJ.</p>
+<h3>Hose house</h3>
+<ul><li>Over the hydrant or <b>right next to it</b>, with room for the hydrant wrench.</li>
+<li>Keeps out weather and vermin, and has <b>ventilation</b>.</li>
+<li>Shelves or racks for the hose, and a plain marking outside.</li></ul>
+<h3>Equipment in each hose house, besides the hose</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Number</th></tr></thead><tbody>
+<tr><td>Adjustable spray-solid stream nozzles with shutoff</td><td><b>2</b> for each hose size</td></tr>
+<tr><td>Hydrant wrench, besides the one on the hydrant</td><td><b>1</b></td></tr>
+<tr><td>Coupling spanners</td><td><b>4</b> for each hose size</td></tr>
+<tr><td>Hose coupling gaskets</td><td><b>2</b> for each hose size</td></tr></tbody></table></div>
+<p>With two sizes of hose, add <b>reducers or gated wyes</b>.</p>
+<ul><li>Hose conforms to <b>NFPA 1961</b>. Hose connections conform to <b>NFPA 1963</b>.</li>
+<li>Hydrants and hose can't be used for anything but fire-related service.</li>
+<li>The annex says not to remove all the hose at once for testing.</li></ul>
+<h3>Master streams</h3>
+<p>Monitor nozzles and similar equipment that deliver <b>more than 250 gpm</b>. Provide them for:</p>
+<ul><li>Large amounts of combustibles in yards</li><li>Average amounts of combustibles in hard-to-reach places</li><li>Special hazards, as the AHJ requires</li></ul>`,
+nums:[['Nozzles in a hose house','2 for each hose size'],['Coupling spanners in a hose house','4 for each hose size'],['Coupling gaskets in a hose house','2 for each hose size'],['Extra hydrant wrenches','1'],['Master stream flow','More than 250 gpm'],['Fire hose standard','NFPA 1961'],['Fire hose connection standard','NFPA 1963']]},
+
+{id:'pipe', std:'10.1 to 10.3', short:'Pipe, fittings and joints', name:'Underground pipe, fittings and joints', ed:'NFPA 24-2019 · 10.1 to 10.3', lesson:`
+<h3>Pipe you can use</h3>
+<ul><li>Pipe made to a standard in the NFPA 24 table, or pipe <b>listed for private fire service mains</b>.</li>
+<li>Rated for the system's highest working pressure, and <b>never less than 150 psi</b>. Fittings follow the same rule.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Material</th><th>Main standards</th></tr></thead><tbody>
+<tr><td>Ductile iron</td><td>AWWA C150, C151. Cement lining is C104, polyethylene wrap is C105, rubber gasket joints are C111.</td></tr>
+<tr><td>PVC</td><td>AWWA <b>C900</b> (4 to 12 in.), C905 (14 to 48 in.)</td></tr>
+<tr><td>Polyethylene</td><td>AWWA <b>C906</b></td></tr>
+<tr><td>Concrete</td><td>AWWA C300 to C303</td></tr>
+<tr><td>Copper</td><td>ASTM B75, B88, B251</td></tr></tbody></table></div>
+<p><b>Steel pipe is not in the general table.</b> It has its own table for FDC piping only. Other steel has to be specifically listed for underground fire service.</p>
+<div class="tip"><b>When the listing differs from NFPA 24, follow the listing</b> and the manufacturer's instructions.</div>
+<h3>Coming up into the building</h3>
+<p>Underground pipe can extend through the slab or wall no more than <b>24 in.</b> into the building.</p>
+<h3>Joints</h3>
+<ul><li>Threads: ASME B1.20.1.</li>
+<li>Grooved: a <b>listed combination</b> of fittings, gaskets and grooves. A listed coupling isn't always listed for underground use.</li>
+<li>Copper tube: <b>brazed</b>, or joined with pressure fittings.</li></ul>
+<h3>Choosing the pipe type and class</h3>
+<p>Look at working pressure, surges, depth, soil, corrosion and outside loads such as traffic.</p>`,
+nums:[['Lowest pressure rating for pipe and fittings','150 psi'],['Underground pipe into the building, limit','24 in.'],['PVC pipe, 4 to 12 in.','AWWA C900'],['Polyethylene pipe','AWWA C906'],['Copper tube joints','Brazed or pressure fittings'],['Listing differs from NFPA 24','Follow the listing']]},
+
+{id:'cover', std:'10.4.2', short:'Depth of cover', name:'Depth of cover', ed:'NFPA 24-2019 · 10.4.2', lesson:`
+<p>Depth of cover is measured from the <b>top of the pipe to final grade</b>.</p>
+<h3>The numbers</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Least cover</th></tr></thead><tbody>
+<tr><td>Where it freezes</td><td><b>12 in.</b> below the frost line</td></tr>
+<tr><td>Where freezing is not a factor</td><td><b>30 in.</b></td></tr>
+<tr><td>Under driveways and roadways</td><td><b>36 in.</b></td></tr>
+<tr><td>Under railroad tracks</td><td><b>4 ft</b>, or more if the railroad requires it</td></tr>
+<tr><td>Under large piles of heavy goods, or heavy shock and vibration</td><td><b>4 ft</b></td></tr></tbody></table></div>
+<ul><li>Sidewalks and walkways don't need the 36 in. depth.</li>
+<li>If listed pipe has a different bury depth, follow the listing.</li></ul>
+<div class="tip"><b>Use the deeper answer.</b> With a 24 in. frost line under a driveway, 24 + 12 is 36 in., and the driveway rule is also 36 in. With a 30 in. frost line, the cover becomes 42 in.</div>
+<h3>Other freeze rules</h3>
+<ul><li>Pipe beside a <b>vertical face</b>, such as a retaining wall, is set back the same distance as if it were buried.</li>
+<li>Pipe in a stream or raceway must stay in <b>running water all year</b>.</li>
+<li>Heat tracing has to be <b>listed for underground use</b>.</li>
+<li>Aboveground mains are protected from freezing by NFPA 13.</li></ul>
+<h3>Why private mains go deeper</h3>
+<p>Water in a private fire main normally <b>doesn't circulate</b>, so it freezes more easily than a public main. Loose, gravelly soil also needs more depth than compact clay.</p>`,
+nums:[['Cover below the frost line','12 in.'],['Cover where freezing is not a factor','30 in.'],['Cover under driveways and roadways','36 in.'],['Cover under railroad tracks','4 ft'],['Cover under heavy piles or vibration','4 ft'],['Depth is measured from','Top of pipe to final grade']]},
+
+{id:'bldg', std:'10.4, 10.5', short:'Corrosion, buildings, grounding', name:'Corrosion, mains under buildings and grounding', ed:'NFPA 24-2019 · 10.4.1, 10.4.3, 10.5', lesson:`
+<h3>Corrosion</h3>
+<ul><li>Clean bolted joint accessories and coat them with <b>asphalt or another corrosion-retarding material</b> after installation. Epoxy-coated parts don't need it.</li>
+<li>Where two <b>dissimilar metals</b> join, insulate the joint against electric current. Gray iron and ductile iron are not treated as dissimilar.</li></ul>
+<h3>Mains under buildings</h3>
+<ul><li>In general, mains can't run under buildings.</li>
+<li>A main that feeds the building's own system can go <b>up to 10 ft</b> under it to reach the riser, measured from the outside of the building.</li>
+<li>Pipe passes at least <b>12 in. below</b> the bottom of the foundation or footer, unless it is sleeved with an approved material.</li>
+<li><b>No pipe joints</b> directly under a footing.</li></ul>
+<h3>More than 10 ft: use a covered trench</h3>
+<ul><li>Accessible from <b>inside</b> the building</li><li>Rigid walls and a base, <b>noncombustible</b></li><li>A way to drain water</li><li>A <b>valve where the underground pipe enters</b> the trench</li><li>Underground-type pipe in the trench has <b>all joints restrained</b></li></ul>
+<p>The bury depths don't apply inside the trench, but the pipe still needs freeze protection.</p>
+<h3>Grounding and bonding</h3>
+<ul><li>Underground fire pipe is <b>never</b> used as a grounding electrode for an electrical system.</li>
+<li>It may still be <b>bonded</b> to the lightning protection grounding system under NFPA 780.</li></ul>`,
+nums:[['Farthest a main may run under a building','10 ft'],['Clearance below a foundation or footer','12 in.'],['More than 10 ft under a building','Covered trench'],['Fire main as a grounding electrode','Never allowed'],['Joint between dissimilar metals','Insulated'],['Lightning protection standard','NFPA 780']]},
+
+{id:'block', std:'10.6', short:'Thrust blocks', name:'Thrust and thrust blocks', ed:'NFPA 24-2019 · 10.6, 10.7, Annex A', lesson:`
+<p>Pressure pushes a fitting outward wherever pipe <b>changes direction or size</b>: bends, tees, wyes, dead ends and reducers. Mains must be restrained against that movement.</p>
+<h3>Thrust blocks</h3>
+<ul><li>Only where soil is <b>stable</b> and can resist the force.</li>
+<li>Placed between <b>undisturbed earth</b> and the fitting.</li>
+<li>Concrete no leaner than <b>1 part cement, 2½ parts sand, 5 parts stone</b>.</li>
+<li>Keep the joints reachable for repair where possible.</li>
+<li>Let the concrete harden before the hydrostatic test.</li></ul>
+<h3>How much thrust</h3>
+<p>The annex gives these at 100 psi. Multiply by your pressure ÷ 100.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipe</th><th>90° bend</th><th>Dead end</th></tr></thead><tbody>
+<tr><td>6 in.</td><td>5,288 lb</td><td>3,739 lb</td></tr><tr><td>8 in.</td><td>9,097 lb</td><td>6,433 lb</td></tr><tr><td>12 in.</td><td>19,353 lb</td><td>13,685 lb</td></tr></tbody></table></div>
+<h3>Size of the block</h3>
+<p><b>Area = thrust × safety factor ÷ soil bearing strength.</b> The usual safety factor is <b>1.5</b>.</p>
+<div class="tip"><b>Example:</b> an 8 in. 90° bend at 200 psi in 4,000 lb/ft² sand. Thrust is 9,097 × 2 = 18,194 lb. 18,194 × 1.5 ÷ 4,000 = <b>6.8 ft²</b>.</div>
+<h3>Soil strength</h3>
+<p>Muck is <b>0</b>, soft clay 1,000, silt 1,500, sandy silt 3,000, sand 4,000, sand clay 6,000 and hard clay 9,000 lb/ft².</p>
+<h3>Two kinds</h3>
+<ul><li><b>Bearing block:</b> pushes against soil beside the fitting.</li><li><b>Gravity block:</b> its weight holds down a vertical bend.</li></ul>
+<h3>Steep grades</h3>
+<ul><li>Restrain the pipe at the <b>bottom of the hill</b> and at any turn.</li><li>Bell ends face <b>uphill</b>.</li><li>A design professional decides the restraint for straight runs.</li></ul>`,
+nums:[['Thrust block concrete mix','1 cement, 2½ sand, 5 stone'],['Thrust block sits against','Undisturbed earth'],['Usual safety factor','1.5'],['Bearing strength of muck','0'],['Bearing strength of sand','4,000 lb/ft²'],['Bell ends on a hill face','Uphill'],['Block that resists by weight','Gravity block']]},
+
+{id:'rods', std:'10.6.2', short:'Restrained joints and rods', name:'Restrained joints, rods and clamps', ed:'NFPA 24-2019 · 10.6.2, 10.6.3', lesson:`
+<h3>Restrained joint systems</h3>
+<ul><li>Locking mechanical or push-on joints</li><li>Mechanical joints with <b>setscrew retainer glands</b></li><li>Bolted flange joints</li><li>Pipe clamps and tie rods</li><li>Other approved methods</li></ul>
+<h3>Joints that need no added restraint</h3>
+<p><b>Threaded, grooved, welded, heat-fused, and solvent-cemented</b> joints, as long as they pass the hydrostatic test without the pipe shifting.</p>
+<h3>Rods</h3>
+<ul><li>At least <b>5/8 in.</b> in diameter.</li>
+<li>Rods are used in <b>pairs</b> for each clamp and spaced evenly.</li>
+<li>Don't bend the threaded part.</li>
+<li>When rods go through mechanical joint bolt holes, 3/4 in. is the largest rod.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipe</th><th>5/8 in. rods</th><th>3/4 in. rods</th></tr></thead><tbody>
+<tr><td>4 in.</td><td>2</td><td>–</td></tr><tr><td>6 in.</td><td>2</td><td>–</td></tr><tr><td>8 in.</td><td>3</td><td>2</td></tr><tr><td>10 in.</td><td>4</td><td>3</td></tr><tr><td>12 in.</td><td>6</td><td>4</td></tr></tbody></table></div>
+<h3>Clamps and clamp bolts</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipe</th><th>Clamp</th><th>Bolt</th></tr></thead><tbody>
+<tr><td>4 and 6 in.</td><td>1/2 × 2 in.</td><td>5/8 in.</td></tr><tr><td>8 in.</td><td>5/8 × 2½ in.</td><td>5/8 in.</td></tr><tr><td>10 in.</td><td>5/8 × 2½ in.</td><td>3/4 in.</td></tr><tr><td>12 in.</td><td>5/8 × 3 in.</td><td>7/8 in.</td></tr></tbody></table></div>
+<ul><li>Clamp bolt holes are <b>1/8 in.</b> larger than the bolt. Rod holes in tee straps are <b>1/16 in.</b> larger than the rod.</li>
+<li>Washers can be cast iron or steel, round or square.</li></ul>
+<h3>Coating</h3>
+<p>After installation, clean rods, nuts, bolts, washers and clamps and coat them with <b>bituminous</b> or other corrosion-retarding material. Epoxy-coated parts don't need it.</p>`,
+nums:[['Smallest restraint rod','5/8 in.'],['5/8 in. rods for 6 in. pipe','2'],['5/8 in. rods for 8 in. pipe','3'],['5/8 in. rods for 12 in. pipe','6'],['Clamp bolt for 10 in. pipe','3/4 in.'],['Clamp bolt hole','1/8 in. larger than the bolt'],['Coating for rods and clamps','Bituminous or other corrosion-retarding']]},
+
+{id:'lay', std:'10.8, 10.9', short:'Laying pipe and backfill', name:'Laying pipe and backfilling', ed:'NFPA 24-2019 · 10.8, 10.9', lesson:`
+<h3>Handling</h3>
+<ul><li>Inspect pipe, valves, hydrants, gaskets and fittings <b>when received and again before installation</b>.</li>
+<li>Check them for cracks while they are <b>hanging above the trench</b>, then lower them with proper equipment.</li>
+<li>Never drop, dump, roll or skid them against other material.</li>
+<li>Keep the inside clean. When work stops, <b>plug or cover the open ends</b>.</li></ul>
+<h3>In the trench</h3>
+<ul><li>Support pipe along its <b>full length</b>, not on the bell ends or on blocks.</li>
+<li>If the ground is soft, provide other support.</li>
+<li>Check bolted joints by <b>bolt torque</b> or the method in the listing or instructions.</li></ul>
+<h3>Backfill</h3>
+<ul><li>Tamp it in layers, or puddle it, under and around the pipe.</li>
+<li>No ashes, cinders, refuse, organic matter or other corrosive material.</li>
+<li><b>No frozen earth.</b></li></ul>
+<h3>Largest particle within 1 ft of the pipe</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipe</th><th>Largest particle</th></tr></thead><tbody>
+<tr><td>4 in. and smaller</td><td><b>1/2 in.</b></td></tr><tr><td>6 to 12 in.</td><td><b>3/4 in.</b></td></tr><tr><td>Any other size</td><td><b>1½ in.</b></td></tr></tbody></table></div>
+<p>These apply when there is no other specification. For listed pipe, follow the manufacturer's instructions.</p>
+<h3>Trenches cut through rock</h3>
+<p>Tamped backfill at least <b>6 in.</b> under and around the pipe and at least <b>2 ft</b> above it.</p>`,
+nums:[['Rock trench, backfill under and around the pipe','6 in.'],['Rock trench, backfill above the pipe','2 ft'],['Largest particle, 4 in. pipe and smaller','1/2 in.'],['Largest particle, 6 to 12 in. pipe','3/4 in.'],['Open pipe ends when work stops','Plugged or covered'],['Pipe support in the trench','Full length']]},
+
+{id:'flush', std:'10.10.2.1', short:'Flushing', name:'Acceptance and flushing', ed:'NFPA 24-2019 · 10.10.1, 10.10.2.1', lesson:`
+<h3>The contractor's job</h3>
+<ol><li>Tell the <b>AHJ and the owner's representative</b> when testing will happen.</li><li>Do all required acceptance tests.</li><li>Fill out and sign the <b>contractor's material and test certificate</b>.</li></ol>
+<h3>Flushing</h3>
+<ul><li>Flush the underground pipe, the lead-ins and the hydrants <b>before connecting</b> to the system piping.</li>
+<li>Keep going until the water is <b>clear of debris</b>.</li>
+<li>Plan where the water will go.</li></ul>
+<h3>Flow to reach 10 ft per second</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Pipe</th><th>Flow</th></tr></thead><tbody>
+<tr><td>4 in.</td><td><b>390 gpm</b></td></tr><tr><td>6 in.</td><td><b>880 gpm</b></td></tr><tr><td>8 in.</td><td><b>1,560 gpm</b></td></tr><tr><td>10 in.</td><td><b>2,440 gpm</b></td></tr><tr><td>12 in.</td><td><b>3,520 gpm</b></td></tr></tbody></table></div>
+<p>If the supply can't reach these, use the <b>most flow available</b>.</p>
+<div class="tip"><b>To rebuild the table from memory:</b> multiply the pipe size by itself, then by about 24.5. 6 × 6 × 24.5 is 882.</div>
+<h3>From the annex</h3>
+<ul><li>10 ft per second is enough to move debris out of the pipe.</li>
+<li>Flush through hydrants at dead ends or aboveground outlets.</li>
+<li>On a looped system, close divisional valves to get high flow through <b>one line at a time</b>.</li>
+<li>Fire pump <b>suction pipe</b> needs the higher flows in NFPA 20.</li></ul>`,
+nums:[['Flushing velocity','10 ft per second'],['Flush flow, 4 in. pipe','390 gpm'],['Flush flow, 6 in. pipe','880 gpm'],['Flush flow, 8 in. pipe','1,560 gpm'],['Flush flow, 10 in. pipe','2,440 gpm'],['Flush flow, 12 in. pipe','3,520 gpm'],['When to stop flushing','When the water is clear of debris']]},
+
+{id:'hydro', std:'10.10.2.2', short:'Hydrostatic and operating tests', name:'Hydrostatic, operating and backflow tests', ed:'NFPA 24-2019 · 10.10.2.2 to .5', lesson:`
+<h3>Hydrostatic test</h3>
+<p><b>200 psi, or 50 psi over the working pressure, whichever is greater, for 2 hours.</b> Hold it within 5 psi.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Working pressure</th><th>Test at</th></tr></thead><tbody>
+<tr><td>100 psi</td><td>200 psi</td></tr><tr><td>150 psi</td><td>200 psi</td></tr><tr><td>175 psi</td><td>225 psi</td></tr><tr><td>70 psi supply + 120 psi pump churn</td><td>240 psi</td></tr></tbody></table></div>
+<ul><li>It passes with a pressure loss under <b>5 psi</b>, or with no visible leakage.</li>
+<li>Read the gauge at the <b>lowest elevation</b>: at a hydrant outlet, or at the lowest point if there are no hydrants.</li></ul>
+<h3>Backfill before the test</h3>
+<ul><li>Backfill <b>between the joints</b> first, so the pipe can't move.</li>
+<li>Joints can be covered where an open trench is a safety hazard, but then the contractor is responsible for finding and fixing leaks.</li></ul>
+<h3>Added water</h3>
+<p>If water is added to hold the pressure, measure it. The limit is:</p>
+<div class="tip"><b>L = S × D × √P ÷ 148,000</b><br>L is gallons per hour, S is feet of pipe, D is pipe size in inches, and P is test pressure.<br><b>Example:</b> 1,000 ft of 8 in. pipe at 225 psi. 1,000 × 8 × 15 ÷ 148,000 = <b>0.81 gal per hour</b>.</div>
+<h3>Operating tests</h3>
+<ul><li>Open and close <b>each hydrant</b> fully under system pressure. Check that dry barrel hydrants drain.</li>
+<li>Close and open <b>every control valve</b> fully under pressure.</li>
+<li>If fire pumps feed the main, do this with the <b>pumps running</b>.</li></ul>
+<h3>Backflow preventer</h3>
+<p><b>Forward flow</b> test it at no less than the system demand, including hose streams where they apply.</p>`,
+nums:[['Hydrostatic test, usual pressure','200 psi'],['Working pressure over 150 psi','Test at working pressure + 50 psi'],['Hydrostatic test time','2 hours'],['Pressure loss allowed','Less than 5 psi'],['Where the test gauge goes','Lowest elevation'],['Added water limit','S × D × √P ÷ 148,000'],['Backflow preventer test flow','System demand, with hose streams']]},
+
+{id:'flow', std:'Annex C, D', short:'Flow tests and hydrant colors', name:'Hydrant flow tests and color marking', ed:'NFPA 24-2019 · Annex C, D', lesson:`
+<p>The annexes are recommendations, not requirements.</p>
+<h3>Running a flow test</h3>
+<ol><li>Pick a residual hydrant <b>between the flow hydrants and the large mains</b> that feed the area.</li>
+<li>Put the 200 psi gauge on it, bleed the air and read <b>static</b> pressure.</li>
+<li>Open the flow hydrants <b>one at a time</b>.</li>
+<li>Read the pitot pressures and the <b>residual</b> pressure together.</li>
+<li>Close hydrants <b>slowly, one at a time</b>.</li></ol>
+<ul><li>Aim for a pressure drop of at least <b>25%</b>, or flow the full demand.</li>
+<li>Test during ordinary demand.</li>
+<li>Calibrate gauges at least every <b>12 months</b>.</li></ul>
+<h3>Pitot readings</h3>
+<ul><li>Use a <b>2½ in. outlet</b> rather than the pumper outlet.</li>
+<li>Hold the pitot in the center of the stream, <b>half the outlet's diameter</b> away.</li>
+<li>Stay between <b>10 and 30 psi</b>.</li></ul>
+<div class="tip"><b>Q = 29.84 × c × d² × √p</b><br>c is 0.90 for a smooth, rounded outlet and 0.80 for a square, sharp one.<br><b>Example:</b> 2½ in. smooth outlet at 16 psi. 29.84 × 0.90 × 6.25 × 4 = <b>671 gpm</b>.</div>
+<h3>Rating and colors</h3>
+<p>Hydrants are rated at <b>20 psi residual</b>. If static is under 40 psi, use half the static pressure.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Class</th><th>Rated flow</th><th>Top and caps</th></tr></thead><tbody>
+<tr><td>AA</td><td>1,500 gpm or more</td><td><b>Light blue</b></td></tr><tr><td>A</td><td>1,000 to 1,499</td><td><b>Green</b></td></tr><tr><td>B</td><td>500 to 999</td><td><b>Orange</b></td></tr><tr><td>C</td><td>Less than 500</td><td><b>Red</b></td></tr></tbody></table></div>
+<p>Public hydrant barrels are <b>chrome yellow</b> unless another color is already in use. Private hydrants on public streets are painted <b>red</b> or another color that sets them apart.</p>`,
+nums:[['Residual pressure for rating hydrants','20 psi'],['Class AA hydrant','1,500 gpm or more, light blue'],['Class A hydrant','1,000 to 1,499 gpm, green'],['Class B hydrant','500 to 999 gpm, orange'],['Class C hydrant','Less than 500 gpm, red'],['Pitot readings to aim for','10 to 30 psi'],['Pressure drop to aim for in a flow test','At least 25%'],['Coefficient, smooth rounded outlet','0.90']]}
+];
+
+/* ---------- questions ----------
+   [lesson, question, [right, wrong, wrong, wrong] or T/F, why, reference]. Choices are shuffled on screen.
+   Saved progress is keyed to list position, so add new questions at the end. */
+const TF=['True','False'];const T=0,F=1;
+const Q = [
+["start","Which standard do all TFM10 questions come from?",["NFPA 24","NFPA 13","NFPA 20","NFPA 25"],"NFPA 24 covers private fire service mains and their appurtenances.","TDI, TFM10 references"],
+["start","Which edition of NFPA 24 does Texas adopt?",["2019","2013","2016","2022"],"The Texas sprinkler rules list NFPA 24-2019.","28 TAC §34.707"],
+["start","Which underground main falls under NFPA 24?",["A private main that feeds a warehouse's hydrants","A city main in a public street","A 2 in. main for an NFPA 13R building","A main for an NFPA 13D home"],"Utility mains, small 13R mains and 13D mains are left out.","NFPA 24-2019, 1.1"],
+["start","A 3 in. underground main serves an NFPA 13R apartment building. Does NFPA 24 apply?",["No, because it is smaller than 4 in.","Yes, because it serves sprinklers","Yes, because it is underground","No, because 13R mains are never covered"],"Mains under 4 in. for 13R systems are outside the standard.","NFPA 24-2019, 1.1.4"],
+["start","A 6 in. underground main serves an NFPA 13R building. Does NFPA 24 apply?",["Yes, because it is 4 in. or larger","No, because it is a 13R system","No, because it is larger than 4 in.","Only if it also feeds hydrants"],"Only 13R mains smaller than 4 in. are left out.","NFPA 24-2019, 1.1.4"],
+["start","One private main carries both fire and domestic water. Does NFPA 24 apply?",["Yes, it covers combined mains","No, domestic use removes it","Only if the main is over 6 in.","Only if a utility operates it"],"Combined service mains for fire and other uses are covered.","NFPA 24-2019, 1.1.2"],
+["start","NFPA 24 applies to a main that is privately owned but operated as a water utility.",F,"Those mains are outside the standard, like mains a utility controls.","NFPA 24-2019, 1.1.3"],
+["start","Which NFPA 24 chapter covers depth of cover, thrust blocks and testing?",["Chapter 10","Chapter 6","Chapter 7","Chapter 12"],"Chapter 10 has the underground requirements.","NFPA 24-2019, Ch. 10"],
+["start","After a private main is in service, which standard covers its care?",["NFPA 25","NFPA 20","NFPA 22","NFPA 291"],"Inspection, testing and maintenance follow NFPA 25.","NFPA 24-2019, 14.1"],
+["start","A contractor wants to use a method NFPA 24 doesn't describe. What is needed?",["Technical documentation and the AHJ's approval","A letter from the pipe supplier","A waiver signed by the building owner","Nothing, if the method costs more"],"The AHJ reviews proof that the method is equal or better.","NFPA 24-2019, 1.4"],
+["defs","What does \"approved\" mean in NFPA 24?",["Acceptable to the authority having jurisdiction","Tested by a national laboratory","Accepted in writing by the building owner","Marked by the manufacturer"],"Listed and labeled are separate terms.","NFPA 24-2019, 3.2.1"],
+["defs","Where does a private main that feeds a sprinkler system end?",["At the base of the system riser","At the property line","At the first sprinkler on the system","At the city main"],"The main runs from the water source to the base of the riser.","NFPA 24-2019, 3.3.13"],
+["defs","Which hydrant has its main valve below the frost line?",["Dry barrel","Wet barrel","Flow hydrant","Wall hydrant"],"It is also called a frostproof hydrant.","NFPA 24-2019, 3.4.1.1"],
+["defs","Which hydrant has a valve at each outlet and is used where it doesn't freeze?",["Wet barrel","Dry barrel","Residual hydrant","Flush hydrant"],"Water stands in the barrel, so it can't be used where it freezes.","NFPA 24-2019, 3.4.1.6"],
+["defs","What is static pressure?",["Pressure with no hydrants flowing","Pressure while hydrants are flowing","Pressure at the pitot tube","Pressure at pump churn"],"It is read at the residual hydrant before any hydrant is opened.","NFPA 24-2019, 3.3.11.2"],
+["defs","During a flow test, where is residual pressure read?",["At the residual hydrant","At each flow hydrant","At the system riser","At the water plant"],"Flow is measured at the flow hydrants. Pressure is read at the residual hydrant.","NFPA 24-2019, 3.3.11.1"],
+["defs","Which of these is an indicating valve?",["OS&Y gate valve","Swing check valve","Underground gate valve in a roadway box","Automatic drip"],"An OS&Y valve shows its position by its stem.","NFPA 24-2019, A.3.3.17.2"],
+["defs","Which valve counts as a control valve?",["A post indicator valve on the main","A relief valve on the fire pump","A check valve at the FDC","A drain valve at the riser"],"Drain, check and relief valves are not control valves.","NFPA 24-2019, A.3.3.3"],
+["defs","What is a hydrant butt?",["The hose connection outlet of a hydrant","The base that sits on the slab","The stem that opens the valve","The elbow below the barrel"],"The term is used often in flow testing.","NFPA 24-2019, 3.3.9"],
+["defs","An automatic drip removes water from piping by gravity.",T,"It is also called an automatic drain valve or ball drip.","NFPA 24-2019, 3.3.2"],
+["defs","Which test raises pressure in a closed system to check for leaks?",["Hydrostatic test","Flow test","Flushing test","Forward flow test"],"A flow test measures supply, and flushing clears debris.","NFPA 24-2019, 3.3.16"],
+["plans","When must working plans go to the AHJ?",["Before any equipment is installed","Within 10 days after installation","After the hydrostatic test","When the owner asks for them"],"The AHJ approves plans before installation or remodeling.","NFPA 24-2019, 4.1.1"],
+["plans","A crew needs to move a main 15 ft from where the approved plans show it. Who must allow it?",["The AHJ","The pipe manufacturer","The general contractor","No one, if it is under 20 ft"],"Any change from approved plans needs the AHJ's permission.","NFPA 24-2019, 4.1.2"],
+["plans","Which depth do working plans show for a main?",["Depth of the top of the pipe below grade","Depth of the bottom of the trench","Depth of the center of the pipe","Depth of the frost line only"],"The top of the pipe is the reference point for cover.","NFPA 24-2019, 4.1.3"],
+["plans","What is the smallest main that can supply a hydrant?",["6 in.","4 in.","8 in.","10 in."],"Smaller mains are allowed only where no hydrants are supplied.","NFPA 24-2019, 13.1"],
+["plans","A main feeds only a hydraulically calculated sprinkler system. Can it be 4 in.?",["Yes, if calculations show it meets the demand","No, 6 in. is always the smallest","Yes, and no calculations are needed for it","No, unless it also feeds a hydrant"],"Mains that don't supply hydrants can be smaller than 6 in.","NFPA 24-2019, 13.2"],
+["plans","A sprinkler system isn't hydraulically calculated. How large must its main be?",["At least as large as the riser","At least twice the riser","One size smaller than the riser","Always 8 in."],"The riser sets the smallest size for these systems.","NFPA 24-2019, 13.2"],
+["plans","Which formula does NFPA 24 use for friction loss?",["Hazen-Williams","Darcy-Weisbach","Manning","Bernoulli"],"It uses flow, the C factor and the pipe's actual inside diameter.","NFPA 24-2019, 11.1"],
+["plans","Which inside diameter is used in calculations for lined pipe?",["The one in the manufacturer's literature","The nominal pipe size","The outside diameter minus 1 in.","The size of the next smaller pipe"],"A lining makes the opening smaller, so use the maker's number.","NFPA 24-2019, 10.1.3"],
+["plans","When is the AHJ consulted about installing or remodeling a main?",["Always, before the work","Only for mains over 6 in.","Only if hydrants are added","Only when a pump is used"],"The standard says the AHJ is always consulted.","NFPA 24-2019, 4.2.2"],
+["plans","Working plans show the method of restraint for mains and hydrants.",T,"Restraint is on the list for both.","NFPA 24-2019, 4.1.3"],
+["supply","A private main can use a city water connection as its supply when the waterworks system is",["reliable","less than 10 years old","larger than 12 in.","fed by a gravity tank"],"A connection to a reliable waterworks system is acceptable.","NFPA 24-2019, 5.1.1"],
+["supply","How are the flow and pressure of a public water supply found?",["From waterflow test data","From the size of the meter","From the water bill history","From the hydrant's color alone"],"Another approved method can also be used.","NFPA 24-2019, 5.1.2"],
+["supply","When may a pressure-regulating valve be used in a private main?",["When acceptable to the AHJ","Whenever pressure is over 100 psi","When the pipe is PVC","When the owner asks for one"],"They are not allowed otherwise.","NFPA 24-2019, 5.3.1"],
+["supply","A meter is required on a fire main. What must it be?",["Listed for fire protection service","The same size as the domestic meter","Made of bronze","Installed inside the building"],"Meters have to be listed for this use.","NFPA 24-2019, 5.3.2"],
+["supply","A private main takes water from a lake. What protects the intake?",["Double, removable screens or strainers","One fixed screen set in concrete","A check valve at the shore","A pressure-regulating valve"],"The connection is also designed to avoid mud and sediment.","NFPA 24-2019, 5.8"],
+["supply","Which standard covers a fire pump that feeds a private main?",["NFPA 20","NFPA 22","NFPA 25","NFPA 14"],"NFPA 22 covers water tanks.","NFPA 24-2019, 5.6"],
+["supply","Which standard covers a water tank that feeds a private main?",["NFPA 22","NFPA 20","NFPA 13","NFPA 780"],"NFPA 20 covers fire pumps.","NFPA 24-2019, 5.7"],
+["supply","A city's health department has rules on cross-connections. What must the installer do?",["Find out the rules and follow them","Follow them only if a pump is used","Ignore them on fire mains","Ask the owner for a waiver"],"The public health authority's requirements must be followed.","NFPA 24-2019, 5.4.1"],
+["supply","Who can allow a check valve in place of a backflow preventer?",["The AHJ","The installing contractor","The building owner","The valve manufacturer"],"The check valve still has to be listed for fire protection service.","NFPA 24-2019, 5.4.2.1"],
+["supply","The annex recommends feeding mains from both directions to avoid",["dead ends","high pressure","thrust blocks","meter pits"],"A looped main is more reliable than a dead-end main.","NFPA 24-2019, A.5.1"],
+["supply","The annex says to adjust flow test data for seasonal changes and future demand.",T,"Supplies can change during the day, during the year and as use grows.","NFPA 24-2019, A.5.1.2"],
+["valve","What kind of valve is required on a connection to a water supply?",["A listed indicating valve","Any quarter-turn valve","A brass globe valve","A listed relief valve"],"There are limited exceptions for roadway boxes and taps.","NFPA 24-2019, 6.1.1"],
+["valve","What is the shortest time an indicating valve may take to close from fully open?",["5 seconds","1 second","2 seconds","10 seconds"],"Closing slowly limits water hammer.","NFPA 24-2019, 6.1.2"],
+["valve","How far from the building does a post indicator valve go at a 60 ft tall building?",["At least 40 ft","At least 10 ft","At least 20 ft","At least 60 ft"],"40 ft is the rule unless the building is under 40 ft tall.","NFPA 24-2019, 6.2.9"],
+["valve","A building is 25 ft tall. How close may a post indicator valve be?",["25 ft","10 ft","12 ft","18 ft"],"It can be as close as the height of the wall that faces it.","NFPA 24-2019, 6.2.9"],
+["valve","How high is the top of a post indicator valve above final grade?",["32 to 40 in.","18 to 36 in.","12 to 24 in.","40 to 48 in."],"18 to 36 in. is the range for hydrant hose outlets.","NFPA 24-2019, 6.3.1"],
+["valve","What is the most fire protection connections allowed between sectional valves?",["Six","Four","Eight","Ten"],"This limits how much is shut off for a break or a repair.","NFPA 24-2019, 6.6.1"],
+["valve","A private main crosses a pond. Where do sectional valves go?",["On each bank","On one bank only","In the middle, in a pit","At the pump house only"],"A break under the water can then be isolated from both sides.","NFPA 24-2019, 6.6.2"],
+["valve","A main has two water supplies. What goes in each connection?",["A check valve with a control valve on each side","A relief valve with a drain on each side","A pressure-regulating valve","A relief valve with a drain"],"The control valves let the check valve be serviced.","NFPA 24-2019, 6.2.2"],
+["valve","What must be kept with a gate valve in a roadway box?",["A T-wrench","A spanner","A pitot gauge","A spare bonnet"],"The valve can't be operated without it.","NFPA 24-2019, 6.1.1.3"],
+["valve","A site gets three new underground gate valves. How must they open?",["All in the same direction","Each in a different direction","Clockwise on hydrants only","In any direction, if tagged"],"Mixed directions can lead to closing a valve by mistake.","NFPA 24-2019, 6.1.1.3.1"],
+["valve","Valves are sealed open inside a fenced area the owner controls. How often are they inspected?",["Weekly","Daily","Monthly","Yearly"],"This is one of four ways to supervise control valves.","NFPA 24-2019, 6.7.2"],
+["valve","An underground gate valve with a roadway box must be electronically supervised.",F,"Supervision isn't required for these valves.","NFPA 24-2019, 6.7.3"],
+["fdc","Which valve is required in the pipe from a fire department connection?",["A listed check valve","A listed gate valve","A pressure-regulating valve","A ball valve with a lock"],"It keeps system water from flowing back out.","NFPA 24-2019, 5.9.3.1"],
+["fdc","Where may a control valve not be installed?",["Between the fire department connection and the main","In a hydrant lateral","On the main at the property line","At the base of the sprinkler system riser"],"A closed valve there would block the fire department's water.","NFPA 24-2019, 5.9.3.2"],
+["fdc","How tall must the letters on a remote FDC sign be?",["At least 1 in.","At least 1/2 in.","At least 2 in.","At least 3 in."],"They must also be raised or engraved.","NFPA 24-2019, 5.9.5.3"],
+["fdc","A system needs 165 psi at the FDC. What must the sign show?",["The required inlet pressure","The date of the last test","The pipe material","The contractor's phone number"],"It is required when the demand is over 150 psi.","NFPA 24-2019, 5.9.5.4"],
+["fdc","What goes between the FDC's check valve and the hose coupling?",["An automatic drain valve","A listed control valve","A water meter","A sectional valve"],"It drains the pipe so it doesn't freeze.","NFPA 24-2019, 5.9.4.1"],
+["fdc","The AHJ allows an automatic drip to be buried. Where does it discharge?",["Into crushed stone or pea gravel","Into compacted clay soil","Into the sanitary sewer","Onto the sidewalk"],"The stone bed lets the water soak away.","NFPA 24-2019, 5.9.4.2.2"],
+["fdc","Where may a remote FDC never be connected?",["On the suction side of a fire pump","On the discharge side of a fire pump","On a looped main","On a main that also feeds hydrants"],"Pumping into the suction side could harm the pump or the supply.","NFPA 24-2019, 5.9.5.6"],
+["fdc","The local fire department uses a different hose thread than NFPA 1963. Who names the thread to use?",["The AHJ","The hose supplier","The sprinkler contractor","The building owner"],"The thread has to match the local equipment.","NFPA 24-2019, 5.9.2.3"],
+["fdc","What height does the annex recommend for an FDC?",["18 in. to 4 ft above grade","6 in. to 12 in. above grade","4 ft to 6 ft above grade","Level with the sidewalk"],"This keeps it easy to reach with hose.","NFPA 24-2019, A.5.9"],
+["fdc","What steel pipe may be used between an FDC coupling and its check valve?",["Coated and wrapped outside, galvanized inside","Plain black steel, primed and painted red","Galvanized outside only","Any steel pipe over 4 in."],"The outside coating and wrapping must be approved.","NFPA 24-2019, 10.1.1.3"],
+["fdc","One remote FDC serves three buildings. What does its sign need?",["The buildings it serves","The tallest building only","The owner's name","The distance to each building"],"The fire department has to know where the water goes.","NFPA 24-2019, 5.9.5.7"],
+["hyd","What is the smallest pipe allowed between a main and a hydrant?",["6 in.","2½ in.","4 in.","8 in."],"It matches the smallest main that can feed hydrants.","NFPA 24-2019, 7.1.1.1"],
+["hyd","How close to a hydrant must its control valve be?",["Within 20 ft","Within 5 ft","Within 40 ft","Within 50 ft"],"Other locations need the AHJ's approval.","NFPA 24-2019, 7.1.1.2.2"],
+["hyd","How far from the protected building must a hydrant be?",["At least 40 ft","At least 10 ft","At least 20 ft","At least 100 ft"],"Closer locations need the AHJ's approval.","NFPA 24-2019, 7.2.3"],
+["hyd","What is the lowest the center of a hydrant hose outlet may be above final grade?",["18 in.","6 in.","12 in.","24 in."],"12 in. is the lowest inside a hose house, above its floor.","NFPA 24-2019, 7.3.3"],
+["hyd","What is the highest the center of a hydrant hose outlet may be above final grade?",["36 in.","24 in.","30 in.","48 in."],"The range is 18 to 36 in.","NFPA 24-2019, 7.3.3.1"],
+["hyd","Groundwater stands above a hydrant's drain. What must be done?",["Plug the drain before installation","Add a second drain","Raise the main 2 ft","Leave the hydrant partly open"],"The hydrant is then marked to be pumped out after use.","NFPA 24-2019, 7.3.2.1"],
+["hyd","How is a hydrant with a plugged drain marked?",["To show it must be pumped out after use","To show it is out of service","To show it has low flow","To show it is a public hydrant"],"Water left in the barrel could freeze and damage it.","NFPA 24-2019, 7.3.2.1.1"],
+["hyd","Which may not be installed in the pipe between a hydrant and the private main?",["A backflow preventer","A gate valve with a roadway box","A restrained joint","A thrust block at the elbow"],"Check valves and detector checks are also not allowed there.","NFPA 24-2019, 7.3.6"],
+["hyd","What goes around a hydrant's drain?",["Small stones","Tamped clay","Poured concrete","Waterproof mastic"],"Stones let the barrel drain into the ground.","NFPA 24-2019, 7.3.2"],
+["hyd","What does a hydrant sit on?",["Flat stones or a concrete slab","Loose backfill or bare soil","Two wood blocks","The bell of the pipe"],"Other approved materials are also allowed.","NFPA 24-2019, 7.3.1"],
+["hyd","Who decides the number and spacing of private hydrants?",["The AHJ","The hydrant manufacturer","The water utility's customers","The pipe installer"],"NFPA 24 leaves the number and spacing to the AHJ.","NFPA 24-2019, 7.2.1"],
+["hyd","Public hydrants can never count toward the hydrants a site needs.",F,"They can be recognized as meeting all or part of the requirement.","NFPA 24-2019, 7.2.2"],
+["hose","When is hose required at private hydrants?",["When plant personnel or a fire brigade will use them","At every private hydrant","Only when the main is over 8 in.","When the building is not protected by sprinklers"],"Hydrants used only by the fire department don't need hose.","NFPA 24-2019, 8.1.1"],
+["hose","Where does a hose house go?",["Over or right next to the hydrant","Within 100 ft of the hydrant","Inside the protected building","At the property entrance"],"Hose has to reach the hydrant quickly.","NFPA 24-2019, 8.2.1"],
+["hose","How many nozzles does a hose house need for each size of hose?",["Two","One","Three","Four"],"They are adjustable spray-solid stream nozzles with shutoffs.","NFPA 24-2019, 8.6.1"],
+["hose","How many coupling spanners does a hose house need for each size of hose?",["Four","One","Two","Six"],"Two is the number of nozzles and gaskets.","NFPA 24-2019, 8.6.1"],
+["hose","A hydrant already has a wrench on it. Does the hose house need one?",["Yes, one more","No, one is enough","Yes, two more","Only if there are two hose sizes"],"The hose house wrench is in addition to the one on the hydrant.","NFPA 24-2019, 8.6.1"],
+["hose","A hose house has 1½ in. and 2½ in. hose. What else is needed?",["Reducers or gated wyes","A second monitor nozzle","A pressure gauge","A monitor nozzle"],"These let both sizes be used from the hydrant.","NFPA 24-2019, 8.6.2"],
+["hose","A master stream delivers more than",["250 gpm","100 gpm","150 gpm","500 gpm"],"Monitor nozzles are the common example.","NFPA 24-2019, 9.1"],
+["hose","Where are master streams needed?",["Yards with large amounts of combustibles","Offices with light hazards","Buildings that are more than 40 ft tall","Parking lots with one hydrant"],"They are also for hard-to-reach combustibles and special hazards.","NFPA 24-2019, 9.2"],
+["hose","Which standard does fire hose have to meet?",["NFPA 1961","NFPA 1963","NFPA 1981","NFPA 780"],"NFPA 1963 covers hose connections.","NFPA 24-2019, 8.1.3"],
+["hose","May a private fire hydrant be used to wash down a parking lot?",["No, only fire-related use is allowed","Yes, if the owner agrees","Yes, for less than an hour","Yes, if a backflow preventer is used"],"Domestic use of hydrants and hose is prohibited.","NFPA 24-2019, 8.7"],
+["pipe","What is the lowest pressure rating allowed for underground fire main pipe?",["150 psi","100 psi","175 psi","200 psi"],"It also has to be rated for the highest working pressure.","NFPA 24-2019, 10.1.2"],
+["pipe","A main has a working pressure of 190 psi. What rating must its fittings have?",["At least 190 psi","At least 100 psi","Exactly 150 psi","At least 380 psi"],"150 psi is the floor, and the working pressure is higher here.","NFPA 24-2019, 10.2.2"],
+["pipe","How far into a building may underground pipe extend through the slab or wall?",["24 in.","12 in.","36 in.","10 ft"],"10 ft is the limit for running under a building to reach the riser.","NFPA 24-2019, 10.1.4"],
+["pipe","A pipe's listing calls for something different from NFPA 24. Which is followed?",["The listing","NFPA 24","Whichever is cheaper","The plumbing code"],"Listing limits and installation instructions apply.","NFPA 24-2019, 10.1.1.2.2"],
+["pipe","Which standard covers 8 in. PVC pressure pipe?",["AWWA C900","AWWA C151","AWWA C906","ASTM A795"],"C900 covers 4 through 12 in. PVC.","NFPA 24-2019, Table 10.1.1.1"],
+["pipe","Which standard covers polyethylene pressure pipe?",["AWWA C906","AWWA C104","AWWA C900","AWWA C300"],"C900 is PVC, and C300 is concrete pipe.","NFPA 24-2019, Table 10.1.1.1"],
+["pipe","AWWA C151 is the standard for which pipe?",["Ductile iron","PVC","Concrete","Copper"],"C151 covers centrifugally cast ductile iron pipe.","NFPA 24-2019, Table 10.1.1.1"],
+["pipe","Plain black steel pipe that isn't listed for underground fire service is proposed for a 200 ft main. Is it allowed?",["No, steel isn't in the general pipe table","Yes, if it is Schedule 40 or heavier","Yes, if it is painted","Yes, if it is buried 4 ft"],"Steel has its own table, which is only for FDC piping.","NFPA 24-2019, 10.1.1"],
+["pipe","How is copper tube joined underground?",["Brazed or with pressure fittings","Soft soldered","Threaded","With rubber push-on joints"],"These are the methods the standard allows for copper tube.","NFPA 24-2019, 10.3.6"],
+["pipe","Pipe joined with grooved fittings needs a listed combination of",["fittings, gaskets and grooves","bolts, nuts and washers","pipe, paint and primer","clamps, rods and straps"],"The parts are listed to work together.","NFPA 24-2019, 10.3.5.3"],
+["pipe","Every listed grooved coupling is listed for underground use.",F,"The annex warns that a listing doesn't always cover burial.","NFPA 24-2019, A.10.3.5.3"],
+["pipe","Which is a factor in choosing the type and class of pipe?",["Soil conditions","The color of the pipe","The season of the year","The size of the crew"],"Pressure, surges, depth, corrosion and outside loads also matter.","NFPA 24-2019, A.10.1.1"],
+["cover","Depth of cover is measured from final grade to",["the top of the pipe","the center of the pipe","the bottom of the pipe","the bottom of the trench"],"All the depth rules use the top of the pipe.","NFPA 24-2019, 10.4.2.1.2"],
+["cover","How far below the frost line must the top of a main be?",["12 in.","6 in.","18 in.","24 in."],"This protects the main from freezing.","NFPA 24-2019, 10.4.2.1.1"],
+["cover","Freezing is not a factor, and the main is under a lawn. What is the least cover?",["30 in.","12 in.","18 in.","36 in."],"30 in. protects it from mechanical damage.","NFPA 24-2019, 10.4.2.2.2"],
+["cover","What is the least cover for a main under a driveway?",["36 in.","24 in.","30 in.","48 in."],"Roadways have the same rule.","NFPA 24-2019, 10.4.2.2.3"],
+["cover","What is the least cover for a main under railroad tracks?",["4 ft","2½ ft","3 ft","6 ft"],"The railroad can require more.","NFPA 24-2019, 10.4.2.2.4"],
+["cover","A main runs under a yard where heavy steel coils are stacked. What is the least cover?",["4 ft","2 ft","2½ ft","3 ft"],"Heavy piles, shock and vibration call for 4 ft.","NFPA 24-2019, 10.4.2.2.5"],
+["cover","The frost line is 28 in. deep, and the main is under grass. What is the least cover?",["40 in.","28 in.","30 in.","34 in."],"28 + 12 is 40 in., which is more than the 30 in. minimum.","NFPA 24-2019, 10.4.2.1.1"],
+["cover","The frost line is 10 in. deep, and the main is under a roadway. What is the least cover?",["36 in.","10 in.","22 in.","30 in."],"10 + 12 is only 22 in., so the roadway rule controls.","NFPA 24-2019, 10.4.2.2.3"],
+["cover","The frost line is 6 in. deep, and the main is under a lawn. What is the least cover?",["30 in.","12 in.","18 in.","36 in."],"6 + 12 is only 18 in., so the 30 in. minimum controls.","NFPA 24-2019, 10.4.2.2.2"],
+["cover","A main crosses under a concrete sidewalk. Does the 36 in. roadway depth apply?",["No, sidewalks are exempt from it","Yes, all paving counts","Yes, if it is over 4 in. thick","No, unless the main is PVC"],"Pedestrian paving doesn't need the roadway depth.","NFPA 24-2019, 10.4.2.2.3.1"],
+["cover","Why do private fire mains need more cover than public mains?",["Their water normally doesn't circulate","They run at a lower pressure than public mains","They use thinner pipe","They are always smaller"],"Still water freezes more easily.","NFPA 24-2019, A.10.4.2"],
+["cover","Heat tracing on buried pipe must be listed for underground use.",T,"Heat tracing without that listing is only for the short piece that enters the building.","NFPA 24-2019, 10.4.2.1.7"],
+["bldg","How far under a building may a main run to reach its riser?",["10 ft","2 ft","5 ft","20 ft"],"It is measured from the outside of the building.","NFPA 24-2019, 10.4.3.1"],
+["bldg","A main passes below a footer without a sleeve. How much clearance does it need?",["At least 12 in.","At least 2 in.","At least 6 in.","At least 24 in."],"A sleeve of approved material removes this requirement.","NFPA 24-2019, 10.4.3.1.2"],
+["bldg","What may not be placed directly under a foundation footing?",["A pipe joint","A straight piece of pipe","A pipe sleeve","Coated pipe"],"A joint there couldn't be reached for repair.","NFPA 24-2019, 10.4.3.1.1"],
+["bldg","A main must run 45 ft under a building to its riser. What is required?",["A covered trench","Double-wall pipe","A second riser","Concrete around the pipe"],"A trench is needed for anything over 10 ft.","NFPA 24-2019, 10.4.3.2.1"],
+["bldg","What can a pipe trench under a building be made of?",["Noncombustible materials","Treated lumber","Plastic sheeting","Any material over 2 in. thick"],"It also needs rigid walls, a base and drainage.","NFPA 24-2019, 10.4.3.2.1.3"],
+["bldg","Where is a valve required for piping in a trench under a building?",["Where the underground pipe enters the trench","At the middle of the trench under the building","At every joint","Only at the city main"],"It lets the pipe in the trench be shut off.","NFPA 24-2019, 10.4.3.2.3"],
+["bldg","Underground-type pipe is installed in a trench under a building. What about its joints?",["All of them must be restrained","None of them need restraint","Only the first and last need restraint","They must all be welded"],"Open trenches don't have soil to hold the pipe.","NFPA 24-2019, 10.4.3.2.2.2"],
+["bldg","An electrician wants to use the fire main as the building's grounding electrode. Is it allowed?",["No, never","Yes, if the pipe is metal","Yes, with the AHJ's approval","Yes, if the main is over 6 in."],"The main can still be bonded to other systems.","NFPA 24-2019, 10.5.1"],
+["bldg","Can underground fire pipe be bonded to a lightning protection grounding system?",["Yes, as NFPA 780 requires","No, all bonding is banned","Only if the pipe is plastic","Only during construction"],"Bonding is different from use as a grounding electrode.","NFPA 24-2019, 10.5.1.1"],
+["bldg","What must be done where copper pipe joins ductile iron pipe?",["Insulate the joint against electric current","Weld the joint","Paint both pipes with a red primer","Use a larger gasket"],"Dissimilar metals can corrode where they meet.","NFPA 24-2019, 10.4.1.3"],
+["bldg","Bolted joint accessories are cleaned and coated after installation. With what?",["Asphalt or other corrosion-retarding material","Red primer","Grease from the manufacturer","Cement mortar or another rigid material"],"Epoxy-coated parts don't need the added coating.","NFPA 24-2019, 10.4.1.1"],
+["block","At which spot does a buried main need restraint?",["At a 90° bend","In the middle of a straight, level run","At a tracer wire splice","At a pipe label"],"Thrust acts where the pipe changes direction.","NFPA 24-2019, 10.6"],
+["block","What must a thrust block bear against?",["Undisturbed earth","Fresh backfill","The next pipe joint","Loose gravel"],"Disturbed soil can give way under load.","NFPA 24-2019, 10.6.1.3"],
+["block","What is the leanest concrete mix allowed for a thrust block, in cement, sand and stone?",["1 : 2½ : 5","1 : 1 : 2","1 : 4 : 8","1 : 3 : 10"],"It can be richer, but not leaner.","NFPA 24-2019, 10.6.1.2"],
+["block","When may thrust blocks be used?",["When soil is stable and can resist the thrust","In any soil, as long as the block is large","Only on mains under 6 in.","Only where pipe is welded"],"Poor soil calls for another kind of restraint.","NFPA 24-2019, 10.6.1.1"],
+["block","What safety factor is usually used for thrust blocks?",["1.5","1.0","3.0","5.0"],"The annex uses it in the block area formula.","NFPA 24-2019, A.10.6.1"],
+["block","An 8 in. 90° bend has 9,097 lb of thrust at 100 psi. What is the thrust at 200 psi?",["18,194 lb","4,549 lb","9,297 lb","13,646 lb"],"Thrust rises with pressure: 9,097 × 200 ÷ 100.","NFPA 24-2019, Table A.10.6.1(a)"],
+["block","Thrust is 12,000 lb, the safety factor is 1.5, and the soil holds 3,000 lb/ft². How large is the block's bearing area?",["6 ft²","2.7 ft²","4 ft²","9 ft²"],"12,000 × 1.5 ÷ 3,000 is 6.","NFPA 24-2019, A.10.6.1"],
+["block","Which soil has no bearing strength for a thrust block?",["Muck","Silt","Sand","Soft clay"],"The annex table lists muck at zero.","NFPA 24-2019, Table A.10.6.1(c)"],
+["block","Which soil can carry the most load from a thrust block?",["Hard clay","Sand","Sandy silt","Soft clay"],"The annex table lists hard clay at 9,000 lb/ft².","NFPA 24-2019, Table A.10.6.1(c)"],
+["block","What does a gravity thrust block use to resist thrust?",["Its own weight","The strength of the soil beside it","Steel rods in the pipe","The water in the main"],"It is used at vertical down bends.","NFPA 24-2019, A.10.6.1"],
+["block","Pipe is laid on a steep hill. Which way do the bell ends face?",["Uphill","Downhill","Toward the water supply","Either way"],"The pipe is also restrained at the bottom of the hill and at turns.","NFPA 24-2019, 10.7.1.2"],
+["block","Who decides the restraint for a straight run of pipe on a hill?",["A design professional","The pipe supplier","The equipment operator","The building owner"],"Turns and the bottom of the hill always need restraint.","NFPA 24-2019, 10.7.1.3"],
+["rods","What is the smallest rod allowed for pipe restraint?",["5/8 in.","3/8 in.","1/2 in.","3/4 in."],"The number of rods depends on the pipe size.","NFPA 24-2019, 10.6.2.1.2.1"],
+["rods","How many 5/8 in. rods does 6 in. pipe need?",["Two","Three","Four","Six"],"4 in. pipe also needs two.","NFPA 24-2019, Table 10.6.2.1.2.2"],
+["rods","How many 5/8 in. rods does 8 in. pipe need?",["Three","Two","Four","Six"],"With 3/4 in. rods, it needs two.","NFPA 24-2019, Table 10.6.2.1.2.2"],
+["rods","How many 3/4 in. rods does 12 in. pipe need?",["Four","Two","Three","Six"],"It would take six 5/8 in. rods.","NFPA 24-2019, Table 10.6.2.1.2.2"],
+["rods","Which joint needs no added restraint if it passes the hydrostatic test without shifting?",["Grooved","Plain push-on","Standard mechanical joint","Any gasketed joint"],"Threaded, welded, heat-fused and solvent-cemented joints are also on the list.","NFPA 24-2019, 10.6.3"],
+["rods","Which is a restrained joint system?",["Mechanical joint with setscrew retainer gland","Plain push-on joint","Mechanical joint with a standard gland","Push-on joint wrapped in polyethylene"],"The setscrews grip the pipe so it can't pull apart.","NFPA 24-2019, 10.6.2"],
+["rods","How are rods used with a pipe clamp?",["In pairs","One at a time","In sets of three","Only with a thrust block"],"One rod per clamp needs a special setup and the AHJ's approval.","NFPA 24-2019, 10.6.2.1.2.5"],
+["rods","May the threaded part of a rod be bent to fit?",["No","Yes, up to 10 degrees","Yes, if it is heated","Yes, on pipe under 6 in."],"Bending or forming the threads isn't allowed.","NFPA 24-2019, 10.6.2.1.2.4"],
+["rods","How much larger than the bolt is the hole in a pipe clamp?",["1/8 in.","1/16 in.","1/4 in.","1/2 in."],"1/16 in. is for rod holes in tee straps.","NFPA 24-2019, 10.6.2.1.1.2"],
+["rods","What size clamp bolt goes with 10 in. pipe?",["3/4 in.","1/2 in.","5/8 in.","7/8 in."],"4 to 8 in. pipe uses 5/8 in., and 12 in. pipe uses 7/8 in.","NFPA 24-2019, 10.6.2.1.3"],
+["rods","What is done to rods, nuts and clamps after installation?",["Cleaned and coated to slow corrosion","Painted red","Left bare so they can be inspected","Left bare for inspection"],"A bituminous coating is the usual choice.","NFPA 24-2019, 10.6.2.5"],
+["rods","Washers for restraint rods may be round or square.",T,"They can be cast iron or steel.","NFPA 24-2019, 10.6.2.1.4.1"],
+["lay","When is pipe inspected for damage?",["When received and again before installation","Only when received","After the pipe has been laid and backfilled","Only if the box is damaged"],"Valves, hydrants, gaskets and fittings are checked too.","NFPA 24-2019, 10.8.1"],
+["lay","The crew stops for the night with pipe in the trench. What is done with the open ends?",["They are plugged or covered","They are left open to drain","They are filled with sand","They are marked with flags"],"This keeps dirt and animals out.","NFPA 24-2019, 10.8.4"],
+["lay","How is pipe supported in the trench?",["Along its full length","On blocks every 10 ft","On the bell ends only","At the middle of each piece"],"Support at the bells or blocks puts stress on the pipe.","NFPA 24-2019, 10.8.8"],
+["lay","Which material can be used as backfill?",["Clean, tamped soil","Cinders","Frozen earth","Soil with organic matter"],"Ashes, refuse and other corrosive materials are also banned.","NFPA 24-2019, 10.9"],
+["lay","A trench is cut through rock. How much tamped backfill goes under and around the pipe?",["At least 6 in.","At least 2 in.","At least 12 in.","At least 24 in."],"At least 2 ft is also needed above the pipe.","NFPA 24-2019, 10.9.5"],
+["lay","A trench is cut through rock. How much tamped backfill goes above the pipe?",["At least 2 ft","At least 6 in.","At least 1 ft","At least 4 ft"],"6 in. is the amount under and around the pipe.","NFPA 24-2019, 10.9.5"],
+["lay","With no other specification, what is the largest backfill particle next to 4 in. pipe?",["1/2 in.","1/4 in.","3/4 in.","1½ in."],"3/4 in. is for 6 to 12 in. pipe.","NFPA 24-2019, 10.9.3.1"],
+["lay","With no other specification, what is the largest backfill particle next to 8 in. pipe?",["3/4 in.","1/2 in.","1½ in.","3 in."],"It applies to pipe from 6 through 12 in.","NFPA 24-2019, 10.9.3.2"],
+["lay","How is the tightness of a bolted joint verified?",["By bolt torque or the listing's method","By striking it with a hammer","By counting the threads showing","By the color of the gasket"],"The manufacturer's instructions may also give a method.","NFPA 24-2019, 10.8.2"],
+["lay","When are pipe and fittings examined for cracks?",["While hanging above the trench","After the trench is filled","While stacked on the truck","After the flushing test"],"They are then lowered with proper equipment.","NFPA 24-2019, 10.8.5"],
+["lay","Pipe may be rolled off the truck into the trench.",F,"Pipe can't be dropped, dumped, or rolled or skidded against other material.","NFPA 24-2019, 10.8.7"],
+["flush","Who tells the AHJ when acceptance tests will be done?",["The installing contractor","The building owner","The water utility","The insurance company"],"The contractor also notifies the owner's representative.","NFPA 24-2019, 10.10.1"],
+["flush","Who completes and signs the material and test certificate?",["The installing contractor","The AHJ","The pipe manufacturer","The design engineer"],"An owner's representative also signs as a witness.","NFPA 24-2019, 10.10.1"],
+["flush","When is underground pipe flushed?",["Before it is connected to system piping","After the sprinklers are installed","Only if the test fails","One year after installation"],"Flushing first keeps debris out of the sprinkler pipe.","NFPA 24-2019, 10.10.2.1.1"],
+["flush","What velocity is the flushing table based on?",["10 ft per second","2 ft per second","5 ft per second","20 ft per second"],"That speed is enough to move debris out.","NFPA 24-2019, Table 10.10.2.1.3"],
+["flush","What flow is needed to flush 4 in. pipe?",["390 gpm","100 gpm","220 gpm","880 gpm"],"880 gpm is for 6 in. pipe.","NFPA 24-2019, Table 10.10.2.1.3"],
+["flush","What flow is needed to flush 6 in. pipe?",["880 gpm","390 gpm","610 gpm","1,560 gpm"],"390 gpm is for 4 in. pipe, and 1,560 gpm is for 8 in.","NFPA 24-2019, Table 10.10.2.1.3"],
+["flush","What flow is needed to flush 8 in. pipe?",["1,560 gpm","880 gpm","1,000 gpm","2,440 gpm"],"2,440 gpm is for 10 in. pipe.","NFPA 24-2019, Table 10.10.2.1.3"],
+["flush","What flow is needed to flush 12 in. pipe?",["3,520 gpm","1,560 gpm","2,440 gpm","5,000 gpm"],"2,440 gpm is for 10 in. pipe.","NFPA 24-2019, Table 10.10.2.1.3"],
+["flush","The supply can't reach the flow in the flushing table. What is acceptable?",["The maximum flow available","Half of the table flow","No flushing at all","Air pressure instead of water"],"The standard allows this when the table can't be met.","NFPA 24-2019, 10.10.2.1.3.1"],
+["flush","When can flushing stop?",["When the water is clear of debris","After the water has run for 10 minutes","When pressure drops 5 psi","After 1,000 gallons"],"There is no set time. The water has to run clear.","NFPA 24-2019, 10.10.2.1.2"],
+["flush","A looped main is being flushed. How is high flow reached in each line?",["Close valves to flush one line at a time","Open every hydrant on the loop at once","Raise the pump speed","Flush at night only"],"Closing divisional valves sends the flow through one line.","NFPA 24-2019, A.10.10.2.1"],
+["flush","The pipe is suction for a fire pump. Which standard sets its flushing flow?",["NFPA 20","NFPA 13","NFPA 22","NFPA 25"],"NFPA 20 requires greater flows for pump suction pipe.","NFPA 24-2019, A.10.10.2.1.3"],
+["hydro","A main has a working pressure of 120 psi. What is the hydrostatic test pressure?",["200 psi","120 psi","150 psi","170 psi"],"120 + 50 is 170, so 200 psi is greater.","NFPA 24-2019, 10.10.2.2.1"],
+["hydro","A main has a working pressure of 175 psi. What is the hydrostatic test pressure?",["225 psi","175 psi","200 psi","250 psi"],"175 + 50 is 225, which is more than 200.","NFPA 24-2019, 10.10.2.2.1"],
+["hydro","How long is the hydrostatic test?",["2 hours","30 minutes","1 hour","24 hours"],"The pressure is held within 5 psi the whole time.","NFPA 24-2019, 10.10.2.2.1"],
+["hydro","Which pressure loss passes the hydrostatic test?",["3 psi","8 psi","10 psi","15 psi"],"The loss must be less than 5 psi. No visible leakage also passes.","NFPA 24-2019, 10.10.2.2.2"],
+["hydro","The main has no hydrants. Where is the test pressure read?",["At the lowest point","At the highest point","At the city meter","At the middle of the run"],"Where there are hydrants, the gauge goes on a hydrant outlet.","NFPA 24-2019, 10.10.2.2.3"],
+["hydro","What is done to the trench before the hydrostatic test?",["Backfill between the joints","Backfill everything, including joints","Leave all the pipe uncovered","Pour concrete over the joints"],"This holds the pipe in place and leaves the joints visible.","NFPA 24-2019, 10.10.2.2.4"],
+["hydro","Joints were covered for safety before the test. Who must find and fix leaks?",["The installing contractor","The AHJ","The water utility","The building owner's representative"],"The contractor takes that responsibility when joints are covered.","NFPA 24-2019, 10.10.2.2.5"],
+["hydro","Using S × D × √P ÷ 148,000, about how much water may be added to 1,000 ft of 8 in. pipe at 225 psi?",["0.8 gal per hour","0.1 gal per hour","2 gal per hour","12 gal per hour"],"1,000 × 8 × 15 ÷ 148,000 is 0.81.","NFPA 24-2019, 10.10.2.2.6"],
+["hydro","In the testing allowance formula, doubling the length of pipe does what to the allowed water?",["Doubles it","Cuts it in half","Has no effect","Multiplies it by four"],"Length and diameter multiply directly. Pressure is under a square root.","NFPA 24-2019, 10.10.2.2.6"],
+["hydro","How is each hydrant tested at acceptance?",["Fully opened and closed under system pressure","Opened halfway for 10 seconds, then closed","Checked by eye only","Opened with the water shut off"],"Dry barrel hydrants are also checked for drainage.","NFPA 24-2019, 10.10.2.4"],
+["hydro","A backflow preventer is forward flow tested. What is the least flow?",["The system demand, with any hose streams","Half of the system's design demand","100 gpm","The flow of one sprinkler"],"The test shows it will pass enough water in a fire.","NFPA 24-2019, 10.10.2.5"],
+["hydro","Fire pumps supply a private main. How are the valve and hydrant operating tests done?",["With the pumps running","With the pumps off","With the pumps removed","Before the pumps are installed"],"This shows the valves and hydrants work at full pressure.","NFPA 24-2019, 10.10.2.4.4"],
+["flow","At what residual pressure are hydrants usually rated?",["20 psi","10 psi","30 psi","40 psi"],"If static pressure is under 40 psi, half the static pressure is used.","NFPA 24-2019, C.4.1"],
+["flow","What color are the top and caps of a hydrant rated at 1,500 gpm or more?",["Light blue","Green","Orange","Red"],"This is Class AA.","NFPA 24-2019, D.5.1.2"],
+["flow","A public hydrant has a green top. What is its rated flow?",["1,000 to 1,499 gpm","Less than 500 gpm","500 to 999 gpm","1,500 gpm or more"],"Green is Class A.","NFPA 24-2019, D.4"],
+["flow","A hydrant is rated at 750 gpm. What color is its top?",["Orange","Light blue","Green","Red"],"500 to 999 gpm is Class B.","NFPA 24-2019, D.5.1.2"],
+["flow","What color is the top of a hydrant rated at 400 gpm?",["Red","Light blue","Green","Orange"],"Less than 500 gpm is Class C.","NFPA 24-2019, D.5.1.2"],
+["flow","A pitot reads 16 psi at a smooth, rounded 2½ in. outlet (c = 0.90). What is the flow?",["About 671 gpm","About 168 gpm","About 298 gpm","About 2,685 gpm"],"29.84 × 0.90 × 6.25 × 4 is 671.","NFPA 24-2019, C.4.7.3"],
+["flow","What range should pitot readings stay in, if possible?",["10 to 30 psi","1 to 5 psi","40 to 60 psi","75 to 100 psi"],"Opening more outlets helps bring the reading into range.","NFPA 24-2019, C.4.6.6"],
+["flow","How should hydrants be closed after a flow test?",["Slowly, one at a time","Quickly, all at once","Quickly, one at a time","Slowly, all at once"],"This prevents surges in the system.","NFPA 24-2019, C.4.5.10"],
+["flow","Which hydrant outlet gives the best pitot reading?",["The 2½ in. outlet","The pumper outlet","The drain outlet","Any outlet, equally"],"Pumper outlets often have a void in the stream.","NFPA 24-2019, C.4.6.1"],
+["flow","Where is the pitot held?",["In the center, half the outlet's diameter away","Against the outlet's edge","One foot out from the center of the outlet","Inside the hydrant barrel"],"The opening faces straight into the stream.","NFPA 24-2019, C.4.6.3"],
+["flow","How much should the pressure drop at the residual hydrant in a good flow test?",["At least 25%","At least 5%","At least 75%","It should not drop"],"Flowing the full fire demand is the other goal.","NFPA 24-2019, C.4.3.6"],
+["flow","How often should flow test gauges be calibrated?",["At least every 12 months","At least every 5 years","Only when they break","Before each test"],"Heavy use may call for it more often.","NFPA 24-2019, C.4.4.2"]
+].map((x,i)=>{const tf=!Array.isArray(x[2]);return {id:x[0]+'-'+(i+1),m:x[0],q:x[1],o:tf?TF:x[2],a:tf?x[2]:0,e:x[3],r:x[4]}});
+
+/* ---------- state ---------- */
+const EXAM_N=50,TARGET=70; /* questions on the test, and percent right to pass */
+/* h: history by question. k: finished quizzes by lesson, the clock for resting questions. p: lessons whose quiz was passed. run: open exam */
+let S={h:{},ex:[],run:null,k:{},p:{}};
+try{const raw=localStorage.getItem(APP.key);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const byQ=Object.fromEntries(Q.map(q=>[q.id,q]));
+if(S.run&&!S.run.list.every(id=>byQ[id]))S.run=null;
+let run=S.run;  /* quiz on screen. An open exam is restored after a refresh */
+let held=null;  /* open exam set aside while a drill runs */
+let fl={m:'all',i:0,show:false,list:[]};
+const openExam=()=>[run,held].find(r=>r&&r.mode==='exam'&&!r.done)||null;
+const save=()=>{S.run=openExam();try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+const byM=id=>M.find(m=>m.id===id);
+const inLesson=id=>Q.filter(q=>q.m===id);
+const isNfpa=()=>false; /* lessons are marked by NFPA 24 section here, not by standard */
+const std=()=>'NFPA 24-2019'; /* the same for every exam question, so it gives no hint */
+const lab=m=>!m.short?(isNfpa(m)?'NFPA '+m.std:m.name):(isNfpa(m)?'NFPA ':'')+m.short; /* the lesson */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=e=>e.p===undefined?e.s>=TARGET:e.p; /* exams saved before pass was stored only have a percentage */
+
+/* ---------- question rotation ----------
+   A miss is due in the next quiz. A right answer rests, then goes back in the random draw.
+   S.h[q.id] is undefined if never seen, otherwise {c: times right, w: times wrong, l: 1 or 0 for the last try,
+   t: the lesson's quiz count when last answered, d: the count at which it may return}. */
+const restFor=()=>3+Math.floor(Math.random()*3); /* sits out the next 3, 4 or 5 quizzes */
+const pickQuestions=(list,n)=>{
+ const miss=[],ready=[],rest=[],now=q=>S.k[q.m]||0;
+ shuffle(list).forEach(q=>{const h=S.h[q.id];(h&&h.l===0?miss:!h||(h.d||0)<=now(q)?ready:rest).push(q)});
+ rest.sort((x,y)=>(S.h[x.id].t-now(x))-(S.h[y.id].t-now(y))); /* only used when the others run short: longest unseen first */
+ return shuffle([...miss,...ready,...rest].slice(0,n));
+};
+/* ---------- practice exam ----------
+   How many of the exam's questions each lesson supplies: {lessonId: count}, adding up to EXAM_N. */
+const examShare=lessons=>{
+ const all=lessons.reduce((n,m)=>n+inLesson(m.id).length,0);
+ const parts=lessons.map(m=>{const x=inLesson(m.id).length/all*EXAM_N;return {id:m.id,n:Math.floor(x),r:x%1}}).sort((a,b)=>b.r-a.r);
+ for(let k=0,left=EXAM_N-parts.reduce((n,p)=>n+p.n,0);k<left;k++)parts[k].n++; /* leftovers go to the largest fractions */
+ return Object.fromEntries(parts.map(p=>[p.id,p.n]));
+};
+const examLessons=M.filter(m=>!APP.skip.includes(m.id)&&inLesson(m.id).length);
+const buildExam=()=>{const n=examShare(examLessons);return shuffle(examLessons.flatMap(m=>pickQuestions(inLesson(m.id),n[m.id])))};
+const lessonN=id=>{const n=inLesson(id).length;return Math.min(n,15,Math.max(5,Math.round(n/3)))};
+const startLesson=id=>startQuiz('module',pickQuestions(inLesson(id),lessonN(id)),lab(byM(id))+' quiz',id);
+/* The questions a quick drill may draw from. pickQuestions then takes 15: misses first, then unseen or rested ones at random. */
+const drillPool=()=>{
+ // TODO(human): decide what a quick drill practices. Right now it draws from every lesson equally.
+ return Q;
+};
+const startDrill=()=>startQuiz('drill',pickQuestions(drillPool(),15),'Quick drill');
+const startExam=()=>startQuiz('exam',buildExam(),'Practice exam');
+
+/* ---------- scene ---------- */
+const scene=()=>{
+ const call=(id,x1,y1,x2,y2,t,s,anchor='start')=>{const low=y1>y2;return `<a href="#m-${id}" aria-label="${t} lesson"><path class="ld" d="M${x1} ${y1} L${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="4" fill="var(--ink)" stroke="#fff"/><text class="lbl" x="${x1}" y="${low?y1+22:y1-24}" text-anchor="${anchor}">${t}</text><text class="lbl2" x="${x1}" y="${low?y1+40:y1-6}" text-anchor="${anchor}">${s}</text></a>`};
+ const SS='#c3cad0',SD='#98a2aa',DK='#2b2f33',RD='#c8202a',YL='#f2c81f',GR='#3f9a58',WD='#8a6a4a',SO='#b9936a',SL='#a27c55',CN='#cfcac0',WT='#6aaede'; /* stainless, shaded, black, red, yellow, green, wood, soil, deep soil, concrete, water */
+ return `<svg class="scene" viewBox="0 0 900 510" role="group" aria-label="Cutaway of a private fire main underground, from the city main past a post indicator valve, hydrant, hose house, flushing outlet, test gauge, driveway and fire department connection to a sprinkler riser inside a building">
+ <!-- soil -->
+ <rect x="0" y="240" width="900" height="190" fill="${SO}"/><rect x="0" y="390" width="900" height="40" fill="${SL}"/><rect x="0" y="236" width="900" height="6" fill="${GR}"/>
+ <path d="M0 290 H690" stroke="#fff" stroke-width="2" stroke-dasharray="9 7" opacity=".85"/><text x="70" y="284" text-anchor="middle" style="font:600 12px Barlow,sans-serif;fill:#fff">frost line</text>
+ <!-- private main -->
+ <path d="M50 350 H800" stroke="${DK}" stroke-width="19"/><path d="M50 350 H800" stroke="#4d5963" stroke-width="15"/>
+ <path d="M240 338 v24 M372 338 v24 M500 338 v24 M690 338 v24" stroke="${DK}" stroke-width="8"/>
+ <!-- city main -->
+ <circle cx="46" cy="350" r="27" fill="#4d5963" stroke="${DK}" stroke-width="2"/><circle cx="46" cy="350" r="20" fill="${WT}"/>
+ <!-- roadway box -->
+ <rect x="108" y="240" width="12" height="94" fill="${SD}" stroke="${DK}"/><rect x="102" y="235" width="24" height="7" fill="${DK}"/><rect x="101" y="332" width="26" height="36" rx="4" fill="${SD}" stroke="${DK}" stroke-width="2"/>
+ <!-- post indicator valve -->
+ <rect x="182" y="184" width="16" height="150" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><rect x="178" y="176" width="24" height="11" rx="2" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><rect x="185" y="194" width="10" height="9" fill="#fff" stroke="${DK}" stroke-width=".8"/><path d="M198 208 h14" stroke="${DK}" stroke-width="4"/><rect x="176" y="332" width="28" height="36" rx="4" fill="${SD}" stroke="${DK}" stroke-width="2"/>
+ <!-- hydrant: shoe, stones, thrust block -->
+ <path d="M318 372 h34 l10 -50 h-34 z" fill="${CN}" stroke="${DK}" stroke-width="1.5"/>
+ <g fill="#e6e1d8" stroke="${DK}" stroke-width=".8"><circle cx="284" cy="333" r="5"/><circle cx="277" cy="325" r="4.5"/><circle cx="287" cy="323" r="4.5"/><circle cx="322" cy="325" r="4.5"/><circle cx="326" cy="333" r="5"/></g>
+ <rect x="290" y="362" width="30" height="9" fill="${CN}" stroke="${DK}"/>
+ <path d="M305 350 V206" stroke="${DK}" stroke-width="19"/><path d="M305 350 V206" stroke="${RD}" stroke-width="15"/>
+ <rect x="291" y="176" width="28" height="40" rx="3" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><path d="M291 178 q14 -22 28 0 z" fill="${GR}" stroke="${DK}" stroke-width="1.5"/><rect x="302" y="161" width="6" height="7" fill="${DK}"/><rect x="319" y="187" width="10" height="13" fill="${GR}" stroke="${DK}"/><rect x="281" y="187" width="10" height="13" fill="${GR}" stroke="${DK}"/><rect x="288" y="228" width="34" height="9" fill="${RD}" stroke="${DK}"/>
+ <path d="M329 190 q26 1 30 44 l-9 1 q-5 -33 -21 -36 z" fill="${WT}"/><path d="M337 193 l14 -12" stroke="${DK}" stroke-width="2"/><circle cx="355" cy="177" r="8" fill="#fff" stroke="${DK}" stroke-width="1.5"/><path d="M355 177 l4 -4" stroke="${RD}" stroke-width="1.5"/>
+ <!-- hose house -->
+ <path d="M384 186 l27 -15 l27 15 z" fill="${DK}"/><rect x="388" y="186" width="46" height="51" fill="${RD}" stroke="${DK}" stroke-width="1.5"/><rect x="394" y="193" width="34" height="38" fill="#fff"/><circle cx="411" cy="212" r="13" fill="none" stroke="${WD}" stroke-width="5"/><circle cx="411" cy="212" r="5" fill="none" stroke="${WD}" stroke-width="3"/>
+ <!-- flushing outlet -->
+ <path d="M470 350 V204 H486" stroke="${DK}" stroke-width="15" fill="none"/><path d="M470 350 V204 H486" stroke="${SD}" stroke-width="11" fill="none"/><path d="M486 199 q28 2 32 36 h-12 q-4 -22 -20 -24 z" fill="${WT}"/>
+ <!-- test gauge and pump -->
+ <path d="M544 350 V206" stroke="${DK}" stroke-width="5"/><circle cx="544" cy="194" r="14" fill="#fff" stroke="${DK}" stroke-width="2.5"/><path d="M544 194 l7 -7" stroke="${RD}" stroke-width="2.5"/><text x="544" y="204" text-anchor="middle" style="font:700 7px Barlow,sans-serif;fill:${DK}">200</text>
+ <!-- driveway and cover dimension -->
+ <path d="M566 235 h62 l5 10 h-72 z" fill="#55595d"/><path d="M572 239 h10 M590 239 h10 M608 239 h10" stroke="${YL}" stroke-width="2"/>
+ <path d="M597 248 V338 M592 256 l5 -8 5 8 M592 330 l5 8 5 -8" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="576" y="298" width="42" height="18" rx="2" fill="#fff"/><text x="597" y="312" text-anchor="middle" style="font:700 13px Barlow,sans-serif;fill:${DK}">36 in.</text>
+ <!-- remote fire department connection -->
+ <path d="M656 350 V204" stroke="${DK}" stroke-width="13"/><path d="M656 350 V204" stroke="${RD}" stroke-width="9"/><path d="M644 208 l12 -8 l12 8" stroke="${RD}" stroke-width="9" fill="none"/><circle cx="643" cy="211" r="7" fill="#c98b2c" stroke="${DK}"/><circle cx="669" cy="211" r="7" fill="#c98b2c" stroke="${DK}"/><rect x="638" y="172" width="36" height="17" fill="${RD}" stroke="${DK}"/><text x="656" y="185" text-anchor="middle" style="font:700 12px Barlow,sans-serif;fill:#fff">FDC</text><rect x="647" y="268" width="18" height="18" rx="3" fill="${SD}" stroke="${DK}"/>
+ <!-- building -->
+ <rect x="722" y="130" width="162" height="106" fill="var(--panel)"/><rect x="714" y="122" width="178" height="10" fill="var(--steel)"/><path d="M722 132 V296 M884 132 V296" stroke="${CN}" stroke-width="12"/><path d="M722 132 V296 M884 132 V296" stroke="${DK}" stroke-width="1"/><rect x="706" y="294" width="32" height="13" fill="${CN}" stroke="${DK}"/><rect x="868" y="294" width="32" height="13" fill="${CN}" stroke="${DK}"/><rect x="728" y="234" width="150" height="11" fill="${CN}" stroke="${DK}"/>
+ <path d="M772 375 h60 l8 -22 h-18 l-10 -8 h-28 z" fill="${CN}" stroke="${DK}" stroke-width="1.5"/>
+ <path d="M800 350 V148 H738 M800 148 H870" stroke="${DK}" stroke-width="13" fill="none"/><path d="M800 350 V148 H738 M800 148 H870" stroke="${RD}" stroke-width="9" fill="none"/><path d="M752 154 v7 M776 154 v7 M828 154 v7 M856 154 v7" stroke="#b8862b" stroke-width="4"/><rect x="788" y="190" width="24" height="26" rx="4" fill="${RD}" stroke="${DK}" stroke-width="2"/><rect x="787" y="222" width="26" height="7" fill="${SD}" stroke="${DK}"/>
+ <path d="M786 342 V262 M814 342 V262" stroke="${SS}" stroke-width="3"/><path d="M780 262 h40 M780 330 h40" stroke="${DK}" stroke-width="6"/>
+ <rect x="742" y="180" width="34" height="42" fill="#fff" stroke="${DK}" stroke-width="1.5"/><path d="M747 190 h24 M747 197 h24 M753 190 v22 M765 197 v15" stroke="#3d6fa3" stroke-width="2"/>
+ ${call('valve',20,62,190,182,'Valves','PIVs, boxes')}
+ ${call('hyd',120,62,305,174,'Hydrants','Height, drains')}
+ ${call('flow',232,62,355,172,'Flow tests','Pitot, colors')}
+ ${call('hose',346,62,411,186,'Hose houses','Equipment')}
+ ${call('flush',474,62,482,202,'Flushing','10 ft/sec')}
+ ${call('hydro',582,62,547,184,'Testing','200 psi, 2 hours')}
+ ${call('fdc',708,62,660,178,'FDCs','Signs, drains')}
+ ${call('plans',888,62,764,186,'Plans','Pipe sizes','end')}
+ ${call('supply',12,456,44,358,'Supplies','Public or private')}
+ ${call('pipe',128,456,232,350,'Pipe','Ratings, joints')}
+ ${call('block',246,456,342,352,'Thrust blocks','Size, soil')}
+ ${call('lay',384,456,434,376,'Backfill','Laying pipe')}
+ ${call('cover',476,456,590,322,'Depth of cover','Frost, roads')}
+ ${call('rods',616,456,784,300,'Rods, clamps','Restrained joints')}
+ ${call('bldg',888,456,884,302,'Under buildings','Footers, trenches','end')}
+ </svg>`;
+};
+
+/* ---------- views ---------- */
+const navSet=h=>{if(h.startsWith('#report-')||h==='#quiz'&&run&&run.mode==='exam')h='#exam';document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
+const modRow=m=>{const ok=S.p[m.id];return `<a class="mod" href="#m-${m.id}"><span class="mstd">${m.std}</span><span><span class="mname">${m.name}</span><br><span class="small mute">${m.ed} · ${lessonN(m.id)}-question quiz</span></span><span class="mpct">${ok?'Passed':ok===false?'Not passed':''}</span></a>`};
+const resume=()=>{run=openExam();held=null;if(location.hash==='#quiz')quiz();else location.hash='#quiz'};
+
+const home=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap">
+ <div class="hero">
+  <div><div class="scroll pic">${scene()}</div><p class="small mute">Tap a label to open its lesson.</p></div>
+  <div class="start">
+   <h2>Practice</h2>
+   <div class="stats">
+    <div><b>${Q.filter(q=>S.h[q.id]).length}/${Q.length}</b><span>questions seen</span></div>
+    <div><b>${S.ex.length}</b><span>exams taken</span></div>
+    <div><b>${S.ex.filter(passed).length}</b><span>exams passed</span></div>
+   </div>
+   <button class="btn red" type="button" id="exam">${open?'Resume practice exam':'Practice exam'} <span>${EXAM_N} Q</span></button>
+   <button class="btn" type="button" id="drill">Quick drill <span>15 Q</span></button>
+   <a class="btn alt" href="#flash">Flashcards <span>key numbers</span></a>
+  </div>
+ </div>
+ <h2 style="margin-top:36px">Lessons</h2>
+ <p class="mute">Read a lesson, then take its quiz. Each quiz draws new questions. Ones you miss come back in the next quiz, and ones you get right rest for a while.</p>
+ <div class="mods">${M.map(modRow).join('')}</div>
+ </div>`;
+ $('exam').onclick=open?resume:startExam;
+ $('drill').onclick=startDrill;
+};
+
+const nextOf=m=>M[M.indexOf(m)+1];
+const lesson=id=>{
+ const m=byM(id);if(!m)return home();
+ const next=nextOf(m);
+ app.innerHTML=`<div class="wrap">
+ <p class="small"><a href="#home">Home</a> · ${m.ed}</p>
+ <h2>${m.name}</h2>
+ <div class="lesson" style="margin-top:18px">
+  <article>${m.lesson}
+   <div class="row" style="margin-top:28px"><button class="btn red" type="button" id="mq">Quiz this lesson · ${lessonN(id)} questions</button>${next?`<a class="btn alt" href="#m-${next.id}">Next: ${lab(next)}</a>`:''}</div>
+  </article>
+  <aside class="nums"><h3 style="margin-top:0">Numbers to know</h3><dl>${m.nums.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <p style="margin-top:18px"><button class="btn alt" type="button" id="mf">Flashcards for this lesson</button></p></aside>
+ </div></div>`;
+ $('mq').onclick=()=>startLesson(id);
+ $('mf').onclick=()=>{fl={m:id,i:0,show:false,list:[]};location.hash='#flash'};
+ window.scrollTo(0,0);
+};
+
+const examPage=()=>{
+ const open=openExam();
+ app.innerHTML=`<div class="wrap"><h2>Practice exam</h2>
+ <p style="max-width:70ch">${EXAM_N} questions drawn from across the lessons, closed book, ${TARGET}% to pass (${Math.ceil(EXAM_N*TARGET/100)} correct). You are told only whether you passed. If you did not, you also see how you did in each subject.${APP.skipNote?' '+APP.skipNote:''}</p>
+ <div class="row">${open?`<button class="btn red" type="button" id="resume">Resume exam</button>`:''}<button class="btn ${open?'alt':'red'}" type="button" id="new">Start a new exam</button></div>
+ ${open?'<p class="small mute">Starting a new exam discards the open one.</p>':''}
+ ${S.ex.length?`<h3>Your exams</h3>${S.ex.map((e,i)=>`<div class="brk past"><span>${e.d}</span><span>${passed(e)?'<b class="ok">Passed</b>':'<b class="no">Failed</b>'}</span><span>${e.rep&&!passed(e)?`<a href="#report-${i}">Score report</a>`:''}</span></div>`).reverse().join('')}`:''}</div>`;
+ if(open)$('resume').onclick=resume;
+ $('new').onclick=startExam;
+};
+
+const startQuiz=(mode,list,title,m)=>{
+ held=mode==='exam'?null:openExam(); /* a drill must not throw away an open exam */
+ run={mode,title,m:m||null,list:list.map(q=>q.id),ord:list.map(q=>q.o===TF?[0,1]:shuffle(q.o.map((_,i)=>i))),i:0,ans:{},flag:{},done:false};
+ if(location.hash!=='#quiz')location.hash='#quiz';else{navSet('#quiz');quiz()}
+ window.scrollTo(0,0);
+};
+
+const quiz=()=>{
+ if(!run){location.hash='#home';return}
+ if(run.done)return results(run.rep);
+ save();
+ const exam=run.mode==='exam',q=byQ[run.list[run.i]],ord=run.ord[run.i],a=run.ans[run.i];
+ const total=run.list.length,nAns=Object.keys(run.ans).length;
+ const flags=run.list.map((_,k)=>k).filter(k=>run.flag[k]),blank=total-nAns;
+ /* in flagged review, Previous and Next step through flagged questions only */
+ const prev=run.rev?flags.filter(k=>k<run.i).pop():run.i>0?run.i-1:undefined,next=run.rev?flags.find(k=>k>run.i):run.i<total-1?run.i+1:undefined;
+ app.innerHTML=`<div class="wrap"><div class="qcard">
+ <div class="qtop"><h2>${run.title}</h2><span class="mute">Question ${run.i+1} of ${total} · ${nAns} answered</span><div class="prog"><i style="width:${nAns/total*100}%"></i></div></div>
+ <p class="qref">${run.rev?'<b>Reviewing flagged questions</b> · ':''}${run.mode==='module'?lab(byM(q.m)):std(byM(q.m))}</p>
+ <p class="qtext">${q.q}</p>
+ <div class="opts">${ord.map((oi,k)=>`<button class="opt ${a===oi?'sel':''}" type="button" data-o="${oi}" aria-pressed="${a===oi}"><b>${q.o===TF?'TF'[oi]:'ABCD'[k]}</b><span>${q.o[oi]}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:20px">
+  ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
+  <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
+  ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
+  <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
+  <a class="btn alt" href="#home">${exam?'Leave':'Quit'}</a>
+ </div>
+ ${run.ask?`<div class="ask" role="group" aria-labelledby="askt"><p id="askt" tabindex="-1"><b>${[flags.length?flags.length+' flagged':'',blank?blank+' unanswered':''].filter(Boolean).join(', ')}</b></p><div class="row">${flags.length?`<button class="btn" type="button" id="rev">Review flagged</button>`:''}<button class="btn red" type="button" id="sure">Submit anyway</button><button class="btn alt" type="button" id="keep">Keep working</button></div></div>`:''}
+ <div class="qnav">${run.list.map((_,k)=>`<button type="button" data-j="${k}" class="${run.ans[k]!==undefined?'done':''} ${k===run.i?'cur':''} ${run.flag[k]?'flag':''}" aria-label="Question ${k+1}${run.flag[k]?', flagged':''}">${k+1}</button>`).join('')}</div>
+ <p class="small mute">Flagged questions are underlined, and come back sooner in later quizzes. You can change answers until you submit. ${exam?'If you leave, your answers are kept and you can resume.':'A quiz you quit is not counted.'}</p>
+ </div></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const oi=+b.dataset.o;run.ask=false;run.ans[run.i]=oi;quiz();
+  app.querySelector(`.opt[data-o="${oi}"]`).focus({preventScroll:true});
+ });
+ const go=i=>{run.i=i;run.ask=false;quiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})};
+ if($('prev'))$('prev').onclick=()=>go(prev);
+ if($('next'))$('next').onclick=()=>go(next);
+ $('flag').onclick=()=>{run.flag[run.i]=!run.flag[run.i];run.ask=false;quiz();$('flag').focus({preventScroll:true})};
+ $('fin').onclick=()=>{
+  if(blank||flags.length){run.ask=true;quiz();$('askt').focus();return}
+  finish(run);
+ };
+ if($('all'))$('all').onclick=()=>{run.rev=false;go(run.i)};
+ if(run.ask){
+  if($('rev'))$('rev').onclick=()=>{run.rev=true;go(flags[0])};
+  $('sure').onclick=()=>finish(run);
+  $('keep').onclick=()=>{run.ask=false;quiz();$('fin').focus({preventScroll:true})};
+ }
+ app.querySelectorAll('.qnav button').forEach(b=>b.onclick=()=>{run.rev=run.rev&&!!run.flag[+b.dataset.j];go(+b.dataset.j)});
+};
+
+const record=(q,ok,flagged)=>{
+ const h=S.h[q.id]||{c:0,w:0},now=S.k[q.m];
+ if(ok){h.c++;h.l=1}else{h.w++;h.l=0}
+ h.t=now;h.d=ok?now+(flagged?1:restFor())+1:now; /* a flag means unsure, so it rests one quiz. +1 so that resting 3 means three full quizzes without it */
+ S.h[q.id]=h;
+};
+
+const finish=r=>{
+ const qs=r.list.map(id=>byQ[id]),ok=qs.map((q,k)=>r.ans[k]===q.a),pct=ok.filter(Boolean).length/qs.length*100;
+ const rows=M.map(m=>{const ks=qs.map((q,k)=>k).filter(k=>qs[k].m===m.id);return {m:m.id,n:ks.length,p:Math.round(ks.filter(k=>ok[k]).length/ks.length*100)}}).filter(x=>x.n);
+ r.done=true;
+ r.rep={mode:r.mode,title:r.title,m:r.m,pass:pct>=TARGET,score:Math.floor(pct),rows}; /* rounded down, so a fail never shows as 70% */
+ rows.forEach(x=>S.k[x.m]=(S.k[x.m]||0)+1);
+ qs.forEach((q,k)=>record(q,ok[k],r.flag[k]));
+ if(r.mode==='exam'){const d=new Date();S.ex.push({s:r.rep.score,p:r.rep.pass,rep:r.rep,d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}
+ if(r.mode==='module')S.p[r.m]=r.rep.pass||!!S.p[r.m]; /* once passed, stays passed */
+ save();results(r.rep);
+};
+
+/* Pass: the word and somewhere to go next. Fail: the score report. Neither shows questions or answers. */
+const results=p=>{
+ const m=p.m&&byM(p.m),next=m&&nextOf(m),link=(h,t,c)=>`<a class="btn ${c||'alt'}" href="${h}">${t}</a>`;
+ app.innerHTML=p.pass?`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score pass" role="status">Passed</div>
+ <div class="row">${next?link('#m-'+next.id,'Next: '+lab(next),'red'):link('#exam','Practice exam','red')}${next?link('#exam','Practice exam'):''}${link('#home','Home')}</div></div>`
+ :`<div class="wrap"><h2>${p.title}</h2>
+ <div class="score fail" role="status">Failed</div>
+ <p>You did not reach a passing score. Your results are as follows.</p>
+ <table class="rep"><thead><tr><th>${p.mode==='exam'?'Exam':'Quiz'}</th><th>Your score</th><th>Passing score</th></tr></thead><tbody><tr><td>${p.title}</td><td>${p.score}%</td><td>${TARGET}%</td></tr></tbody></table>
+ <table class="rep"><thead><tr><th>Subject</th><th>Your score</th></tr></thead><tbody>${p.rows.filter(r=>byM(r.m)).map(r=>`<tr><td><a href="#m-${r.m}">${lab(byM(r.m))}</a></td><td>${r.p}%</td></tr>`).join('')}</tbody></table>
+ <div class="row"><button class="btn red" type="button" id="again">Take a new ${p.mode==='exam'?'exam':'quiz'}</button>${link('#home','Home')}</div>
+ <p class="small mute" style="max-width:70ch">Each subject shows the percentage you got right. Only the overall score decides pass or fail.</p></div>`;
+ if($('again'))$('again').onclick=()=>p.mode==='exam'?startExam():m?startLesson(m.id):startDrill();
+ window.scrollTo(0,0);
+};
+
+const flash=()=>{
+ if(!fl.list.length){fl.list=M.filter(m=>fl.m==='all'||fl.m===m.id).flatMap(m=>m.nums.map(([k,v])=>({m:m.id,k,v})));fl.i=0;fl.show=false}
+ const c=fl.list[fl.i],m=byM(c.m);
+ app.innerHTML=`<div class="wrap"><h2>Flashcards</h2>
+ <div class="row" style="margin:14px 0 20px"><label for="fm">Lesson</label><select id="fm"><option value="all">All lessons</option>${M.map(x=>`<option value="${x.id}" ${fl.m===x.id?'selected':''}>${lab(x)}</option>`).join('')}</select><button class="btn alt" type="button" id="fs">Shuffle</button><span class="mute">${fl.i+1} of ${fl.list.length}</span></div>
+ <button class="card" type="button" id="fc"><span class="h">${m.ed}</span><span class="k">${c.k}</span><span class="${fl.show?'v':'h'}">${fl.show?c.v:'Tap or press Space to show the answer'}</span></button>
+ <div class="row" style="margin-top:16px"><button class="btn alt" type="button" id="fp">Previous</button><button class="btn" type="button" id="fn">Next</button><a class="btn alt" href="#m-${m.id}">Open lesson</a></div>
+ <p class="small mute">Arrow keys move between cards.</p></div>`;
+ const step=d=>{fl.i=(fl.i+d+fl.list.length)%fl.list.length;fl.show=false;flash();$('fc').focus({preventScroll:true})};
+ $('fm').onchange=e=>{fl.m=e.target.value;fl.list=[];flash();$('fm').focus()};
+ $('fs').onclick=()=>{fl.list=shuffle(fl.list);fl.i=0;fl.show=false;flash()};
+ $('fc').onclick=()=>{fl.show=!fl.show;flash();$('fc').focus({preventScroll:true})};
+ $('fn').onclick=()=>step(1);
+ $('fp').onclick=()=>step(-1);
+};
+
+document.addEventListener('keydown',e=>{
+ if(location.hash==='#flash'&&e.target.tagName!=='SELECT'){
+  if(e.key==='ArrowRight')$('fn').click();
+  else if(e.key==='ArrowLeft')$('fp').click();
+ }
+});
+
+const route=()=>{
+ const h=location.hash||'#home';
+ navSet(h);
+ if(h==='#exam')return examPage();
+ if(h==='#quiz')return quiz();
+ if(h.startsWith('#report-')){const e=S.ex[+h.slice(8)];return e&&e.rep?results(e.rep):examPage()}
+ if(h==='#flash')return flash();
+ if(h.startsWith('#m-'))return lesson(h.slice(3));
+ home();
+};
+window.addEventListener('hashchange',route);
+
+$('reset').onclick=e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Click again to erase all progress';return}
+ S={h:{},ex:[],run:null,k:{},p:{}};run=null;held=null;save();b.dataset.sure='';b.textContent='Reset my progress';$('resetMsg').textContent='Progress cleared.';route();
+};
+
+route();
+}
+</script>
+</body>
+</html>

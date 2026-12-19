@@ -1,0 +1,16 @@
+{
+ "name": "Texas Residential Alarm Superintendent study",
+ "short_name": "TX RAS",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b3121b",
+ "icons": [
+  {
+   "src": "../icons/tx-residential-alarm-super.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
