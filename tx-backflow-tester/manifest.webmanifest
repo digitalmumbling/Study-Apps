@@ -1,0 +1,16 @@
+{
+ "name": "Texas Backflow Tester study",
+ "short_name": "TX BPAT",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#b3121b",
+ "icons": [
+  {
+   "src": "../icons/tx-backflow-tester.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
