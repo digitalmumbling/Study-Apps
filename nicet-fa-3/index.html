@@ -95,7 +95,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .qtext{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:17px}
-.opt:hover:not([disabled]){border-color:var(--ink)}
+@media(hover:hover){.opt:hover:not([disabled]){border-color:var(--ink)}}
 .opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-size:15px}
 .opt.sel{border-color:var(--ink);background:var(--panel)}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
@@ -176,6 +176,66 @@ header a:focus-visible{outline-color:#fff}
 .formula,.lesson .ex{background:var(--panel);border-radius:6px;padding:12px 16px;margin:14px 0;overflow-wrap:anywhere}
 .formula{font-weight:600}
 .note{border-left:4px solid var(--tag);padding:4px 0 4px 14px;margin:14px 0}
+/* practice calculator */
+.cx{position:fixed;z-index:60;right:16px;bottom:16px;width:min(372px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.32);font-size:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cx[hidden]{display:none}
+.cx-h{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;cursor:move;touch-action:none;position:relative}
+.cx-h b{flex:1;font:700 21px/1 "Barlow Condensed",sans-serif}
+.cx-h button{min-height:40px;min-width:40px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.cx-m{position:absolute;right:52px;top:48px;z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:4px;display:grid;width:170px}
+.cx-m[hidden]{display:none}
+.cx-m button{border:0;text-align:left;background:none}
+.cx-m button[aria-checked=true]{background:var(--panel)}
+.cx-m button[aria-checked=true]::before{content:"✓ "}
+.cx-s{margin:0 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;height:112px;overflow:auto;font:500 19px/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-width:thin}
+.cx-s:focus-visible{outline:3px solid var(--tag);outline-offset:1px}
+.cx[data-mode=std] .cx-s{height:66px;overflow:hidden;text-align:right;font-size:36px;line-height:52px;position:relative}
+.cx-s small{position:absolute;left:10px;top:6px;font:600 14px/1.2 Barlow,sans-serif;color:var(--mute)}
+.cx-st{display:flex;gap:12px;justify-content:space-between;margin:4px 14px 2px;font-size:14px;font-weight:600;color:var(--mute);min-height:21px}
+.cx-e,.cx-r{white-space:nowrap;width:max-content;min-width:100%}
+.cx-r{text-align:right;font-weight:700}
+.cx-e.on,.cx-r.on{background:var(--tag);color:#1b1f23;border-radius:4px}
+.cx-er{font-size:16px;line-height:1.35;white-space:normal}
+.cx-er b{color:var(--bad)}
+.cx-mn{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.cx-mn button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:5px;padding:2px 8px;min-height:32px;font-size:15px;font-weight:600}
+.cx-mn button.set{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cx-mn button.at{background:var(--tag);color:#1b1f23}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px;font-size:.88em}
+.fr>span{padding:0 4px;min-width:1em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid currentColor;padding:0 2px}
+.cx sup,.ct sup{line-height:1}
+.cx-c{display:inline-block;width:2px;height:1.05em;margin:0 -1px;vertical-align:text-bottom;background:var(--red)}
+@media(prefers-reduced-motion:no-preference){.cx-c{animation:cxb 1.1s steps(2,jump-none) infinite}@keyframes cxb{to{opacity:0}}}
+.cx-b{display:inline-block;width:.6em;height:.85em;border:1px dashed var(--mute);vertical-align:-1px;margin:0 1px}
+.cx-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:6px 10px 10px}
+.cx-k button{position:relative;height:42px;padding:12px 0 0;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:600;font-size:17px;line-height:1}
+.cx-k button i{position:absolute;left:0;right:0;top:3px;font:600 12px/1 Barlow,sans-serif;color:var(--mute);white-space:nowrap}
+.cx-k button.n{font-size:20px}
+.cx-k button.o{background:light-dark(#dfe5ea,#333a42)}
+.cx-k button.two{background:var(--tag);color:#1b1f23;border-color:transparent}
+.cx-k button.go{background:var(--red);border-color:var(--red);color:#fff}
+.cx-k button.no{opacity:.42}
+.cx-k button.hit,.cx-k button:active{outline:3px solid var(--tag);outline-offset:-1px;background:var(--tag);color:#1b1f23}
+.cx-k button.hit i{color:#1b1f23}
+.cx.two .cx-k button:not(.s2):not(.two){opacity:.42}
+.cx.two .cx-k button.s2{opacity:1}
+.cx.two .cx-k button.s2 i{color:var(--ink);font-weight:700}
+.cx[data-mode=std] .cx-k{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cx[data-mode=std] .cx-k button{height:48px;padding:0}
+@media(hover:hover){.cx button:not(.no):hover{border-color:var(--ink)}}
+@media(max-width:600px){.cx{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%;border-radius:14px 14px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}.cx-h{cursor:default;touch-action:auto}body.cx-on{padding-bottom:var(--cxh,500px)}.cx-s{height:92px}.cx-k button{height:40px}}
+@media(max-height:620px){.cx-s{height:66px}.cx-k button{height:36px;padding-top:11px}}
+@media print{.cx{display:none}}
+/* calculator lesson */
+.ct{max-width:760px}
+.ct ol,.ct ul{padding-left:1.3em}.ct li{margin:.5em 0}
+.ct kbd{display:inline-block;font:600 15px/1 Barlow,sans-serif;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:4px 7px;margin:2px 1px;white-space:nowrap;color:var(--ink)}
+.ct .eg{border-top:1px solid var(--line);padding:14px 0}
+.ct .eg p{margin:.35em 0}
+.ct .eg .btn{margin-top:6px}
+.ct details{border-top:1px solid var(--line);padding:12px 0}.ct summary{cursor:pointer;font-weight:600;min-height:32px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -191,6 +251,7 @@ header a:focus-visible{outline-color:#fff}
       <a href="#exam">Practice exams</a>
       <a href="#flash">Flashcards</a>
       <a href="#ref">Reference</a>
+      <a href="#calc">Calculator</a>
       <a href="../">All apps</a>
     </nav>
   </div>
@@ -203,11 +264,339 @@ header a:focus-visible{outline-color:#fff}
 </div></footer>
 
 <script>
+(()=>{
+/* ---------- practice calculator: the math ----------
+   Entry is a flat list of tokens. A template (root, exponent, fraction) is an opener that ends in {, its parts
+   split by |, and a closing }. The right arrow steps the cursor over | and }, as on the test's calculator. */
+const CALC=(()=>{
+const gcd=(a,b)=>{a=a<0n?-a:a;while(b)[a,b]=[b,a%b];return a||1n};
+const big=x=>Math.abs(x)<1e15;
+/* exact value = n/d × √k × π^p. Anything else is only a decimal */
+const E=(n,d=1n,k=1n,p=0)=>{if(d<0n){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;
+ if(k>1n){for(let i=2n;i*i<=k&&i<2000n;i++)while(k%(i*i)===0n){k/=i*i;n*=i}const h=gcd(n,d);n/=h;d/=h}
+ if(n===0n){k=1n;p=0}
+ const v=Number(n)/Number(d)*Math.sqrt(Number(k))*Math.pow(Math.PI,p);
+ return {v,x:big(Number(n))&&Number(d)<1e6&&Number(k)<1e6?{n,d,k,p}:null}};
+const D=v=>({v,x:null});
+const err=m=>{throw new Error(m)};
+const chk=r=>{if(!isFinite(r.v))err('OVERFLOW');return r};
+const add=(a,b,s=1)=>{const p=a.x,q=b.x;
+ if(p&&q){if(p.n===0n)return E(s<0?-q.n:q.n,q.d,q.k,q.p);if(q.n===0n)return a;
+  if(p.k===q.k&&p.p===q.p)return E(p.n*q.d+BigInt(s)*q.n*p.d,p.d*q.d,p.k,p.p)}
+ return chk(D(a.v+s*b.v))};
+const mul=(a,b)=>{const p=a.x,q=b.x;return p&&q&&p.p+q.p<2?E(p.n*q.n,p.d*q.d,p.k*q.k,p.p+q.p):chk(D(a.v*b.v))};
+const frac=(a,b)=>{if(b.v===0)err('DIVIDE BY 0');const p=a.x,q=b.x;
+ if(p&&q&&q.k===1n&&p.p>=q.p)return E(p.n*q.d,p.d*q.n,p.k,p.p-q.p);return chk(D(a.v/b.v))};
+/* ÷ gives a decimal unless it comes out whole or a fraction is already in the entry. n/d gives a fraction */
+const div=(a,b)=>{const r=frac(a,b);return r.x&&(r.x.d===1n||a.x.d!==1n||b.x.d!==1n)?r:D(r.v)};
+const pow=(a,b)=>{const p=a.x,q=b.x;
+ if(a.v===0&&b.v<=0)err(b.v?'DIVIDE BY 0':'DOMAIN');
+ if(p&&q&&q.d===1n&&q.k===1n&&q.p===0&&p.k===1n&&p.p===0&&q.n<40n&&q.n>-40n){const m=q.n<0n?-q.n:q.n,n=p.n**m,d=p.d**m;return q.n<0n?E(d,n):E(n,d)}
+ const v=Math.pow(a.v,b.v);if(Number.isNaN(v))err('DOMAIN');return chk(D(v))};
+const sqrt=a=>{if(a.v<0)err('DOMAIN');const p=a.x;if(p&&p.k===1n&&p.p===0)return E(1n,p.d,p.n*p.d||1n).v||p.n!==0n?(p.n===0n?E(0n):E(1n,p.d,p.n*p.d)):E(0n);return D(Math.sqrt(a.v))};
+const root=(n,a)=>{if(n.v===0)err('DOMAIN');if(a.v<0){if(Number.isInteger(n.v)&&n.v%2)return D(-Math.pow(-a.v,1/n.v));err('DOMAIN')}
+ const v=Math.pow(a.v,1/n.v),r=Math.round(v);return a.x&&Number.isInteger(n.v)&&Math.abs(v-r)<1e-9&&Math.pow(r,n.v)===a.v?E(BigInt(r)):D(v)};
+
+const VARS=['x','y','z','t','a','b','c'],DIG='0123456789.';
+const FN=['log(','ln(','sin(','cos(','tan(','asin(','acos(','atan('];
+const run=(tk,env)=>{ /* env: ans, vars, ang */
+ let i=0;const T=()=>tk[i];
+ const need=t=>{if(T()===t)i++;else err('SYNTAX')};
+ const RAD={DEG:Math.PI/180,RAD:1,GRAD:Math.PI/200}[env.ang||'DEG'];
+ const start=t=>t!==undefined&&(DIG.includes(t)||t==='('||t==='pi'||t==='ans'||VARS.includes(t)||FN.includes(t)||(t.endsWith('{')&&t!=='^{'));
+ const snap=v=>{const r=Math.round(v*1e12)/1e12;return Math.abs(v-r)<1e-13?r:v};
+ const prim=()=>{const t=T();
+  if(t===undefined)err('SYNTAX');
+  if(DIG.includes(t)){let s='';while(T()!==undefined&&DIG.includes(T()))s+=tk[i++];
+   if((s.match(/\./g)||[]).length>1||s==='.')err('SYNTAX');return s.includes('.')?D(+s):E(BigInt(s))}
+  i++;
+  if(t==='('){const r=sum();if(T()===')')i++;else if(T()!==undefined&&T()!=='|'&&T()!=='}')err('SYNTAX');return r}
+  if(t==='pi')return E(1n,1n,1n,1);
+  if(t==='ans')return env.ans||E(0n);
+  if(VARS.includes(t))return env.vars[t]||E(0n);
+  if(FN.includes(t)){const a=sum().v;if(T()===')')i++;
+   if(t==='log('||t==='ln('){if(a<=0)err('DOMAIN');return D(snap(t==='ln('?Math.log(a):Math.log10(a)))}
+   if(t==='sin(')return D(snap(Math.sin(a*RAD)));if(t==='cos(')return D(snap(Math.cos(a*RAD)));
+   if(t==='tan('){if(Math.abs(Math.cos(a*RAD))<1e-14)err('DOMAIN');return D(snap(Math.tan(a*RAD)))}
+   if(t!=='atan('&&Math.abs(a)>1)err('DOMAIN');
+   return D(snap((t==='asin('?Math.asin(a):t==='acos('?Math.acos(a):Math.atan(a))/RAD))}
+  if(t==='R{'){const a=sum();need('}');return sqrt(a)}
+  if(t==='N{'){const n=sum();need('|');const a=sum();need('}');return root(n,a)}
+  if(t==='F{'){const a=sum();need('|');const b=sum();need('}');return frac(a,b)}
+  if(t==='M{'){const w=sum();need('|');const a=sum();need('|');const b=sum();need('}');return add(w,frac(a,b))}
+  if(t==='T{'){const a=sum();need('}');return pow(E(10n),a)}
+  if(t==='X{'){const a=sum();need('}');return D(Math.exp(a.v))}
+  err('SYNTAX')};
+ const post=()=>{let r=prim();for(;;){const t=T();
+  if(t==='sq'){i++;r=pow(r,E(2n))}
+  else if(t==='inv'){i++;r=frac(E(1n),r)}
+  else if(t==='%'){i++;r=D(r.v/100)}
+  else if(t==='^{'){i++;const b=sum();need('}');r=pow(r,b)}
+  else return r}};
+ const neg=()=>{if(T()==='neg'){i++;return mul(E(-1n),neg())}return post()};
+ const prod=()=>{let r=neg();for(;;){const t=T();
+  if(t==='*'){i++;r=mul(r,neg())}else if(t==='/'){i++;r=div(r,neg())}
+  else if(start(t))r=mul(r,post()) /* 5√7 means 5 × √7 */
+  else return r}};
+ const sum=()=>{let r=prod();for(;;){const t=T();if(t==='+'){i++;r=add(r,prod())}else if(t==='-'){i++;r=add(r,prod(),-1)}else return r}};
+ let r=sum(),to=null,form=null;
+ if(T()==='toU'||T()==='toD'){form=T();i++}
+ if(T()==='sto'){i++;if(!VARS.includes(T()))err('SYNTAX');to=tk[i++]}
+ if(i<tk.length)err('SYNTAX');
+ return {r,to,form}};
+
+const TIMES='×10';
+const num=(v,m)=>{ /* v as text in the display mode: up to 10 digits */
+ if(v===0)return m.dp>=0?(0).toFixed(m.dp):'0';
+ const trim=s=>s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s;
+ const sci=eng=>{let [a,e]=Math.abs(v).toExponential(9).split('e');e=+e;a=+a;if(eng){const k=((e%3)+3)%3;a*=10**k;e-=k}
+  let s=m.dp>=0?a.toFixed(m.dp):trim(a.toPrecision(10));return (v<0?'−':'')+s+TIMES+'<sup>'+String(e).replace('-','−')+'</sup>'};
+ if(m.not==='SCI')return sci(false);if(m.not==='ENG')return sci(true);
+ const A=Math.abs(v);if(A>=1e10||A<1e-3)return sci(false);
+ const lead=A>=1?Math.floor(Math.log10(A)+1e-12)+1:0;
+ const s=m.dp>=0?A.toFixed(Math.min(m.dp,Math.max(0,10-lead))):trim(A.toFixed(Math.max(0,Math.min(10-lead,10))));
+ return (v<0&&+s!==0?'−':'')+s};
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const exactHtml=(x,mixed)=>{let {n,d,k,p}=x;const s=n<0n?'−':'';n=n<0n?-n:n;
+ const tail=(k>1n?`<span class="rt">√<span>${k}</span></span>`:'')+(p?'π':'');
+ if(mixed&&!tail&&d>1n&&n>d)return s+(n/d)+' '+F(n%d,d);
+ const top=tail?(n===1n?tail:n+tail):String(n);return s+(d>1n?F(top,d):top)};
+/* does the exact form differ from a plain decimal? */
+const fancy=r=>!!r.x&&(r.x.d>1n||r.x.k>1n||r.x.p>0);
+const toFrac=v=>{ /* a short fraction equal to a decimal, or null */
+ let a=Math.abs(v),h=[0,1],k=[1,0],b=a;for(let j=0;j<20;j++){const f=Math.floor(b);[h[0],h[1]]=[h[1],f*h[1]+h[0]];[k[0],k[1]]=[k[1],f*k[1]+k[0]];
+  if(k[1]>9999)return null;if(Math.abs(h[1]/k[1]-a)<1e-11*Math.max(1,a))return E(BigInt(Math.round(h[1]*(v<0?-1:1))),BigInt(k[1]));b=1/(b-f)}return null};
+const show=(r,m,form)=>{
+ if(form==='dec'||!fancy(r)||m.not!=='NORM'&&form!=='U')return num(r.v,m);
+ return exactHtml(r.x,form==='U')};
+
+/* standard calculator: works from left to right, with no order of operations, and shows 8 digits */
+const std=()=>{const s={d:'0',typing:false,a:null,op:null,m:0,err:false,mrc:false};
+ const fmt=v=>{if(!isFinite(v)||Math.abs(v)>=1e8){s.err=true;return 'E'}
+  const A=Math.abs(v),lead=A>=1?String(Math.floor(A)).length:1;let t=(Math.trunc(A*10**(8-lead)+1e-7)/10**(8-lead)).toFixed(8-lead);
+  if(t.includes('.'))t=t.replace(/0+$/,'').replace(/\.$/,'');return (v<0&&+t?'-':'')+t};
+ const calc=(a,o,b)=>o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:b===0?Infinity:a/b;
+ const set=v=>{s.d=fmt(v);s.typing=false};
+ s.press=k=>{const mrc=s.mrc;s.mrc=false;
+  if(k==='C'){if(s.typing&&!s.err){s.d='0';s.typing=false}else{s.d='0';s.a=null;s.op=null;s.err=false;s.typing=false}return}
+  if(s.err)return;
+  if(DIG.includes(k)){if(!s.typing){s.d=k==='.'?'0.':k;s.typing=true}else if(k==='.'?!s.d.includes('.'):s.d.replace(/[^0-9]/g,'').length<8)s.d=s.d==='0'&&k!=='.'?k:s.d+k;return}
+  const v=+s.d;
+  if(k==='neg'){if(v)s.d=s.d[0]==='-'?s.d.slice(1):'-'+s.d;return}
+  if(k==='R'){if(v<0){s.err=true;s.d='E'}else set(Math.sqrt(v));s.ready=true;return}
+  if(k==='M+'){if(s.op&&s.a!==null)s.press('=');s.m+=+s.d;s.typing=false;return}
+  if(k==='M-'){if(s.op&&s.a!==null)s.press('=');s.m-=+s.d;s.typing=false;return}
+  if(k==='MRC'){if(mrc)s.m=0;else{set(s.m);s.ready=true;s.mrc=true}return}
+  if(k==='%'){if(s.op==='*'||s.op==='/')set(calc(s.a,s.op,v/100));else if(s.op)set(calc(s.a,s.op,s.a*v/100));else set(v/100);s.a=null;s.op=null;return}
+  if('+-*/'.includes(k)){if(s.op&&(s.typing||s.ready))set(calc(s.a,s.op,v));s.a=+s.d;s.op=k;s.typing=false;s.ready=false;return}
+  if(k==='='){if(s.op){set(calc(s.a,s.op,v));s.a=null;s.op=null;s.ready=false}}};
+ return s};
+return {run,show,num,fancy,toFrac,std,VARS,DIG,FN,E};
+})();
+/* ---------- practice calculator: panel and lesson ---------- */
+const $q=(s,r=document)=>r.querySelector(s);
+const F2=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* key id, label, second function id, second label. The keys sit where they do on the test's scientific calculator */
+const KEYS=[['2nd','2nd'],['mode','mode','quit','quit'],['del','delete'],['left','◄'],['right','►'],
+['log','log','p10','10ˣ'],['prb','prb'],['data','data'],['up','▲'],['down','▼'],
+['ln','ln','pe','eˣ'],['frac','n/d','mix','U n/d'],['ee','×10ⁿ','toU','n/d◄►U n/d'],['table','table','toD','f◄►d'],['clear','clear'],
+['pi','π'],['sin','sin','asin','sin⁻¹'],['cos','cos','acos','cos⁻¹'],['tan','tan','atan','tan⁻¹'],['/','÷'],
+['pow','^','root','ˣ√'],['inv','x⁻¹'],['(','(','%','%'],[')',')'],['*','×'],
+['sq','x²','sqrt','√'],['7','7'],['8','8'],['9','9'],['-','−'],
+['var','x yzt abc','cvar','clear var'],['4','4'],['5','5'],['6','6'],['+','+'],
+['sto','sto►','rcl','recall'],['1','1'],['2','2'],['3','3'],['tog','◄►'],
+['on','on','off','off'],['0','0','reset','reset'],['.','.'],['neg','(−)','ans','ans'],['enter','enter']];
+const NO={prb:'prb',data:'data',table:'table'};
+const SKEYS=[['MRC','MRC'],['M-','M−'],['M+','M+'],['/','÷'],['neg','+/−'],['R','√'],['%','%'],['*','×'],['7','7'],['8','8'],['9','9'],['-','−'],['4','4'],['5','5'],['6','6'],['+','+'],['1','1'],['2','2'],['3','3'],['=','='],['C','ON/C'],['0','0'],['.','.']];
+const SAY={'2nd':'second function',left:'left arrow',right:'right arrow',up:'up arrow',down:'down arrow',log:'log',ln:'natural log',frac:'fraction',ee:'times 10 to a power','/':'divide','*':'multiply','-':'minus','+':'plus',pow:'to a power',inv:'reciprocal',sq:'squared','var':'variable x y z t a b c',sto:'store',tog:'answer toggle, fraction or decimal',neg:'negative sign',del:'delete',R:'square root',MRC:'memory recall and clear','M+':'add to memory','M-':'subtract from memory',C:'on and clear','(':'open parenthesis',')':'close parenthesis',pi:'pi','%':'percent','.':'decimal point'};
+const MSG={SYNTAX:'The entry is not complete, or two signs sit side by side.',DOMAIN:'That number is not allowed there, such as the square root of a negative number.','DIVIDE BY 0':'The bottom number works out to zero.',OVERFLOW:'The answer is too large to show.'};
+const N=()=>({ang:'DEG',not:'NORM',dp:-1});
+let mode=get('nicet-calc-mode','sci'),box,two=false,tk=[],cu=0,hist=[],ans=null,last=null,vars={},set=N(),sel=-1,er=null,menu=null,note='',S=CALC.std(),demo=0;
+const OPEN=t=>typeof t==='string'&&t.endsWith('{'),DIG=t=>t!==undefined&&t.length===1&&'0123456789.'.includes(t);
+/* index of the closing } for the opener at i */
+const close=(a,i)=>{let d=0;for(;i<a.length;i++){if(OPEN(a[i]))d++;else if(a[i]==='}'&&--d===0)return i}return a.length-1};
+/* the opener that the cursor is inside of, or -1 */
+const inside=()=>{let d=0;for(let i=cu-1;i>=0;i--){if(tk[i]==='}')d++;else if(OPEN(tk[i])&&d--===0)return i}return -1};
+const LBL={'*':'×','/':'÷','-':'−',neg:'−',pi:'π',ans:'ans',sq:'²',inv:'⁻¹',sto:'→','asin(':'sin⁻¹(','acos(':'cos⁻¹(','atan(':'tan⁻¹(',toU:'►n/d◄►U n/d',toD:'►f◄►d'};
+const draw=(a,at)=>{let i=0;const C='<span class="cx-c"></span>';
+ const seq=()=>{let s='',n=i;for(;;){const here=i===at;const t=a[i];
+  if(t===undefined||t==='}'||t==='|'){if(i===n)s+=(here?C:'')+(t===undefined?'':'<span class="cx-b"></span>');else if(here)s+=C;return s}
+  if(here)s+=C;i++;
+  if(OPEN(t)){const p=[seq()];while(a[i]==='|'){i++;p.push(seq())}i++;
+   s+=t==='^{'?`<sup>${p[0]}</sup>`:t==='R{'?`<span class="rt">√<span>${p[0]}</span></span>`:t==='N{'?`<sup>${p[0]}</sup><span class="rt">√<span>${p[1]}</span></span>`:t==='F{'?F2(p[0],p[1]):t==='M{'?p[0]+F2(p[1],p[2]):t==='T{'?`10<sup>${p[0]}</sup>`:`e<sup>${p[0]}</sup>`}
+  else s+=LBL[t]||(t.length>1&&t.endsWith('(')?t:t)}};
+ return seq()};
+const lines=()=>{const L=[];hist.forEach((h,i)=>{L.push({i,k:'e'},{i,k:'r'})});return L};
+const paint=()=>{if(!box)return;const sc=$q('.cx-s',box),st=$q('.cx-st',box);box.classList.toggle('two',two);
+ if(mode==='std'){sc.innerHTML=(S.m?'<small>M</small>':'')+(S.err?'E':S.d.replace('-','−'));st.innerHTML=`<span>${note}</span>`;note='';return}
+ st.innerHTML=`<span>${two?'2nd':note}</span><span>${set.not!=='NORM'?set.not+' ':''}${set.dp>=0?'FIX'+set.dp+' ':''}${set.ang}</span>`;note='';
+ if(menu){sc.innerHTML=menu.rows.map((r,y)=>`<div class="cx-mn">${r.map((o,x)=>`<button type="button" tabindex="-1" data-y="${y}" data-x="${x}" class="${o.set&&o.set()?'set':''} ${y===menu.y&&x===menu.x?'at':''}">${o.t}</button>`).join('')}</div>`).join('');const at=$q('.at',sc);sc.scrollTop=at?Math.max(0,at.offsetTop-sc.offsetTop-30):0;return}
+ if(er){sc.innerHTML=`<p class="cx-er"><b>${er} error.</b> ${MSG[er]||''} Press clear to go back and fix it.</p>`;sc.scrollTop=0;return}
+ const L=lines();sc.innerHTML=L.map((l,n)=>`<div class="cx-${l.k} ${n===sel?'on':''}">${l.k==='e'?hist[l.i].e:hist[l.i].r}</div>`).join('')+`<div class="cx-e" data-now>${draw(tk,sel<0?cu:-1)}</div>`;
+ const on=$q('.on',sc);if(on)sc.scrollTop=on.offsetTop-sc.offsetTop-30;else{sc.scrollTop=1e6;const c=$q('.cx-c',sc);sc.scrollLeft=0;if(c){const x=c.getBoundingClientRect().right-sc.getBoundingClientRect().left;if(x>sc.clientWidth-16)sc.scrollLeft=x-sc.clientWidth+40}}
+};
+const ins=(...t)=>{tk.splice(cu,0,...t);cu+=t.length};
+const lead=()=>{if(!tk.length&&ans){ins('ans')}};
+/* a number typed just before a template becomes its first part */
+const grab=()=>{let i=cu;while(i>0&&DIG(tk[i-1]))i--;if(i===cu&&CALC.VARS.includes(tk[cu-1]))i--;const g=tk.splice(i,cu-i);cu=i;return g};
+const tmpl=(op,parts,first)=>{const g=first||[];const t=[op,...g];for(let k=1;k<parts;k++)t.push('|');t.push('}');const c=cu;tk.splice(cu,0,...t);cu=c+1+(g.length?g.length+1:0)};
+const wipe=i=>{const e=close(tk,i);tk.splice(i,e-i+1);cu=i};
+const del=()=>{const t=tk[cu];
+ if(t!==undefined&&t!=='}'&&t!=='|'){if(OPEN(t))wipe(cu);else tk.splice(cu,1);return}
+ const p=tk[cu-1];if(p===undefined)return;
+ if(p==='}'){cu--;return del()}
+ if(OPEN(p)||p==='|'){const o=inside();if(tk.slice(o+1,close(tk,o)).every(x=>x==='|'))wipe(o);else if(p==='|'){cu--;del()}return}
+ tk.splice(--cu,1)};
+const enter=()=>{if(!tk.length)return;
+ try{const o=CALC.run(tk,{ans,vars,ang:set.ang});let r=o.r,form=null;
+  if(o.form){if(!CALC.fancy(r)){const f=CALC.toFrac(r.v);if(f)r=f;if(o.form==='toU')form='U'}else form=o.form==='toU'?'U':'dec'}
+  if(o.to)vars[o.to]=r;ans=r;last={r,form};
+  hist.push({t:tk.slice(),e:draw(tk,-1),r:CALC.show(r,set,form),v:r});if(hist.length>20)hist.shift();tk=[];cu=0}
+ catch(x){er=MSG[x.message]?x.message:'SYNTAX'}};
+const toggle=()=>{const h=hist[hist.length-1];if(tk.length){note='Press enter first, then ◄►';return}if(!h||!last)return;
+ if(CALC.fancy(last.r))last.form=last.form==='dec'?null:'dec';
+ else{const f=Number.isInteger(last.r.v)?null:CALC.toFrac(last.r.v);if(!f){note='This answer has no short fraction';return}last={r:f,form:null}}
+ h.r=CALC.show(last.r,set,last.form)};
+const pick=()=>{const o=menu.rows[menu.y][menu.x];const m=menu;o.go();if(menu===m&&!m.stay)menu=null};
+const modeMenu=()=>{const o=(t,k,v)=>({t,set:()=>set[k]===v,go:()=>{set[k]=v}});menu={stay:true,y:0,x:0,rows:[['DEG','RAD','GRAD'].map(t=>o(t,'ang',t)),['NORM','SCI','ENG'].map(t=>o(t,'not',t)),[o('FLOAT','dp',-1),...[0,1,2,3,4,5,6,7,8,9].map(n=>o(String(n),'dp',n))]]}};
+const OPS={'+':1,'-':1,'*':1,'/':1};
+const sci=k=>{
+ if(k==='2nd'){two=!two;return}
+ if(two){const K=KEYS.find(x=>x[0]===k);two=false;if(K&&K[2])k=K[2];else if(!['left','right','up','down','enter','clear'].includes(k)){note='That key has no second function here';return}}
+ if(NO[k]){two=false;note=`The ${NO[k]} key is not in this practice version`;return}
+ if(k==='off'){hide();return}
+ if(k==='reset'){tk=[];cu=0;hist=[];ans=null;last=null;vars={};set=N();sel=-1;er=null;menu=null;note='Memory, answers and settings cleared';return}
+ if(er){if(k==='clear'||k==='del'||k==='left'||k==='right'||k==='enter'){er=null;return}er=null}
+ if(k==='quit'){menu=null;return}
+ if(menu){const R=menu.rows;if(k==='left')menu.x=Math.max(0,menu.x-1);else if(k==='right')menu.x=Math.min(R[menu.y].length-1,menu.x+1);else if(k==='up'){menu.y=Math.max(0,menu.y-1);menu.x=Math.min(menu.x,R[menu.y].length-1)}else if(k==='down'){menu.y=Math.min(R.length-1,menu.y+1);menu.x=Math.min(menu.x,R[menu.y].length-1)}else if(k==='enter')pick();else{menu=null;if(k!=='clear'&&k!=='mode')sci(k)}return}
+ const L=lines();
+ if(sel>=0){const l=L[sel];
+  if(k==='up'){sel=Math.max(0,sel-1);return}if(k==='down'){sel=sel+1<L.length?sel+1:-1;return}
+  sel=-1;if(k==='clear')return;
+  if(l.k==='e')ins(...hist[l.i].t);else{const v=hist[l.i].v,s=CALC.num(v.v,N());if(v===ans)ins('ans');else if(/^−?[\d.]+$/.test(s)&&!CALC.fancy(v)){const g=[...s.replace('−','')];if(v.v<0)ins('(','neg',...g,')');else ins(...g)}else ins(...['(',...hist[l.i].t.filter(x=>x!=='toU'&&x!=='toD'),')'])}
+  if(k==='enter')return}
+ switch(k){
+ case 'left':cu=Math.max(0,cu-1);return;
+ case 'right':cu=Math.min(tk.length,cu+1);return;
+ case 'up':case 'down':{const o=inside();if(o>=0&&/^[FMN]\{$/.test(tk[o])){const e=close(tk,o);let bars=[],d=0;for(let i=o+1;i<e;i++){if(OPEN(tk[i]))d++;else if(tk[i]==='}')d--;else if(tk[i]==='|'&&!d)bars.push(i)}
+   const n=bars.filter(b=>b<cu).length;if(k==='down'&&n<bars.length){cu=bars[n]+1;while(tk[cu]!==undefined&&(cu<(bars[n+1]??e)))cu++;return}if(k==='up'&&n>0){cu=bars[n-1];return}if(k==='down')return}
+  if(k==='up'&&L.length)sel=L.length-1;return}
+ case 'clear':if(tk.length){tk=[];cu=0}else{hist=[];last=null}return;
+ case 'on':tk=[];cu=0;hist=[];last=null;return;
+ case 'del':del();return;
+ case 'mode':modeMenu();return;
+ case 'enter':enter();return;
+ case 'tog':toggle();return;
+ case 'frac':{const g=grab();tmpl('F{',2,g);return}
+ case 'mix':{const g=grab();tmpl('M{',3,g);return}
+ case 'root':{const g=grab();tmpl('N{',2,g);return}
+ case 'sqrt':tmpl('R{',1);return;
+ case 'pow':lead();tmpl('^{',1);return;
+ case 'p10':tmpl('T{',1);return;
+ case 'pe':tmpl('X{',1);return;
+ case 'ee':lead();ins('*','1','0');tmpl('^{',1);return;
+ case 'log':case 'ln':case 'sin':case 'cos':case 'tan':case 'asin':case 'acos':case 'atan':ins(k+'(');return;
+ case 'sq':case 'inv':case '%':case 'toU':case 'toD':case 'sto':lead();ins(k);return;
+ case 'var':{const p=tk[cu-1],i=CALC.VARS.indexOf(p);if(i>=0&&sci.prev==='var')tk[cu-1]=CALC.VARS[(i+1)%7];else ins('x');return}
+ case 'cvar':vars={};note='Variables cleared';return;
+ case 'rcl':menu={y:0,x:0,rows:[CALC.VARS.slice(0,4),CALC.VARS.slice(4)].map(r=>r.map(v=>({t:`${v} = ${vars[v]?CALC.num(vars[v].v,N()):0}`,go:()=>ins(v)})))};return;
+ case 'ans':ins('ans');return;
+ }
+ if(OPS[k]){lead();ins(k);return}
+ ins(k)};
+const press=k=>{if(mode==='std')S.press(k);else{sci(k);sci.prev=k}paint()};
+const setMode=m=>{mode=m;put('nicet-calc-mode',m);two=false;menu=null;keys();paint();size()};
+const keys=()=>{box.dataset.mode=mode;$q('.cx-k',box).innerHTML=(mode==='std'?SKEYS:KEYS).map(([k,t,k2,t2])=>{const o=('+-*/='.includes(k)||k==='go')?'o':'';
+  return `<button type="button" data-k="${k}" class="${DIG(k)?'n':o} ${k==='2nd'?'two':''} ${k==='enter'||k==='='?'go':''} ${mode!=='std'&&NO[k]?'no':''} ${k2?'s2':''}" aria-label="${SAY[k]||t}${t2?', second function '+t2:''}" ${t.length>5?'style="font-size:14px"':''}>${t2?`<i${t2.length>8?' style="font-size:10px"':''}>${t2}</i>`:''}${t}</button>`}).join('');
+ box.querySelectorAll('.cx-m button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===mode))};
+const size=()=>document.body.style.setProperty('--cxh',box.offsetHeight+12+'px');
+const make=()=>{box=document.createElement('div');box.className='cx';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Practice calculator');
+ box.innerHTML=`<div class="cx-h"><b>Calculator</b><button type="button" data-modes aria-haspopup="menu" aria-expanded="false">Modes</button><button type="button" data-x aria-label="Close calculator">✕</button><div class="cx-m" role="menu" hidden><button type="button" role="menuitemradio" data-m="std">Standard</button><button type="button" role="menuitemradio" data-m="sci">Scientific</button></div></div><div class="cx-st"></div><div class="cx-s" tabindex="-1" role="status" aria-label="Calculator display"></div><div class="cx-k"></div>`;
+ document.body.append(box);keys();paint();
+ const mm=$q('.cx-m',box),mb=$q('[data-modes]',box),mo=v=>{mm.hidden=!v;mb.setAttribute('aria-expanded',v)};
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){mo(false);return}
+  if(b===mb){mo(mm.hidden);return}mo(false);
+  if('x' in b.dataset&&!('y' in b.dataset)){hide();return}if(b.dataset.m){demo++;setMode(b.dataset.m);return}
+  if('y' in b.dataset){menu.y=+b.dataset.y;menu.x=+b.dataset.x;pick();paint();return}
+  if(b.dataset.k){demo++;press(b.dataset.k)}});
+ /* typing on a keyboard works while the calculator has the focus */
+ const MAP=()=>mode==='std'?{Enter:'=','=':'=',Backspace:'C',Delete:'C',x:'*',c:'C'}:{Enter:'enter','=':'enter',Backspace:'del',Delete:'del',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','^':'pow',x:'var'};
+ box.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;e.stopPropagation();
+  if(e.key==='Escape'){if(!mm.hidden)mo(false);else hide();return}
+  if(e.target.closest('.cx-h')&&(e.key==='Enter'||e.key===' '))return;
+  if(e.key==='%'&&mode!=='std'){e.preventDefault();demo++;two=true;press('(');return}
+  const k=MAP()[e.key]||('0123456789.+-*/%'.includes(e.key)||mode!=='std'&&'()'.includes(e.key)?e.key:null);
+  if(k){e.preventDefault();demo++;press(k)}});
+ /* drag by the title bar on larger screens */
+ const h=$q('.cx-h',box);h.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<=600)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;h.setPointerCapture(e.pointerId);
+  const mv=v=>place(v.clientX-x,v.clientY-y),up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+ window.addEventListener('resize',()=>{if(box.hidden)return;if(box.style.left)place(parseFloat(box.style.left),parseFloat(box.style.top));size()})};
+const place=(x,y)=>{box.style.left=Math.max(4,Math.min(innerWidth-box.offsetWidth-4,x))+'px';box.style.top=Math.max(4,Math.min(innerHeight-box.offsetHeight-4,y))+'px';box.style.right=box.style.bottom='auto'};
+let from=null;
+const show=f=>{if(!box)make();from=f||document.activeElement;box.hidden=false;document.body.classList.add('cx-on');size();paint();$q('.cx-s',box).focus({preventScroll:true})};
+const hide=()=>{demo++;box.hidden=true;document.body.classList.remove('cx-on');if(from&&from.isConnected)from.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-calc]');if(b){if(box&&!box.hidden&&b.dataset.calc!=='open')hide();else show(b);return}
+ const d=e.target.closest('[data-demo]');if(d)play(d.dataset.demo,d)});
+/* presses the keys of a worked example one at a time */
+const play=(s,b)=>{const m=s[0]==='S'?'std':'sci',ks=s.slice(2).split(' ');show(b);if(mode!==m)setMode(m);const me=++demo;
+ if(m==='std'){S=CALC.std()}else{tk=[];cu=0;hist=[];last=null;menu=null;er=null;two=false;sel=-1;set=N()}paint();
+ let i=0;const step=()=>{if(me!==demo||box.hidden)return;box.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));if(i>=ks.length)return;
+  const k=ks[i++],el=[...box.querySelectorAll('.cx-k button')].find(x=>x.dataset.k===k);if(el)el.classList.add('hit');press(k);setTimeout(step,i<ks.length?520:700)};setTimeout(step,450)};
+const cap=s=>{const m=s[0]==='S'?SKEYS:KEYS;let two=false,o=[];for(const k of s.slice(2).split(' ')){const K=m.find(x=>x[0]===k);let t=K[1];if(two){t=K[3];two=false}if(k==='2nd')two=true;if(k==='var')t='x';
+  if(DIG(k)&&o.length&&o[o.length-1].n)o[o.length-1].t+=t;else o.push({t,n:DIG(k)})}return o.map(x=>`<kbd>${x.t}</kbd>`).join(' ')};
+const eg=(t,s,out)=>`<div class="eg"><p>${t}</p><p>${cap(s)}</p><p>${out}</p><button class="btn alt" type="button" data-demo="${s}">Show me</button></div>`;
+const EX={
+ws:[eg('<b>Sprinkler flow, Q = K√P.</b> Find the flow from a K-5.6 sprinkler at 7 psi.','C 5 . 6 2nd sq 7 enter','The answer is 14.8 gpm. You don’t need a × between 5.6 and the root.'),
+ eg('<b>Sprinkler pressure, P = (Q ÷ K)².</b> Find the pressure that gives 20 gpm from a K-5.6 sprinkler.','C ( 2 0 / 5 . 6 ) sq enter','The answer is 12.8 psi. Without the parentheses, only the 5.6 would be squared.'),
+ eg('<b>Hazen-Williams friction loss.</b> Find the loss per foot at 250 gpm in 2 in. Schedule 40 pipe (2.067 in. inside) with C = 120. The formula is 4.52 × Q<sup>1.85</sup> ÷ (C<sup>1.85</sup> × d<sup>4.87</sup>).','C 4 . 5 2 * 2 5 0 pow 1 . 8 5 right / ( 1 2 0 pow 1 . 8 5 right * 2 . 0 6 7 pow 4 . 8 7 right ) enter','The answer is 0.512 psi per foot. Press ► after each exponent, and keep the whole bottom of the formula in parentheses.')],
+it:[eg('<b>Flow from a pitot reading, Q = 29.84 × c × d² × √p.</b> Find the flow from a 2½ in. smooth outlet (c = 0.90) that reads 16 psi.','C 2 9 . 8 4 * . 9 * 2 . 5 sq * 2nd sq 1 6 enter','The answer is 671 gpm.'),
+ eg('<b>Percent drop.</b> A pressure went from 60 psi to 52 psi. Find the drop as a percent of 60.','C ( 6 0 - 5 2 ) / 6 0 * 1 0 0 enter','The answer is 13.3 percent. Without the parentheses, the calculator would divide 52 by 60 first.')],
+fa:[eg('<b>Battery size.</b> The standby load is 0.24 A for 24 hours and the alarm load is 1.8 A for 5 minutes, and NFPA 72 adds a 1.25 aging factor. Dividing 5 by 60 turns the minutes into hours.','C ( . 2 4 * 2 4 + 1 . 8 * 5 / 6 0 ) * 1 . 2 5 enter','The answer is 7.39 Ah.'),
+ eg('<b>Voltage drop, 2 × K × I × L ÷ CM.</b> Find the drop for 1.5 A over 300 ft of 12 AWG copper (K = 12.9, 6,530 circular mils).','C 2 * 1 2 . 9 * 1 . 5 * 3 0 0 / 6 5 3 0 enter','The answer is 1.78 V.'),
+ eg('<b>Sound level over distance.</b> A horn gives 90 dB at 10 ft. Find the level at 40 ft in open air: 90 − 20 × log(40 ÷ 10).','C 9 0 - 2 0 log 4 0 / 1 0 ) enter','The answer is 78 dB. The log key opens a parenthesis for you, and you close it.')],
+sh:[eg('<b>Clean agent weight, W = (V ÷ s) × (C ÷ (100 − C)).</b> Find the HFC-227ea for a 2,000 ft³ room at 7 percent and 70°F, where s = 2.207.','C ( 2 0 0 0 / 2 . 2 0 7 ) * ( 7 / ( 1 0 0 - 7 ) ) enter','The answer is 68.2 lb. The 100 − 7 needs its own parentheses.'),
+ eg('<b>Specific volume, s = 1.885 + 0.0046 × t.</b> Find s for HFC-227ea at 60°F.','C 1 . 8 8 5 + . 0 0 4 6 * 6 0 enter','The answer is 2.161 ft³/lb. The scientific calculator multiplies before it adds, which is what this formula needs.')]};
+const page=set=>`<div class="wrap"><div class="ct"><h2>Use the test’s calculator</h2>
+<p>You can’t bring your own calculator. NICET puts one on the screen instead, and it has two forms: a <b>Standard</b> one that works like a TI-108, and a <b>Scientific</b> one that works like a TI-30XS MultiView. Learn the keys here, so you don’t spend exam time on them.</p>
+<p><button class="btn red" type="button" data-calc="open">Open the practice calculator</button></p>
+<p>The Calculator button is also on every quiz and practice exam question. You can move the calculator by its title bar on a computer, and closing it keeps your work.</p>
+<h3>Pick the right one</h3>
+<p>Open the <b>Modes</b> menu and choose Standard or Scientific. The difference that matters most is the order of the math. Take 2 + 3 × 4:</p>
+${eg('<b>Standard</b> does each step as you type it, so it adds first.','S 2 + 3 * 4 =','It shows 20, which is wrong for that problem.')}
+${eg('<b>Scientific</b> follows the order of operations, so it multiplies first.','C 2 + 3 * 4 enter','It shows 14, which is right.')}
+<p>Use Scientific for any formula. Standard is fine for one simple step.</p>
+<h3>Scientific: what trips people up</h3>
+<ul>
+<li><b>Press <kbd>►</kbd> to get out.</b> After you type a square root, an exponent or a fraction, the cursor is still inside it. Press <kbd>►</kbd> before the next part of the formula.</li>
+<li><b><kbd>2nd</kbd> reaches the small label above a key.</b> Square root is <kbd>2nd</kbd> <kbd>x²</kbd>.</li>
+<li><b><kbd>◄►</kbd> turns the answer into a decimal.</b> The answer to √8 first shows as 2√2. Press <kbd>◄►</kbd> to see 2.828427125.</li>
+<li><b><kbd>(−)</kbd> is for a negative number, and <kbd>−</kbd> is for subtracting.</b> Mixing them up gives an error or a wrong answer.</li>
+<li><b>Put the whole bottom of a formula in parentheses</b>, or use <kbd>n/d</kbd>. Type the top number, press <kbd>n/d</kbd>, type the bottom number, then press <kbd>►</kbd>.</li>
+<li><b>Your last answer carries forward.</b> Press <kbd>×</kbd>, <kbd>÷</kbd>, <kbd>+</kbd> or <kbd>−</kbd> first, and the calculator starts with the last answer. To start fresh, start with a number.</li>
+<li><b>To fix a mistake</b>, move with <kbd>◄</kbd> and <kbd>►</kbd> and press <kbd>delete</kbd>. <kbd>clear</kbd> erases the whole entry. <kbd>▲</kbd> goes back to an earlier line, and <kbd>enter</kbd> copies it down.</li>
+</ul>
+${eg('<b>Try the right arrow.</b> Find √16 + 9.','C 2nd sq 1 6 right + 9 enter','It shows 13. If you skip ►, the calculator reads it as √(16 + 9) and shows 5.')}
+<h3>Formulas from this test</h3>
+${EX[set].join('')}
+<h3>Memory</h3>
+${eg('<b>Standard.</b> Save 3 × 5, then add it to 7. <kbd>M+</kbd> adds to memory, and <kbd>MRC</kbd> brings it back.','S 3 * 5 = M+ 7 + MRC =','It shows 22. An M stays on the display while something is saved. Press <kbd>MRC</kbd> twice to clear it.')}
+${eg('<b>Scientific.</b> Save 3 × 5 as x, then add it to 7. Press the <kbd>x</kbd> key again to move on to y, z, t, a, b or c.','C 3 * 5 enter sto var enter 7 + 2nd sto enter enter','It shows 22. The first <kbd>enter</kbd> after recall picks x from the list, and the second one works out the answer.')}
+<h3>Before test day</h3>
+<ul><li>This is our own practice version. It is not NICET’s calculator and does not look like it, but the keys follow the same steps. The dimmed keys (prb, data and table) and a few second functions are left out. The real one may also show a fraction where ours shows a decimal. Either way, <kbd>◄►</kbd> switches it.</li>
+<li>Try the real one too. NICET points to the free <a href="http://www.pearsonvue.com/athena/" target="_blank" rel="noopener">Pearson VUE tutorial and practice exam</a>, where one question opens the calculator. NICET also shows every key on its <a href="https://www.nicet.org/certification-programs/electrical-and-mechanical-systems/cbt-calculator-preview/" target="_blank" rel="noopener">calculator page</a>.</li>
+<li>If the on-screen calculator gives you trouble during the exam, raise your hand and ask the test administrator for a hand-held scientific calculator.</li></ul>
+</div></div>`;
+window.CALCPAGE=page;
+})();
+</script>
+<script>
 {
 /* ---------- lessons ----------
    lv 1 = the Level III exam. dom = domain in NICET's outline */
 const M = [
-{"id":"start","lv":0,"dom":null,"std":"Start","short":"Start here","name":"How the Level III exam works and how to take it","ed":"Exam basics","lesson":"<p>Level III in Fire Alarm Systems is <b>one exam</b>, taken after you pass Levels I and II. NICET describes a Level III technician as one who works independently without supervision. You run installations, perform maintenance, interpret codes, standards and specifications to produce shop drawings, lay out systems, supervise Level I and II technicians, provide submittal packets and deal with the AHJ.</p>\n<h3>The exam</h3>\n<div class=\"scroll\"><table><thead><tr><th>Questions</th><th>Time</th><th>Per question</th></tr></thead><tbody>\n<tr><td>115</td><td>170 minutes</td><td>About 1 minute 29 seconds</td></tr></tbody></table></div>\n<p>Level III is given at a Pearson VUE test center. Online testing is offered for Level I only. Some questions have an exhibit, such as a drawing, to open. A few ask you to click on part of a picture. Some have more than one right answer, and the question tells you how many to pick. A basic and a scientific calculator are built into the exam. You can't bring your own.</p>\n<h3>What the questions cover</h3>\n<div class=\"scroll\"><table><thead><tr><th>Domain</th><th>Subject</th><th>Share</th></tr></thead><tbody>\n<tr><td>3.1</td><td>Installation: supervising projects, as-builts and close-out documents, overseeing commissioning</td><td>25 to 35%</td></tr>\n<tr><td>3.2</td><td>Maintenance: managing periodic testing, resolving impairments and deficiencies, documentation and records</td><td>25 to 35%</td></tr>\n<tr><td>3.3</td><td>Submittal preparation and system layout: preparing and approving shop drawings</td><td>20 to 30%</td></tr>\n<tr><td>3.4</td><td>Management and supervision: supervising work activities and team members</td><td>10 to 20%</td></tr></tbody></table></div>\n<p>At Level III the questions shift from doing the work to judging it. Expect to decide whether a layout, a test result, a record or a device choice meets the code, and what a supervisor does next.</p>\n<h3>References allowed</h3>\n<ul><li><b>NFPA 72 (2022)</b>, National Fire Alarm and Signaling Code. Also shown on screen as a PDF.</li>\n<li><b>NFPA 70 (2020)</b>, National Electrical Code. Also shown on screen as a PDF.</li>\n<li><b>NFPA 101 (2021)</b>, Life Safety Code. Also shown on screen as a PDF.</li>\n<li><b>IBC (2021)</b>, International Building Code. Not on screen, so bring your own copy.</li></ul>\n<p>Books you bring must be bound, or in a three-ring binder with a title page. Highlighting and tabs are fine if the tabs are permanently attached. No handwritten notes, loose pages or sticky notes. An NFPA Handbook isn't accepted in place of the code. Questions are written to the editions above. Other editions are allowed at your own risk.</p>\n<p>The NICET Code of Ethics, the NASCLA <i>Contractor's Guide to Business, Law and Project Management</i> (13th edition) and OSHA's <i>Resource for Development and Delivery of Training to Workers</i> (3824-08, 2021) are listed for study only.</p>\n<h3>Know where to look</h3>\n<div class=\"scroll\"><table><thead><tr><th>Book and section</th><th>Go there for</th></tr></thead><tbody>\n<tr><td>NFPA 72 Ch. 7</td><td>Shop drawings, record drawings, record of completion, records retention</td></tr>\n<tr><td>NFPA 72 Ch. 10</td><td>Qualifications, power supplies, signal priority, impairments, unwanted alarms</td></tr>\n<tr><td>NFPA 72 Ch. 12</td><td>Pathway classes and survivability levels</td></tr>\n<tr><td>NFPA 72 Ch. 14</td><td>Acceptance, reacceptance and periodic testing: Tables 14.3.1 and 14.4.3.2</td></tr>\n<tr><td>NFPA 72 Ch. 17 and 18</td><td>Detection layout, audibility, intelligibility, strobe tables</td></tr>\n<tr><td>NFPA 72 Ch. 21</td><td>Emergency control functions: elevators, HVAC, doors</td></tr>\n<tr><td>NFPA 72 Ch. 23, 24 and 26</td><td>Protected premises systems, voice and mass notification, supervising stations</td></tr>\n<tr><td>NFPA 101 9.6</td><td>The Life Safety Code's fire alarm rules</td></tr>\n<tr><td>NFPA 101 occupancy chapters, x.3.4</td><td>Where a fire alarm system is required and how it must work, by occupancy</td></tr>\n<tr><td>IBC 907</td><td>Where fire alarm and detection are required, notification, acceptance</td></tr>\n<tr><td>NFPA 70 Art. 760</td><td>Fire alarm wiring and power sources</td></tr></tbody></table></div>\n<h3>Take it in passes</h3>\n<ol><li><b>Answer every question.</b> If you know it, move on. If you don't, make your best guess and flag it. Open a book only if you know exactly where the answer is.</li>\n<li><b>Work the flagged ones with the books.</b> Unflag each one you settle. If a lookup drags, leave the flag on and keep moving.</li>\n<li><b>Repeat</b> on whatever is still flagged until you are done or out of time.</li></ol>\n<p>The quizzes here work the same way. Flag your guesses, and when you submit you can go back through only those. A flagged question you got right comes back sooner than one you were sure of.</p>\n<h3>Getting certified</h3>\n<p>Level III needs the Level I, II and III exams and at least 5 years of fire detection and signaling experience, at least 45 months of it in fire alarm work. The 3 years beyond Level II must include field work, team leadership and at least 1 year in a fire alarm technical management role. Up to 15 months may be related experience. You also need a supervisor's sign-off on the Level I, II and III performance measures and a personal recommendation. Check NICET's current requirements before you apply.</p>\n","nums":[["Level III exam","115 questions in 170 minutes"],["Time per question","About 1 minute 29 seconds"],["Installation domain","25 to 35% of the exam"],["Maintenance domain","25 to 35% of the exam"],["Submittals and layout domain","20 to 30% of the exam"],["Management and supervision domain","10 to 20% of the exam"],["Books allowed","NFPA 72 (2022), IBC (2021), NFPA 70 (2020), NFPA 101 (2021)"],["On screen during the exam","NFPA 72, NFPA 70 and NFPA 101"],["Experience for Level III","5 years, at least 45 months in fire alarm"],["Management experience for Level III","At least 1 year in a technical management role"],["A question with no answer","Is wrong. A guess might be right"]]},
+{"id":"start","lv":0,"dom":null,"std":"Start","short":"Start here","name":"How the Level III exam works and how to take it","ed":"Exam basics","lesson":"<p>Level III in Fire Alarm Systems is <b>one exam</b>, taken after you pass Levels I and II. NICET describes a Level III technician as one who works independently without supervision. You run installations, perform maintenance, interpret codes, standards and specifications to produce shop drawings, lay out systems, supervise Level I and II technicians, provide submittal packets and deal with the AHJ.</p>\n<h3>The exam</h3>\n<div class=\"scroll\"><table><thead><tr><th>Questions</th><th>Time</th><th>Per question</th></tr></thead><tbody>\n<tr><td>115</td><td>170 minutes</td><td>About 1 minute 29 seconds</td></tr></tbody></table></div>\n<p>Level III is given at a Pearson VUE test center. Online testing is offered for Level I only. Some questions have an exhibit, such as a drawing, to open. A few ask you to click on part of a picture. Some have more than one right answer, and the question tells you how many to pick. A basic and a scientific calculator are built into the exam. You can't bring your own. <a href='#calc'>Practice with it here</a>.</p>\n<h3>What the questions cover</h3>\n<div class=\"scroll\"><table><thead><tr><th>Domain</th><th>Subject</th><th>Share</th></tr></thead><tbody>\n<tr><td>3.1</td><td>Installation: supervising projects, as-builts and close-out documents, overseeing commissioning</td><td>25 to 35%</td></tr>\n<tr><td>3.2</td><td>Maintenance: managing periodic testing, resolving impairments and deficiencies, documentation and records</td><td>25 to 35%</td></tr>\n<tr><td>3.3</td><td>Submittal preparation and system layout: preparing and approving shop drawings</td><td>20 to 30%</td></tr>\n<tr><td>3.4</td><td>Management and supervision: supervising work activities and team members</td><td>10 to 20%</td></tr></tbody></table></div>\n<p>At Level III the questions shift from doing the work to judging it. Expect to decide whether a layout, a test result, a record or a device choice meets the code, and what a supervisor does next.</p>\n<h3>References allowed</h3>\n<ul><li><b>NFPA 72 (2022)</b>, National Fire Alarm and Signaling Code. Also shown on screen as a PDF.</li>\n<li><b>NFPA 70 (2020)</b>, National Electrical Code. Also shown on screen as a PDF.</li>\n<li><b>NFPA 101 (2021)</b>, Life Safety Code. Also shown on screen as a PDF.</li>\n<li><b>IBC (2021)</b>, International Building Code. Not on screen, so bring your own copy.</li></ul>\n<p>Books you bring must be bound, or in a three-ring binder with a title page. Highlighting and tabs are fine if the tabs are permanently attached. No handwritten notes, loose pages or sticky notes. An NFPA Handbook isn't accepted in place of the code. Questions are written to the editions above. Other editions are allowed at your own risk.</p>\n<p>The NICET Code of Ethics, the NASCLA <i>Contractor's Guide to Business, Law and Project Management</i> (13th edition) and OSHA's <i>Resource for Development and Delivery of Training to Workers</i> (3824-08, 2021) are listed for study only.</p>\n<h3>Know where to look</h3>\n<div class=\"scroll\"><table><thead><tr><th>Book and section</th><th>Go there for</th></tr></thead><tbody>\n<tr><td>NFPA 72 Ch. 7</td><td>Shop drawings, record drawings, record of completion, records retention</td></tr>\n<tr><td>NFPA 72 Ch. 10</td><td>Qualifications, power supplies, signal priority, impairments, unwanted alarms</td></tr>\n<tr><td>NFPA 72 Ch. 12</td><td>Pathway classes and survivability levels</td></tr>\n<tr><td>NFPA 72 Ch. 14</td><td>Acceptance, reacceptance and periodic testing: Tables 14.3.1 and 14.4.3.2</td></tr>\n<tr><td>NFPA 72 Ch. 17 and 18</td><td>Detection layout, audibility, intelligibility, strobe tables</td></tr>\n<tr><td>NFPA 72 Ch. 21</td><td>Emergency control functions: elevators, HVAC, doors</td></tr>\n<tr><td>NFPA 72 Ch. 23, 24 and 26</td><td>Protected premises systems, voice and mass notification, supervising stations</td></tr>\n<tr><td>NFPA 101 9.6</td><td>The Life Safety Code's fire alarm rules</td></tr>\n<tr><td>NFPA 101 occupancy chapters, x.3.4</td><td>Where a fire alarm system is required and how it must work, by occupancy</td></tr>\n<tr><td>IBC 907</td><td>Where fire alarm and detection are required, notification, acceptance</td></tr>\n<tr><td>NFPA 70 Art. 760</td><td>Fire alarm wiring and power sources</td></tr></tbody></table></div>\n<h3>Take it in passes</h3>\n<ol><li><b>Answer every question.</b> If you know it, move on. If you don't, make your best guess and flag it. Open a book only if you know exactly where the answer is.</li>\n<li><b>Work the flagged ones with the books.</b> Unflag each one you settle. If a lookup drags, leave the flag on and keep moving.</li>\n<li><b>Repeat</b> on whatever is still flagged until you are done or out of time.</li></ol>\n<p>The quizzes here work the same way. Flag your guesses, and when you submit you can go back through only those. A flagged question you got right comes back sooner than one you were sure of.</p>\n<h3>Getting certified</h3>\n<p>Level III needs the Level I, II and III exams and at least 5 years of fire detection and signaling experience, at least 45 months of it in fire alarm work. The 3 years beyond Level II must include field work, team leadership and at least 1 year in a fire alarm technical management role. Up to 15 months may be related experience. You also need a supervisor's sign-off on the Level I, II and III performance measures and a personal recommendation. Check NICET's current requirements before you apply.</p>\n","nums":[["Level III exam","115 questions in 170 minutes"],["Time per question","About 1 minute 29 seconds"],["Installation domain","25 to 35% of the exam"],["Maintenance domain","25 to 35% of the exam"],["Submittals and layout domain","20 to 30% of the exam"],["Management and supervision domain","10 to 20% of the exam"],["Books allowed","NFPA 72 (2022), IBC (2021), NFPA 70 (2020), NFPA 101 (2021)"],["On screen during the exam","NFPA 72, NFPA 70 and NFPA 101"],["Experience for Level III","5 years, at least 45 months in fire alarm"],["Management experience for Level III","At least 1 year in a technical management role"],["A question with no answer","Is wrong. A guess might be right"]]},
 
 {"id":"a1","lv":1,"dom":"3.1","std":"3.1.1","short":"Supervising installation","name":"Supervising fire alarm installation projects","ed":"Installation","lesson":"<p>At Level III you run the job. You decide the order of work, check what the crew put in the ceiling against the approved drawings and the NEC, settle pathway questions before they become failed inspections, and make sure every interface to elevators, fans, dampers and doors will work on test day. This lesson covers the installation decisions a lead technician makes and where to find the rule for each one in NFPA 72 (2022), NFPA 70 (2020), NFPA 101 (2021) and the IBC (2021).</p>\n<details class=\"sec\" open><summary>Planning the Installation Strategy</summary><div><h4>Before the first cable is pulled</h4><ul><li>Shop drawings are prepared per NFPA 72 and submitted for review and approval <b>before installation</b> (IBC 907.1.2). Installing from unapproved drawings puts the risk of rework on your company.</li><li>The AHJ is notified before installation or alteration of equipment or wiring (10.20.2).</li><li>The system is installed per the plans, specifications and standards approved by the AHJ (10.4.1), and per the manufacturer's published instructions (10.3.2).</li><li>Installers are qualified or supervised by someone qualified (10.5.2.1). Trainees work under the supervision of a qualified installer (10.5.2.4). Evidence of qualification goes to the AHJ on request (10.5.2.5).</li></ul><h4>Sequencing with other trades</h4><ul><li>Rough-in (boxes, raceway, cable) follows framing and precedes insulation, drywall and ceiling grid. Firestopping of your penetrations must be done before the walls close.</li><li>Where smoke detection is not needed during construction, detectors are not installed until all other trades have finished cleanup (17.7.2.3). Detectors used for signaling during construction are cleaned and verified or replaced before final acceptance (17.7.2.1). CO detectors used during construction are replaced before final commissioning (17.12.8.1).</li><li>Elevator, mechanical and door hardware contractors must be on site for interface testing. Put those dates in the schedule early. A slip on a critical-path activity delays the whole project (NASCLA 13th ed., Ch. 8).</li><li>Scope changes from the owner or GC go on a written, signed change order with the description, reason, price change and time change (NASCLA 13th ed., Ch. 7). Follow a verbal request with a written change order (Ch. 9).</li></ul><div class=\"scroll\"><table><thead><tr><th>Question in the field</th><th>Go to</th></tr></thead><tbody><tr><td>Cable type for the space</td><td>NEC 760.135, Table 760.154</td></tr><tr><td>Support and protection</td><td>NEC 760.24, 760.130(B), 760.143</td></tr><tr><td>Separation from power</td><td>NEC 760.136</td></tr><tr><td>Pathway class, survivability</td><td>NFPA 72 12.3, 12.4, 24.3.14</td></tr><tr><td>Interfaces</td><td>NFPA 72 Ch. 21</td></tr><tr><td>Locked egress doors</td><td>NFPA 101 7.2.1.6, IBC 1010.2.12 and 1010.2.13</td></tr></tbody></table></div></div></details>\n<details class=\"sec\"><summary>Reviewing Field Work Against NEC Article 760</summary><div><p>Only the Article 300 sections that Article 760 references apply to fire alarm wiring (760.3). That is why you must know the path to each rule.</p><div class=\"scroll\"><table><thead><tr><th>Check</th><th>Rule</th></tr></thead><tbody><tr><td>Penetrations of rated walls and floors firestopped by approved methods</td><td>760.3(A) to 300.21</td></tr><tr><td>Exposed cable supported by the structure with straps, staples, ties or hangers that do not damage it</td><td>760.24(A)</td></tr><tr><td>CI cable supported at 24 in. or less (18 in. within 7 ft of the floor), steel supports</td><td>760.24(B)</td></tr><tr><td>PLFA cable within 7 ft of the floor fastened at 18 in. or less</td><td>760.130(B)(1)</td></tr><tr><td>PLFA through a floor or wall up to 7 ft: metal raceway or RNC unless protected</td><td>760.130(B)(2)</td></tr><tr><td>PLFA devices installed per 110.3(B), 300.11(A), 300.15</td><td>760.130(B)</td></tr><tr><td>NPLFA wiring follows 300.11 and other Chapter 3 rules</td><td>760.46</td></tr><tr><td>PLFA cable not strapped or taped to the outside of a raceway</td><td>760.143</td></tr><tr><td>Cables do not block removal of ceiling panels</td><td>760.21</td></tr><tr><td>Accessible abandoned cable removed; future-use cable tagged</td><td>760.25</td></tr><tr><td>Circuits identified at terminals and junctions</td><td>760.30</td></tr><tr><td>Hoistways: cable in RMC, RNC, IMC or EMT (760.130(B)(3)); conductors may also use LFNC (760.136(F)); elevator wiring per 620.21</td><td>760.130(B)(3), 760.136(F)</td></tr></tbody></table></div><h4>Cable types by location (760.135)</h4><ul><li>Plenum (other space for environmental air): FPLP, or FPLP/FPLR/FPL in a raceway installed per 300.22(C).</li><li>Vertical runs through floors or in a shaft: FPLP or FPLR. FPL is allowed only in a metal raceway in a riser with firestops at each floor, or in a fireproof shaft with firestops at each floor.</li><li>Other building locations: FPLP, FPLR or FPL.</li></ul><h4>Separation (760.136)</h4><p>PLFA conductors stay out of raceways, boxes and enclosures with power, Class 1 and NPLFA conductors unless a barrier, an inner raceway or one of the enclosure exceptions applies. In an enclosure where both are introduced only to serve the equipment, keep 0.25 in. separation or use a nonconductive sleeve (760.136(D)). Elsewhere keep 2 in. unless one set of conductors is in raceway or metal-sheathed, MC, NM or UF cable, or is separated by a fixed nonconductor (760.136(G)).</p><h4>Fire-resistive cable systems</h4><p>Wiring used to resist fire is installed per the manufacturer's instructions and NEC Articles 760 and 728 (12.2.3.4). A fire-resistive system is tested and listed as a complete system and its parts are not interchangeable (728.4). Raceways, boxes, pulling lubricants and splices must be part of the listing (728.5). Cable is marked FRR with its rating in hours and the system identifier (728.120).</p><p class=\"note\">When a foreman says 300.11(B) lets him hang power-limited cable from ceiling support wires, remember that 300.11 reaches NPLFA wiring through 760.46. For PLFA cable the support rules are 760.24(A) and 760.130(B).</p></div></details>\n<details class=\"sec\"><summary>Pathway Class and Survivability Decisions</summary><div><p>Design documents must show the pathway class (7.3.3.6) and survivability level (7.3.3.7). If they don't, send an RFI before you buy cable.</p><h4>Class A, N and X separation (12.3.8)</h4><p>Outgoing and return conductors are routed separately. They may share a cable, enclosure or raceway only (1) for up to 10 ft where they enter or leave an enclosure, (2) for single drops to individual devices, or (3) in one room of 1,000 ft&sup2; or less for a drop to several devices that includes no emergency control function devices (12.3.8.1). A.12.3.8.1(3) makes the point: the exception does not let a whole room of emergency control function interface devices sit on a circuit whose outgoing and return legs share a raceway.</p><h4>Survivability levels (12.4)</h4><div class=\"scroll\"><table><thead><tr><th>Level</th><th>What it takes</th></tr></thead><tbody><tr><td>0</td><td>No provisions</td></tr><tr><td>1</td><td>Building fully sprinklered per NFPA 13, plus metal raceway or metal armored cable</td></tr><tr><td>2</td><td>2-hour CI or fire-resistive cable, 2-hour cable system, 2-hour enclosure, or approved alternative</td></tr><tr><td>3</td><td>Fully sprinklered per NFPA 13 <b>and</b> one of the Level 2 methods</td></tr><tr><td>4</td><td>1-hour CI cable, 1-hour cable system, 1-hour enclosure, or approved alternative</td></tr></tbody></table></div><h4>Relocation and partial evacuation EVACS (24.3.14.4)</h4><ul><li>Building of 2-hour construction or more: Level 2 or 3, or the 24.3.14.4.6 method.</li><li>At least 1 hour, less than 2 hours: Level 4, or 24.3.14.4.6.</li><li>Less than 1 hour: 24.3.14.4.6.</li><li>24.3.14.4.6 is Class N or Class X with Level 1, with the legs separated by a floor assembly, by 1-hour construction, by at least one-third of the notification zone's maximum diagonal, or by an approved alternative.</li></ul><p class=\"ex\"><b>Worked example.</b> A relocation EVACS goes into an unsprinklered building of 2-hour construction. Level 3 needs full sprinklers, and so does Level 1 (which the 24.3.14.4.6 method relies on). The only path left is Level 2, such as 2-hour CI cable or a 2-hour enclosure.</p><p>Area of refuge two-way systems (24.3.14.9.1) and elevator landing two-way systems (24.3.14.10) use the same rules as relocation EVACS between equipment locations.</p></div></details>\n<details class=\"sec\"><summary>Emergency Control Function Interfaces</summary><div><h4>General rules (21.2)</h4><ul><li>The interface device (the relay or module) is within <b>3 ft</b> of the component that controls the function, unless the control circuit is Class D (21.2.4). The 3 ft applies to the point of interface, not to remote equipment (A.21.2.4).</li><li>Wiring from the FACU to the interface device is Class A, B, D, N or X (21.2.6) and monitored for integrity (21.2.8). Wiring beyond the interface device is not required to be monitored (A.21.2.4).</li><li>Connection to the controlled component is by contacts listed for the connected load, data over an SLC, or other listed methods (21.2.10). Building control circuits fall under NEC Article 725 (NEC 760.3(E)).</li><li>Networked non-fire systems exchange a heartbeat; loss is a trouble within 200 seconds (21.2.11(3)).</li></ul><h4>Elevators (21.3, 21.4)</h4><ul><li>Three outputs: designated level, alternate level, machine room/control space (21.3.14). A lobby detector at the designated level sends cars to the alternate level (21.3.14.2(1)).</li><li>Where the AHJ approves, recall detectors may send a supervisory signal instead of an alarm (21.3.13).</li><li>Shunt trip heat detectors have a lower temperature rating <b>and</b> lower RTI than the sprinkler (21.4.1) and sit within 24 in. of each sprinkler (21.4.2). Flow or pressure switches for shunt trip may not have time-delay capability (21.4.3); a retard set to zero does not meet the intent (A.21.4.3). Control voltage is monitored and its loss is a supervisory signal (21.4.4, 21.4.5).</li><li>Fire service access elevators may not have shunt trip (IBC 3007.4).</li></ul><h4>HVAC and doors</h4><ul><li>Initiating zones that start smoke control are coordinated with the smoke control zones (21.7.5).</li><li>Magnetic door holders that release on loss of power need no secondary power (21.9.4).</li><li>FACU batteries may hold egress doors locked only if the doors will unlock within 10 minutes of losing primary power (21.10.3).</li><li>NFPA 101 delayed-egress locks release on sprinkler flow, on not more than one heat detector, or on not more than two smoke detectors (NFPA 101 7.2.1.6.1.1(1)). The IBC says the delay deactivates on actuation of the sprinkler or detection system (IBC 1010.2.13.1).</li><li>Sensor-release locks unlock on fire alarm activation and stay unlocked until reset (NFPA 101 7.2.1.6.2.1(4); IBC 1010.2.12 item 5). NFPA 101 does not require pull stations to unlock them (7.2.1.6.2.1(5)).</li></ul><p class=\"ex\"><b>Worked example.</b> The engineer wants all fan shutdown relays in the FACU room, 200 ft from the air handlers. With a normally energized control circuit that shuts the fan down when the circuit opens or loses power, the circuit is Class D (12.3.4), and 21.2.4 lets the relay be remote. Otherwise each relay goes within 3 ft of its fan's control circuit.</p></div></details>\n<details class=\"sec\"><summary>Field Changes and How They Flow Back</summary><div><ol><li>Stop and document: mark red-lines the same day, with the reason.</li><li>Check compatibility: any device powered by an IDC or SLC must be listed for use with the control unit (10.3.3). A substitute detector brand is a submittal, not a field decision.</li><li>Decide who must approve: changes that depart from the approved plans go back to the designer and the AHJ. Variances and other approvals go into the record drawings (7.5.5.5).</li><li>Price it: owner-driven scope goes on a change order before the work (NASCLA 13th ed., Ch. 7).</li><li>Close the loop: revised calculations (7.5.5.3), updated sequence of operation (7.5.5.2), record of completion entries.</li></ol><p>Equipment taken out of service and abandoned is removed, and marked \"not in service\" until removed (10.4.7).</p><p class=\"note\">Keep one master red-line set in the job trailer. Daily red-lines from each crew get merged into it at the end of the week, so the as-built set is nearly done before commissioning.</p></div></details>","nums":[["Shop drawings approved","Before installation (IBC 907.1.2)"],["Detectors not needed during construction","Install after other trades clean up (17.7.2.3)"],["CI cable support","24 in., steel; 18 in. within 7 ft"],["PLFA fastening within 7 ft of floor","18 in. (760.130(B)(1))"],["PLFA separation from power, open","2 in. (760.136(G))"],["Firestop rule path","760.3(A) to 300.21"],["Class A same raceway in a room","1,000 ft&sup2; max, no ECF devices"],["Level 3 survivability","Full sprinklers plus 2-hour method"],["Interface device distance","3 ft unless Class D (21.2.4)"],["Shunt trip heat detector","Within 24 in., lower rating and RTI"],["Delayed egress (NFPA 101)","Releases on 1 heat or 2 smoke detectors"],["FACU battery holding locks","Must unlock within 10 min (21.10.3)"]]},
 
@@ -985,6 +1374,7 @@ const quiz=()=>{
  <div class="row" style="margin-top:20px">
   ${prev!==undefined?`<button class="btn alt" type="button" id="prev">Previous${run.rev?' flagged':''}</button>`:''}
   <button class="btn alt" type="button" id="flag">${run.flag[run.i]?'Unflag':'Flag for review'}</button>
+  <button class="btn alt" type="button" data-calc>Calculator</button>
   ${next!==undefined?`<button class="btn" type="button" id="next">Next${run.rev?' flagged':''}</button>`:''}
   ${run.rev?`<button class="btn alt" type="button" id="all">All questions</button>`:''}
   <button class="btn red" type="button" id="fin">Submit ${exam?'exam':'quiz'}</button>
@@ -1115,6 +1505,7 @@ const route=()=>{
  if(h==='#flash')return flash();
  if(h==='#ref')return ref();
  if(h.startsWith('#m-'))return lesson(h.slice(3));
+ if(h==='#calc'){app.innerHTML=CALCPAGE('fa');return}
  home();
 };
 window.addEventListener('hashchange',route);
